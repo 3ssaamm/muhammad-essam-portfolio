@@ -1,0 +1,1295 @@
+/* ==========================================================================
+   Muhammad Essam — Matte-Carbon Dark Bento Grid
+   Zero purple/neon gradients. Tactile dark hardware surfaces + hairline edges.
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #09090b;
+  --tile-bg: #121215;
+  --tile-elevated: #17171b;
+  --tile-inset: #0d0d10;
+  --border-tile: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #fafafa;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --emerald: #22c55e;
+  --emerald-soft: rgba(34, 197, 94, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --rose: #ef4444;
+  --rose-soft: rgba(239, 68, 68, 0.15);
+  --radius-tile: 16px;
+  --radius-sm: 8px;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted-xs {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
+.accent-emerald {
+  color: var(--emerald) !important;
+}
+
+.bento-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Sticky Compact Header
+   ========================================================================== */
+.bento-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 9, 11, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-tile);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--ink-primary);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Bento Grid & Tactile Carbon Tiles
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 24px 0 28px;
+}
+
+.tile {
+  min-width: 0;
+  max-width: 100%;
+  background: linear-gradient(180deg, var(--tile-elevated) 0%, var(--tile-bg) 100%);
+  border: 1px solid var(--border-tile);
+  border-radius: var(--radius-tile);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tile:hover {
+  border-color: var(--border-strong);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.span-4 {
+  grid-column: span 4;
+}
+
+.row-2 {
+  grid-row: span 2;
+}
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.tile-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-xs {
+  padding: 6px 11px;
+  font-size: 0.77rem;
+}
+
+.btn-primary {
+  background: var(--ink-primary);
+  color: #09090b;
+}
+
+.btn-primary:hover {
+  background: #e4e4e7;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-chip-accent {
+  appearance: none;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.73rem;
+  cursor: pointer;
+}
+
+.btn-chip-accent:hover {
+  background: rgba(34, 197, 94, 0.24);
+}
+
+.btn-chip-ghost {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-tile);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.73rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-chip-ghost:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   Tile 1: Hero & Tile 2: SVG Flow & Tiles 3-4: Metrics
+   ========================================================================== */
+.eyebrow-pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  letter-spacing: 0.07em;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.tile-hero h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.07;
+  margin-bottom: 12px;
+}
+
+.hero-line {
+  font-size: 0.96rem;
+  max-width: 44ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.flow-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.flow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-box {
+  fill: var(--tile-inset);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.2;
+}
+
+.svg-box-accent {
+  stroke: rgba(34, 197, 94, 0.55);
+}
+
+.svg-title {
+  fill: #fafafa;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.svg-sub {
+  fill: #71717a;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.svg-line {
+  stroke: rgba(34, 197, 94, 0.75);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.svg-arrow {
+  fill: #22c55e;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.tile-metric {
+  gap: 6px;
+}
+
+.big-stat {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.stat-caption {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Tile 5: SheetPortal Interactive Showcase
+   ========================================================================== */
+.tile-head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tile-head-bar h2 {
+  font-size: 1.35rem;
+  margin-top: 4px;
+}
+
+.tile-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--tile-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.seg-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-tile);
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.seg-btn:last-child {
+  border-right: none;
+}
+
+.seg-btn.is-active {
+  background: var(--ink-primary);
+  color: #09090b;
+  font-weight: 600;
+}
+
+.sheet-chrome {
+  border: 1px solid var(--border-tile);
+  border-radius: 10px;
+  background: var(--tile-inset);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.sheet-chrome[hidden],
+.driver-portal-shell[hidden] {
+  display: none;
+}
+
+.sheet-formula-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-tile);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.72rem;
+  overflow-x: auto;
+}
+
+.fx-badge {
+  color: var(--emerald);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--emerald-soft);
+  flex-shrink: 0;
+}
+
+.fx-text {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.sheet-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--border-tile);
+  border-right: 1px solid var(--border-tile);
+  text-align: left;
+  font-size: 0.74rem;
+}
+
+.sheet-table th:last-child,
+.sheet-table td:last-child {
+  border-right: none;
+}
+
+.sheet-table th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: 0.68rem;
+}
+
+.sheet-table tr.is-selected-row {
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.row-pick-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sheet-select,
+.sheet-input {
+  width: 100%;
+  min-width: 64px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-tile);
+  border-radius: 4px;
+  color: var(--ink-primary);
+  padding: 4px 6px;
+  font-size: 0.74rem;
+}
+
+.sheet-select option {
+  background: #17171b;
+  color: #fafafa;
+}
+
+.sheet-input:focus,
+.sheet-select:focus {
+  outline: 1px solid var(--emerald);
+  border-color: var(--emerald);
+}
+
+.cell-net {
+  color: var(--emerald);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Driver Portal View */
+.driver-portal-shell {
+  border: 1px solid var(--border-tile);
+  border-radius: 10px;
+  background: var(--tile-inset);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portal-top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.driver-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.driver-pill {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-tile);
+  color: var(--ink-secondary);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.driver-pill.is-active {
+  background: var(--ink-primary);
+  color: #09090b;
+  font-weight: 600;
+}
+
+.portal-tier-tag {
+  font-size: 0.72rem;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.portal-payout-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-tile);
+}
+
+.payout-amount {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1.1;
+}
+
+.portal-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portal-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pm-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-tile);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pm-cell strong {
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.loan-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.loan-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.loan-track,
+.phone-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.loan-fill,
+.phone-fill {
+  height: 100%;
+  background: var(--emerald);
+  transition: width 0.25s ease;
+}
+
+.phone-fill.is-warn {
+  background: var(--amber);
+}
+
+.phone-fill.is-over {
+  background: var(--rose);
+}
+
+/* ==========================================================================
+   Tile 8: Mobile Phone Bezel
+   ========================================================================== */
+.phone-bezel {
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--tile-inset);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.phone-notch-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-tile);
+}
+
+.phone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phone-field input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-tile);
+  border-radius: 6px;
+  padding: 7px 9px;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.phone-field input:focus {
+  outline: 1px solid var(--emerald);
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.chip-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-tile);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.chip-btn.is-active {
+  background: var(--ink-primary);
+  color: #09090b;
+  font-weight: 600;
+}
+
+.phone-btn-row {
+  display: flex;
+  gap: 6px;
+}
+
+.phone-btn-row .btn {
+  flex: 1;
+}
+
+.phone-feedback {
+  font-size: 0.69rem;
+  color: var(--emerald);
+  min-height: 1.4em;
+}
+
+.phone-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.phone-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phone-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+}
+
+.status-pill {
+  font-size: 0.62rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.status-pill.ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.status-pill.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.status-pill.over {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.tile-foot-note {
+  text-align: center;
+}
+
+/* ==========================================================================
+   Tiles 6 & 7: Live Production Showcase Frames (AYOAH & UpSkill)
+   ========================================================================== */
+.mini-browser {
+  border: 1px solid var(--border-tile);
+  border-radius: 10px;
+  background: var(--tile-inset);
+  overflow: hidden;
+}
+
+.mini-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-tile);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: block;
+}
+
+.url-pill {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-browser-canvas {
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-kicker {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.mini-browser-canvas h3 {
+  font-size: 1.02rem;
+}
+
+.preview-cards-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.66rem;
+}
+
+.preview-cards-mini span {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-tile);
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--ink-secondary);
+}
+
+.showcase-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Tile 9: Capabilities, Stack Icons & Turnaround
+   ========================================================================== */
+.tile-capabilities {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.cap-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.stack-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.chip-svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--ink-primary);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.pill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cap-pill {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  color: var(--ink-secondary);
+}
+
+.turnaround-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.turn-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  font-size: 0.74rem;
+}
+
+.turn-chip strong {
+  color: var(--emerald);
+}
+
+.quote-note {
+  padding-top: 2px;
+}
+
+/* ==========================================================================
+   Direct Inquiry & Footer & Fullscreen Split Demo
+   ========================================================================== */
+.tile-direct[hidden] {
+  display: none;
+}
+
+.tile-direct {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.tile-direct h2 {
+  font-size: 1.35rem;
+  margin: 4px 0;
+}
+
+.direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bento-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 32px;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.demo-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.split-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  padding: 24px 0 40px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Modal Overlay (UpSkill Portal Demo)
+   ========================================================================== */
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--tile-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-tile);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.portal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-portal-body[hidden] {
+  display: none;
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kpi-mini {
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modal-info-box {
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  border-radius: 8px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Booking Modal */
+.status-btn {
+  cursor: pointer;
+}
+
+.status-btn:hover {
+  background: rgba(34, 197, 94, 0.22);
+}
+
+.booking-form[hidden],
+.booking-confirm[hidden] {
+  display: none;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-field input,
+.booking-field textarea {
+  width: 100%;
+  background: var(--tile-inset);
+  border: 1px solid var(--border-tile);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+.booking-field input:focus,
+.booking-field textarea:focus {
+  outline: 1px solid var(--emerald);
+  border-color: var(--emerald);
+}
+
+.scope-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.booking-confirm {
+  background: var(--tile-inset);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px & 640px / 390px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span-3,
+  .span-4 {
+    grid-column: span 2;
+  }
+
+  .row-2 {
+    grid-row: auto;
+  }
+
+  .tile-capabilities,
+  .split-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-container {
+    padding: 0 14px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-tile);
+    gap: 14px;
+    overflow-x: auto;
+  }
+
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0 24px;
+  }
+
+  .span-2,
+  .span-3,
+  .span-4 {
+    grid-column: span 1;
+  }
+
+  .tile {
+    padding: 16px;
+  }
+
+  .portal-metrics-grid,
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack-icon-grid,
+  .booking-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

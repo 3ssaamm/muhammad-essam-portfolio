@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Essam — Sheets, Automation &amp; Custom Portals</title>
+  <meta name="description" content="Spreadsheets underneath. Custom software on top. Automated Google Sheets, Apps Script, custom web portals, and live business websites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="bento-header">
+    <div class="bento-container header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-name">Muhammad Essam</span>
+        <span class="brand-sub mono">SHEETS &middot; AUTOMATION &middot; PORTALS</span>
+      </a>
+      <nav class="header-nav" aria-label="Quick navigation">
+        <a href="#tile-sheetportal">Live Demo</a>
+        <a href="#tile-ayoah">Live Sites</a>
+        <a href="#tile-capabilities">Services</a>
+        <a href="#contact-tile">Contact</a>
+      </nav>
+      <button type="button" class="status-badge status-btn mono js-open-booking">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Free 30-Min Inquiry</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="bento-container">
+    <div class="bento-grid">
+      <!-- Tile 1: Hero Tile (2x2) -->
+      <section class="tile tile-hero span-2 row-2">
+        <div>
+          <span class="eyebrow-pill mono">GOOGLE SHEETS &middot; APPS SCRIPT &middot; CUSTOM PORTALS</span>
+          <h1>Spreadsheets underneath. Custom software on top.</h1>
+          <p class="hero-line">
+            Fix a messy sheet, build a standalone automated sheet, or put a custom website/portal on top&mdash;use only what you need.
+          </p>
+        </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary js-open-booking">Book Free 30-Min Inquiry</button>
+          <a href="#tile-sheetportal" class="btn btn-secondary">Try Sheet &rarr; Portal</a>
+        </div>
+      </section>
+
+      <!-- Tile 2: Visual SVG Pipeline Tile (2x1) -->
+      <section class="tile tile-flow span-2" aria-label="Flexible Modular Architecture">
+        <div class="tile-top">
+          <span class="mono tile-label">MODULAR WORKFLOW</span>
+          <span class="mono muted-xs">USE WHAT YOU NEED</span>
+        </div>
+        <div class="flow-svg-wrap">
+          <svg viewBox="0 0 560 98" class="flow-svg" role="img" aria-label="Messy Sheet becomes an Automated Sheet with an optional Website or Portal on top">
+            <rect x="6" y="14" width="144" height="68" rx="10" class="svg-box"></rect>
+            <text x="78" y="42" text-anchor="middle" class="svg-title">Messy Sheet</text>
+            <text x="78" y="61" text-anchor="middle" class="svg-sub">Any Existing File</text>
+
+            <line x1="150" y1="48" x2="196" y2="48" class="svg-line"></line>
+            <polygon points="196,43 206,48 196,53" class="svg-arrow"></polygon>
+
+            <rect x="208" y="14" width="148" height="68" rx="10" class="svg-box svg-box-accent"></rect>
+            <text x="282" y="42" text-anchor="middle" class="svg-title">Automated Sheet</text>
+            <text x="282" y="61" text-anchor="middle" class="svg-sub">Standalone Logic</text>
+
+            <line x1="356" y1="48" x2="402" y2="48" class="svg-line"></line>
+            <polygon points="402,43 412,48 402,53" class="svg-arrow"></polygon>
+
+            <rect x="414" y="14" width="140" height="68" rx="10" class="svg-box"></rect>
+            <text x="484" y="42" text-anchor="middle" class="svg-title">+ Website / Portal</text>
+            <text x="484" y="61" text-anchor="middle" class="svg-sub">Optional Layer</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Tile 3: Metric 1 (1x1) -->
+      <section class="tile tile-metric">
+        <span class="mono tile-label">RECONCILIATION</span>
+        <div class="big-stat mono tabular-nums">0</div>
+        <div class="stat-caption">Formula Errors</div>
+        <span class="mono muted-xs">Audited multi-tab ledgers</span>
+      </section>
+
+      <!-- Tile 4: Metric 2 (1x1) -->
+      <section class="tile tile-metric">
+        <span class="mono tile-label">SHIPPED</span>
+        <div class="big-stat mono tabular-nums">4+</div>
+        <div class="stat-caption">Live Systems</div>
+        <span class="mono muted-xs">Portals, engines &amp; sites</span>
+      </section>
+
+      <!-- Tile 5: Flagship SheetPortal Interactive Tile (3x2) -->
+      <section id="tile-sheetportal" class="tile tile-sheetportal span-3 row-2">
+        <div class="tile-head-bar">
+          <div>
+            <span class="mono tile-label accent-emerald">FLAGSHIP CONCEPT &middot; SHEETPORTAL</span>
+            <h2>Edit the Google Sheet. Watch the Portal update live.</h2>
+          </div>
+          <div class="tile-head-actions">
+            <div class="segmented" id="sp-mode-switch" role="tablist" aria-label="SheetPortal View Mode">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-sp-mode="sheet">Google Sheet Backend</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sp-mode="portal">Driver Portal View</button>
+            </div>
+            <a href="demos/sheet-portal.html" class="btn-chip-ghost mono">Fullscreen Demo &nearr;</a>
+          </div>
+        </div>
+
+        <!-- Mode A: Google Sheet Backend -->
+        <div id="sp-sheet-view" class="sheet-chrome">
+          <div class="sheet-formula-row mono">
+            <span class="fx-badge">fx</span>
+            <span id="sp-formula-bar" class="fx-text"></span>
+          </div>
+          <div class="sheet-scroll">
+            <table class="sheet-table" aria-label="Editable Driver Payroll Sheet">
+              <thead>
+                <tr class="mono">
+                  <th>A &middot; Driver</th>
+                  <th>B &middot; Tier</th>
+                  <th>C &middot; Gross ($)</th>
+                  <th>D &middot; Tolls ($)</th>
+                  <th>E &middot; Cash ($)</th>
+                  <th>F &middot; Adv ($)</th>
+                  <th>G &middot; Loan ($)</th>
+                  <th>H &middot; Net Payout</th>
+                </tr>
+              </thead>
+              <tbody id="sp-sheet-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mode B: Live Driver Portal -->
+        <div id="sp-portal-view" class="driver-portal-shell" hidden></div>
+      </section>
+
+      <!-- Tile 8: Mobile Quick-Entry Phone Bezel (1x2) -->
+      <section class="tile tile-phone row-2" aria-label="Mobile Quick-Entry App Frame">
+        <div class="tile-top">
+          <span class="mono tile-label">APPS SCRIPT WEBAPP</span>
+          <span class="mono muted-xs">MOBILE</span>
+        </div>
+        <div class="phone-bezel">
+          <div class="phone-notch-bar mono">
+            <span>9:41</span>
+            <span>Quick Entry</span>
+          </div>
+          <div class="phone-body">
+            <label class="phone-field">
+              <span class="mono muted-xs">AMOUNT / MATH</span>
+              <input type="text" id="fin-expr" value="120+45" autocomplete="off">
+            </label>
+            <div class="chip-grid" id="fin-cats" role="group" aria-label="Category">
+              <button type="button" class="chip-btn is-active" data-cat="Food">Food</button>
+              <button type="button" class="chip-btn" data-cat="Fuel">Fuel</button>
+              <button type="button" class="chip-btn" data-cat="Bills">Bills</button>
+              <button type="button" class="chip-btn" data-cat="Tools">Tools</button>
+            </div>
+            <div class="phone-btn-row">
+              <button type="button" class="btn btn-primary btn-xs" id="fin-log-btn">Log</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="fin-reset-btn">Reset</button>
+            </div>
+            <p class="phone-feedback mono" id="fin-feedback">Inline math ready (120+45 &rarr; $165).</p>
+            <div class="phone-bars" id="fin-budget-bars"></div>
+          </div>
+        </div>
+        <div class="mono muted-xs tile-foot-note">38 Unit Tests &middot; 0.00 Variance</div>
+      </section>
+
+      <!-- Tile 6: Live Production Website — AYOAH Transportation (2x1) -->
+      <section id="tile-ayoah" class="tile tile-showcase span-2">
+        <div class="tile-top">
+          <span class="mono tile-label accent-emerald">LIVE PRODUCTION SITE</span>
+          <span class="mono muted-xs">FLEET &amp; DISPATCH</span>
+        </div>
+        <div class="mini-browser">
+          <div class="mini-browser-bar mono">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url-pill">https://ayoahtransportation.com</span>
+          </div>
+          <div class="mini-browser-canvas ayoah-preview">
+            <div class="preview-left">
+              <span class="mono preview-kicker">AYOAH TRANSPORTATION</span>
+              <h3>Fleet Booking &amp; Driver Operations</h3>
+            </div>
+            <div class="preview-cards-mini mono">
+              <span>Booking UI</span>
+              <span>Driver Intake</span>
+              <span>Payroll Sync</span>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-foot">
+          <span class="mono muted-xs">Live Website &middot; Fleet Ops</span>
+          <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
+            Visit ayoahtransportation.com &nearr;
+          </a>
+        </div>
+      </section>
+
+      <!-- Tile 7: Live Production Portal — UpSkill Academy Portal (2x1) -->
+      <section id="tile-upskill" class="tile tile-showcase span-2">
+        <div class="tile-top">
+          <span class="mono tile-label">PRODUCTION PORTAL</span>
+          <span class="mono muted-xs">SUPABASE + APPS SCRIPT</span>
+        </div>
+        <div class="mini-browser">
+          <div class="mini-browser-bar mono">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url-pill">upskill-portal / trainee-studio</span>
+          </div>
+          <div class="mini-browser-canvas upskill-preview">
+            <div class="preview-left">
+              <span class="mono preview-kicker">UPSKILL BILINGUAL PORTAL</span>
+              <h3>Role-Isolated Trainee &amp; Mentor Workspace</h3>
+            </div>
+            <div class="preview-cards-mini mono">
+              <span>Supabase Auth</span>
+              <span>Audio Drills</span>
+              <span>Auto-Emails</span>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-foot">
+          <span class="mono muted-xs">EN/AR Portal &middot; 5-Tab Workspace</span>
+          <button type="button" class="btn btn-primary btn-xs" id="open-upskill-modal">
+            Launch Interactive Demo
+          </button>
+        </div>
+      </section>
+
+      <!-- Tile 9: Capabilities, Stack & Async Turnaround (4x1) -->
+      <section id="tile-capabilities" class="tile tile-capabilities span-4">
+        <div class="cap-zone">
+          <span class="mono tile-label">CORE STACK</span>
+          <div class="stack-icon-grid">
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="12" y1="9" x2="12" y2="18"/></svg>
+              <span>Google Sheets</span>
+            </div>
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
+              <span>Apps Script</span>
+            </div>
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg>
+              <span>Supabase</span>
+            </div>
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+              <span>HTML / JS</span>
+            </div>
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><path d="M4 6h16v12H4z"/><polyline points="4 7 12 13 20 7"/></svg>
+              <span>Drive &amp; Gmail API</span>
+            </div>
+            <div class="stack-chip mono">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><circle cx="12" cy="12" r="8"/><polyline points="12 8 12 12 15 14"/></svg>
+              <span>GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-zone">
+          <span class="mono tile-label">WHAT I BUILD ACROSS INDUSTRIES</span>
+          <div class="pill-cloud">
+            <span class="cap-pill">Payroll Engines</span>
+            <span class="cap-pill">Client Portals</span>
+            <span class="cap-pill">Commission Trackers</span>
+            <span class="cap-pill">Inventory Systems</span>
+            <span class="cap-pill">CRM &amp; Intake</span>
+            <span class="cap-pill">Booking Sites</span>
+            <span class="cap-pill">Financial Ledgers</span>
+            <span class="cap-pill">Internal Tools</span>
+          </div>
+        </div>
+
+        <div class="cap-zone">
+          <span class="mono tile-label">FLEXIBLE OPTIONS &middot; PICK WHAT YOU NEED</span>
+          <div class="turnaround-list mono">
+            <div class="turn-chip"><strong>3&ndash;6d</strong><span>Messy Sheet Rescue</span></div>
+            <div class="turn-chip"><strong>1&ndash;2w</strong><span>Automated Sheet Only</span></div>
+            <div class="turn-chip"><strong>2&ndash;3w</strong><span>Sheet + Website / Portal</span></div>
+          </div>
+          <span class="mono muted-xs quote-note">Fixed-scope quote after a free 30-min inquiry</span>
+        </div>
+      </section>
+
+      <!-- Always-Visible Contact & Free 30-Min Inquiry Tile -->
+      <section id="contact-tile" class="tile tile-direct span-4">
+        <div>
+          <span class="mono tile-label accent-emerald">FREE 30-MINUTE INQUIRY</span>
+          <h2>Start with a free 30-minute inquiry.</h2>
+          <p class="hero-line">Show me your messy sheet, automation goal, or website idea&mdash;get a clear plan and fixed quote.</p>
+        </div>
+        <div class="direct-actions">
+          <button type="button" class="btn btn-primary js-open-booking" id="open-booking-modal-footer">Book Free 30-Min Inquiry</button>
+          <a href="mailto:muhammad.essam811@gmail.com?subject=30-Min%20Inquiry%20%E2%80%94%20Sheets%20%2F%20Portal" class="btn btn-secondary">Email Me</a>
+          <a href="https://www.linkedin.com/in/muhammad-essam-deepscope-md-cfo-cmo/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &nearr;</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="bento-footer mono">
+      <span>Muhammad Essam &middot; Sheets, Automation &amp; Custom Websites &middot; Free 30-Min Inquiry Available</span>
+      <span>2026</span>
+    </footer>
+  </main>
+
+  <!-- Free 30-Min Inquiry Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono tile-label accent-emerald">FREE 30-MINUTE CALL</span>
+          <h3 id="booking-modal-title">Book Your 30-Min Inquiry</h3>
+        </div>
+        <button type="button" class="btn-chip-ghost mono" id="close-booking-modal" aria-label="Close booking modal">Close &times;</button>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="booking-field">
+          <span class="mono muted-xs">WHAT DO YOU NEED?</span>
+          <div class="scope-pills" id="booking-scope-pills" role="group" aria-label="Project Scope">
+            <button type="button" class="chip-btn is-active" data-scope="Messy Sheet Rescue">Messy Sheet Rescue</button>
+            <button type="button" class="chip-btn" data-scope="Automated Sheet Only">Automated Sheet Only</button>
+            <button type="button" class="chip-btn" data-scope="Sheet + Website / Portal">Sheet + Website / Portal</button>
+          </div>
+        </div>
+
+        <div class="booking-two-col">
+          <label class="booking-field">
+            <span class="mono muted-xs">YOUR NAME</span>
+            <input type="text" id="book-name" placeholder="Alex Morgan" required>
+          </label>
+          <label class="booking-field">
+            <span class="mono muted-xs">YOUR EMAIL</span>
+            <input type="email" id="book-email" placeholder="alex@company.com" required>
+          </label>
+        </div>
+
+        <label class="booking-field">
+          <span class="mono muted-xs">PREFERRED DAY &amp; TIMEZONE</span>
+          <input type="text" id="book-time" placeholder="Tue / Thu afternoon EST" required>
+        </label>
+
+        <label class="booking-field">
+          <span class="mono muted-xs">WHAT DO YOU WANT TO FIX OR BUILD? (OPTIONAL)</span>
+          <textarea id="book-notes" rows="2" placeholder="Clean up our weekly commission sheet and optionally add a portal..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary" id="booking-submit-btn">Send 30-Min Inquiry Request</button>
+      </form>
+
+      <div id="booking-confirm" class="booking-confirm" hidden>
+        <span class="mono tile-label accent-emerald">INQUIRY READY</span>
+        <p class="muted-xs" id="booking-summary-text"></p>
+        <div class="booking-confirm-actions">
+          <a href="#" id="booking-mailto-link" class="btn btn-primary btn-xs">Open Email Draft &nearr;</a>
+          <button type="button" class="btn btn-secondary btn-xs" id="booking-copy-btn">Copy Summary</button>
+          <button type="button" class="btn-chip-ghost mono" id="booking-edit-btn">Edit</button>
+        </div>
+        <span class="mono muted-xs" id="booking-copy-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UpSkill Portal Interactive Modal -->
+  <div id="upskill-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono tile-label accent-emerald">INTERACTIVE PORTAL PREVIEW</span>
+          <h3 id="modal-title">UpSkill Academy Workspace</h3>
+        </div>
+        <button type="button" class="btn-chip-ghost mono" id="close-upskill-modal" aria-label="Close modal">Close &times;</button>
+      </div>
+
+      <div class="portal-toolbar">
+        <div class="segmented" id="portal-role-switch" role="group" aria-label="Portal Role Switcher">
+          <button type="button" class="seg-btn is-active" data-role="trainee">Trainee Workspace</button>
+          <button type="button" class="seg-btn" data-role="instructor">Instructor Studio</button>
+        </div>
+        <span class="mono muted-xs" id="portal-role-badge">TRAINEE WORKSPACE</span>
+      </div>
+
+      <div id="portal-trainee-view" class="modal-portal-body">
+        <div class="kpi-row">
+          <div class="kpi-mini"><span class="mono muted-xs">SESSIONS</span><strong class="mono tabular-nums">03 / 20</strong></div>
+          <div class="kpi-mini"><span class="mono muted-xs">DRILLS</span><strong class="mono tabular-nums">12.5 hrs</strong></div>
+          <div class="kpi-mini"><span class="mono muted-xs">STAR SCORE</span><strong class="mono tabular-nums">4.8 / 5</strong></div>
+        </div>
+        <div class="modal-info-box">
+          <div class="modal-box-head">
+            <span class="mono">SESSION 04 &middot; EXECUTIVE STORYTELLING</span>
+            <span class="status-pill ok mono">SYNCED</span>
+          </div>
+          <p class="muted-xs">Audio recorder unlocked; Sessions 01&ndash;03 rubrics loaded from Supabase.</p>
+        </div>
+      </div>
+
+      <div id="portal-instructor-view" class="modal-portal-body" hidden>
+        <div class="modal-info-box">
+          <div class="modal-box-head">
+            <span class="mono">AUDIO DRILL QUEUE &middot; COHORT 01</span>
+            <span class="status-pill warn mono" id="instructor-review-status">AWAITING RUBRIC</span>
+          </div>
+          <p class="muted-xs">Trainee #A-14 submitted Session 04 audio (01:42). Grade submission:</p>
+          <div class="rating-row" id="instructor-stars" role="group" aria-label="Score Submission">
+            <button type="button" class="chip-btn" data-score="4.0">4.0 / 5</button>
+            <button type="button" class="chip-btn" data-score="4.5">4.5 / 5</button>
+            <button type="button" class="chip-btn" data-score="5.0">5.0 / 5</button>
+          </div>
+          <p class="phone-feedback mono" id="instructor-grade-note">Pick a score to simulate Supabase rubric sync.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sheet-portal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

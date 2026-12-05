@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheetPortal — Live Google Sheet to Driver Portal Demo</title>
+  <meta name="description" content="Interactive demonstration of a live Google Sheets payroll engine powering a custom driver self-service web portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="bento-header">
+    <div class="bento-container header-inner">
+      <a href="../index.html" class="btn btn-secondary btn-xs mono">&larr; Back to Portfolio</a>
+      <div class="demo-title-bar">
+        <span class="mono tile-label accent-emerald">LIVE DEMO</span>
+        <span class="demo-name">SheetPortal &mdash; Sheets Backend &harr; Driver Portal</span>
+      </div>
+      <button type="button" class="btn-chip-ghost mono" id="fs-reset-all">Reset Data</button>
+    </div>
+  </header>
+
+  <main class="bento-container">
+    <div class="split-demo-grid">
+      <!-- Left: Live Google Sheet Backend -->
+      <section class="tile">
+        <div class="tile-top">
+          <span class="mono tile-label">1. GOOGLE SHEET BACKEND (EDIT CELLS)</span>
+          <span class="mono muted-xs">FORMULA-FIRST</span>
+        </div>
+        <div class="sheet-chrome">
+          <div class="sheet-formula-row mono">
+            <span class="fx-badge">fx</span>
+            <span id="fs-formula-bar" class="fx-text"></span>
+          </div>
+          <div class="sheet-scroll">
+            <table class="sheet-table" aria-label="Fullscreen Editable Driver Payroll Sheet">
+              <thead>
+                <tr class="mono">
+                  <th>A &middot; Driver</th>
+                  <th>B &middot; Tier</th>
+                  <th>C &middot; Gross ($)</th>
+                  <th>D &middot; Tolls ($)</th>
+                  <th>E &middot; Cash ($)</th>
+                  <th>F &middot; Adv ($)</th>
+                  <th>G &middot; Loan ($)</th>
+                  <th>H &middot; Net Payout</th>
+                </tr>
+              </thead>
+              <tbody id="fs-sheet-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Driver Self-Service Portal -->
+      <section class="tile">
+        <div class="tile-top">
+          <span class="mono tile-label accent-emerald">2. LIVE DRIVER PORTAL (SYNCED IN REAL TIME)</span>
+          <span class="mono muted-xs">WEB APP UI</span>
+        </div>
+        <div id="fs-portal-view" class="driver-portal-shell"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/sheet-portal.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.SheetPortalEngine) return;
+        var ctrl = window.SheetPortalEngine.create({
+          sheetBody: document.getElementById("fs-sheet-body"),
+          portalContainer: document.getElementById("fs-portal-view"),
+          formulaBar: document.getElementById("fs-formula-bar")
+        });
+        var resetBtn = document.getElementById("fs-reset-all");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            ctrl.reset();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
