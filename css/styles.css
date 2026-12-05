@@ -81,9 +81,9 @@ p {
 
 .bento-container {
   width: 100%;
-  max-width: 1260px;
+  max-width: min(92vw, 1640px);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 2.5vw, 36px);
 }
 
 .page-main {
@@ -109,8 +109,8 @@ p {
     linear-gradient(rgba(34, 197, 94, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(34, 197, 94, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9), transparent 82%);
-  -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9), transparent 82%);
+  mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9), transparent 96%);
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9), transparent 96%);
 }
 
 .ambient-blob {
@@ -1389,6 +1389,7 @@ p {
 
 @media (max-width: 640px) {
   .bento-container {
+    max-width: 100%;
     padding: 0 14px;
   }
 
