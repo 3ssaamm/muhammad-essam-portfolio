@@ -11,20 +11,26 @@
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
+  <div class="liquid-bg-stage" aria-hidden="true">
+    <div class="bg-grid-layer"></div>
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="cursor-orb" id="cursor-orb"></div>
+  </div>
+
   <header class="bento-header">
     <div class="bento-container header-inner">
       <a href="../index.html" class="btn btn-secondary btn-xs mono">&larr; Back to Portfolio</a>
       <div class="demo-title-bar">
         <span class="mono tile-label accent-emerald">LIVE DEMO</span>
-        <span class="demo-name">SheetPortal &mdash; Sheets Backend &harr; Driver Portal</span>
+        <span class="demo-name">SheetPortal &mdash; Google Sheets Backend &harr; Driver Portal</span>
       </div>
       <button type="button" class="btn-chip-ghost mono" id="fs-reset-all">Reset Data</button>
     </div>
   </header>
 
-  <main class="bento-container">
+  <main class="bento-container page-main">
     <div class="split-demo-grid">
-      <!-- Left: Live Google Sheet Backend -->
       <section class="tile">
         <div class="tile-top">
           <span class="mono tile-label">1. GOOGLE SHEET BACKEND (EDIT CELLS)</span>
@@ -55,7 +61,6 @@
         </div>
       </section>
 
-      <!-- Right: Live Driver Self-Service Portal -->
       <section class="tile">
         <div class="tile-top">
           <span class="mono tile-label accent-emerald">2. LIVE DRIVER PORTAL (SYNCED IN REAL TIME)</span>
@@ -67,6 +72,7 @@
   </main>
 
   <script src="../js/sheet-portal.js"></script>
+  <script src="../js/app.js"></script>
   <script>
     (function () {
       "use strict";

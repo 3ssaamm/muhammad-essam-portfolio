@@ -6,6 +6,65 @@
   var CONTACT_EMAIL = "muhammad.essam811@gmail.com";
 
   // ---------------------------------------------------------------------------
+  // 0. Smooth Liquid Cursor Light Behind Glass & Per-Card Specular Sheen
+  // ---------------------------------------------------------------------------
+  function initLiquidCursor() {
+    var orb = document.getElementById("cursor-orb");
+    if (!orb) return;
+
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var coarsePointer =
+      window.matchMedia &&
+      window.matchMedia("(pointer: coarse)").matches;
+
+    if (reducedMotion || coarsePointer) return;
+
+    var targetX = window.innerWidth * 0.5;
+    var targetY = window.innerHeight * 0.35;
+    var currentX = targetX;
+    var currentY = targetY;
+    var rafId = null;
+
+    function tick() {
+      currentX += (targetX - currentX) * 0.11;
+      currentY += (targetY - currentY) * 0.11;
+      orb.style.transform =
+        "translate3d(" +
+        currentX.toFixed(1) +
+        "px, " +
+        currentY.toFixed(1) +
+        "px, 0)";
+
+      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    document.addEventListener(
+      "pointermove",
+      function (e) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        var tile = e.target && e.target.closest ? e.target.closest(".tile") : null;
+        if (tile) {
+          var rect = tile.getBoundingClientRect();
+          tile.style.setProperty("--mx", (e.clientX - rect.left).toFixed(0) + "px");
+          tile.style.setProperty("--my", (e.clientY - rect.top).toFixed(0) + "px");
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // 1. Free 30-Min Inquiry Booking Modal
   // ---------------------------------------------------------------------------
   function initBookingModal() {
@@ -131,7 +190,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Tile 5: SheetPortal Embedded Toggle (Sheet Backend <-> Driver Portal)
+  // 2. Project 01: SheetPortal Embedded Toggle (Sheet Backend <-> Driver Portal)
   // ---------------------------------------------------------------------------
   function initEmbeddedSheetPortal() {
     if (!window.SheetPortalEngine) return;
@@ -166,7 +225,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Tile 8: Mobile Phone Quick-Entry App + Live Budget Pace
+  // 3. Project 02: Mobile Phone Quick-Entry App + Live Budget Pace
   // ---------------------------------------------------------------------------
   function parseSimpleMath(expr) {
     var cleaned = String(expr || "").replace(/\s+/g, "");
@@ -275,7 +334,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Tile 7: UpSkill Academy Portal Interactive Modal
+  // 4. Project 04: UpSkill Academy Portal Interactive Modal
   // ---------------------------------------------------------------------------
   function initUpskillModal() {
     var openBtn = document.getElementById("open-upskill-modal");
@@ -341,7 +400,7 @@
           reviewStatus.textContent = "GRADED " + score + " / 5";
           reviewStatus.className = "status-pill ok mono";
           gradeNote.textContent =
-            "Synced " + score + "/5 STAR rubric to Supabase.";
+            "Synced " + score + "/5 STAR rubric to cloud database.";
         });
       });
     }
@@ -351,6 +410,7 @@
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
+    initLiquidCursor();
     initBookingModal();
     initEmbeddedSheetPortal();
     initPhoneQuickEntry();

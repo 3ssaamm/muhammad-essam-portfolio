@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Essam — Sheets, Automation &amp; Custom Portals</title>
-  <meta name="description" content="Spreadsheets underneath. Custom software on top. Automated Google Sheets, Apps Script, custom web portals, and live business websites.">
+  <title>Muhammad Essam — Google Sheets, Automation &amp; Custom Portals</title>
+  <meta name="description" content="Google Sheets underneath. Custom software on top. Automated Google Sheets, business workflows, custom web portals, and live websites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- Ambient Liquid Light Stage Behind Glass -->
+  <div class="liquid-bg-stage" aria-hidden="true">
+    <div class="bg-grid-layer"></div>
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="cursor-orb" id="cursor-orb"></div>
+  </div>
+
   <header class="bento-header">
     <div class="bento-container header-inner">
       <a href="#top" class="brand-mark">
@@ -18,10 +26,9 @@
         <span class="brand-sub mono">SHEETS &middot; AUTOMATION &middot; PORTALS</span>
       </a>
       <nav class="header-nav" aria-label="Quick navigation">
-        <a href="#tile-sheetportal">Live Demo</a>
-        <a href="#tile-ayoah">Live Sites</a>
-        <a href="#tile-capabilities">Services</a>
-        <a href="#contact-tile">Contact</a>
+        <a href="#work">Selected Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
       </nav>
       <button type="button" class="status-badge status-btn mono js-open-booking">
         <span class="live-dot" aria-hidden="true"></span>
@@ -30,74 +37,108 @@
     </div>
   </header>
 
-  <main id="top" class="bento-container">
-    <div class="bento-grid">
-      <!-- Tile 1: Hero Tile (2x2) -->
-      <section class="tile tile-hero span-2 row-2">
+  <main id="top" class="bento-container page-main">
+    <!-- Hero Stage -->
+    <section class="hero-stage" aria-label="Overview">
+      <div class="hero-bento">
+        <div class="tile tile-hero">
+          <div class="hero-copy">
+            <span class="eyebrow-pill mono">GOOGLE SHEETS &middot; AUTOMATION &middot; CUSTOM PORTALS</span>
+            <h1>Google Sheets underneath. Custom software on top.</h1>
+            <p class="hero-line">
+              Fix a messy sheet, build a standalone automated sheet, or put a custom website or portal on top&mdash;use only what you need.
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary js-open-booking">Book Free 30-Min Inquiry</button>
+            <a href="#work" class="btn btn-secondary">Explore Live Projects</a>
+          </div>
+        </div>
+
+        <div class="tile tile-hero-figure" aria-label="Visual System Bridge Figure">
+          <div class="tile-top">
+            <span class="mono tile-label accent-emerald">MODULAR SYSTEMS ARCHITECTURE</span>
+            <span class="mono muted-xs">3 FLEXIBLE LAYERS</span>
+          </div>
+          <div class="figure-frame hero-svg-wrap">
+            <svg viewBox="0 0 520 260" class="visual-svg" role="img" aria-label="Modular stack: Messy Sheet transforms into Automated Sheet and optional Custom Website or Portal">
+              <defs>
+                <linearGradient id="emeraldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22c55e" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.06" />
+                </linearGradient>
+                <linearGradient id="darkGlassCard" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#19221d" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#0b0f0d" stop-opacity="0.96" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle backdrop glow -->
+              <ellipse cx="265" cy="130" rx="190" ry="95" fill="url(#emeraldGlow)" />
+
+              <!-- Layer 1: Messy / Base Google Sheet -->
+              <rect x="26" y="168" width="220" height="72" rx="12" fill="url(#darkGlassCard)" stroke="rgba(255,255,255,0.14)" />
+              <rect x="42" y="186" width="18" height="18" rx="4" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-opacity="0.6" />
+              <line x1="47" y1="191" x2="55" y2="191" stroke="#22c55e" stroke-width="1.5" />
+              <line x1="47" y1="196" x2="55" y2="196" stroke="#22c55e" stroke-width="1.5" />
+              <text x="72" y="196" class="svg-title">01. Google Sheets Base</text>
+              <text x="72" y="216" class="svg-sub">Clean structure &amp; reliable math</text>
+
+              <!-- Conduit 1 -> 2 -->
+              <path d="M246 204 C290 204, 260 132, 296 132" fill="none" stroke="#22c55e" stroke-width="2" class="svg-flow-path" />
+              <circle cx="296" cy="132" r="4" fill="#22c55e" />
+
+              <!-- Layer 2: Automated Sheet Engine -->
+              <rect x="148" y="92" width="230" height="74" rx="12" fill="url(#darkGlassCard)" stroke="rgba(34,197,94,0.5)" />
+              <circle cx="172" cy="122" r="10" fill="rgba(34,197,94,0.18)" stroke="#22c55e" />
+              <polyline points="168,122 171,125 177,118" fill="none" stroke="#22c55e" stroke-width="1.8" />
+              <text x="192" y="121" class="svg-title">02. Automated Workflows</text>
+              <text x="192" y="141" class="svg-sub">1-click payroll, alerts &amp; sync</text>
+
+              <!-- Conduit 2 -> 3 -->
+              <path d="M378 128 C410 128, 390 56, 360 56" fill="none" stroke="#22c55e" stroke-width="2" class="svg-flow-path" />
+              <circle cx="360" cy="56" r="4" fill="#22c55e" />
+
+              <!-- Layer 3: Custom Portal / Website -->
+              <rect x="266" y="18" width="228" height="72" rx="12" fill="url(#darkGlassCard)" stroke="rgba(255,255,255,0.18)" />
+              <rect x="282" y="34" width="24" height="18" rx="4" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-opacity="0.7" />
+              <circle cx="288" cy="40" r="1.5" fill="#22c55e" />
+              <circle cx="293" cy="40" r="1.5" fill="#22c55e" />
+              <text x="316" y="45" class="svg-title">03. Website or Portal</text>
+              <text x="316" y="65" class="svg-sub">Optional sleek UI on top</text>
+
+              <!-- Mini live telemetry bars bottom-right -->
+              <rect x="308" y="184" width="186" height="54" rx="10" fill="rgba(10,14,12,0.85)" stroke="rgba(255,255,255,0.08)" />
+              <text x="322" y="203" class="svg-sub">SYSTEM SYNC</text>
+              <rect x="322" y="213" width="158" height="7" rx="3.5" fill="rgba(255,255,255,0.08)" />
+              <rect x="322" y="213" width="126" height="7" rx="3.5" fill="#22c55e" />
+            </svg>
+          </div>
+          <div class="hero-fig-foot mono muted-xs">
+            <span>START AT ANY LAYER</span>
+            <span class="accent-emerald">LIVE SYNCED STACK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Selected Work -->
+    <section id="work" class="section-block">
+      <div class="section-header">
         <div>
-          <span class="eyebrow-pill mono">GOOGLE SHEETS &middot; APPS SCRIPT &middot; CUSTOM PORTALS</span>
-          <h1>Spreadsheets underneath. Custom software on top.</h1>
-          <p class="hero-line">
-            Fix a messy sheet, build a standalone automated sheet, or put a custom website/portal on top&mdash;use only what you need.
-          </p>
+          <span class="eyebrow-pill mono">01 / SELECTED WORK</span>
+          <h2>Built to run real operations.</h2>
         </div>
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-primary js-open-booking">Book Free 30-Min Inquiry</button>
-          <a href="#tile-sheetportal" class="btn btn-secondary">Try Sheet &rarr; Portal</a>
-        </div>
-      </section>
+        <p class="section-lead">Every project is named, visual, and backed by live logic you can test directly.</p>
+      </div>
 
-      <!-- Tile 2: Visual SVG Pipeline Tile (2x1) -->
-      <section class="tile tile-flow span-2" aria-label="Flexible Modular Architecture">
-        <div class="tile-top">
-          <span class="mono tile-label">MODULAR WORKFLOW</span>
-          <span class="mono muted-xs">USE WHAT YOU NEED</span>
-        </div>
-        <div class="flow-svg-wrap">
-          <svg viewBox="0 0 560 98" class="flow-svg" role="img" aria-label="Messy Sheet becomes an Automated Sheet with an optional Website or Portal on top">
-            <rect x="6" y="14" width="144" height="68" rx="10" class="svg-box"></rect>
-            <text x="78" y="42" text-anchor="middle" class="svg-title">Messy Sheet</text>
-            <text x="78" y="61" text-anchor="middle" class="svg-sub">Any Existing File</text>
-
-            <line x1="150" y1="48" x2="196" y2="48" class="svg-line"></line>
-            <polygon points="196,43 206,48 196,53" class="svg-arrow"></polygon>
-
-            <rect x="208" y="14" width="148" height="68" rx="10" class="svg-box svg-box-accent"></rect>
-            <text x="282" y="42" text-anchor="middle" class="svg-title">Automated Sheet</text>
-            <text x="282" y="61" text-anchor="middle" class="svg-sub">Standalone Logic</text>
-
-            <line x1="356" y1="48" x2="402" y2="48" class="svg-line"></line>
-            <polygon points="402,43 412,48 402,53" class="svg-arrow"></polygon>
-
-            <rect x="414" y="14" width="140" height="68" rx="10" class="svg-box"></rect>
-            <text x="484" y="42" text-anchor="middle" class="svg-title">+ Website / Portal</text>
-            <text x="484" y="61" text-anchor="middle" class="svg-sub">Optional Layer</text>
-          </svg>
-        </div>
-      </section>
-
-      <!-- Tile 3: Metric 1 (1x1) -->
-      <section class="tile tile-metric">
-        <span class="mono tile-label">RECONCILIATION</span>
-        <div class="big-stat mono tabular-nums">0</div>
-        <div class="stat-caption">Formula Errors</div>
-        <span class="mono muted-xs">Audited multi-tab ledgers</span>
-      </section>
-
-      <!-- Tile 4: Metric 2 (1x1) -->
-      <section class="tile tile-metric">
-        <span class="mono tile-label">SHIPPED</span>
-        <div class="big-stat mono tabular-nums">4+</div>
-        <div class="stat-caption">Live Systems</div>
-        <span class="mono muted-xs">Portals, engines &amp; sites</span>
-      </section>
-
-      <!-- Tile 5: Flagship SheetPortal Interactive Tile (3x2) -->
-      <section id="tile-sheetportal" class="tile tile-sheetportal span-3 row-2">
-        <div class="tile-head-bar">
+      <!-- Project 01: Fleet Payroll & Driver Portal (SheetPortal) -->
+      <article id="tile-sheetportal" class="tile project-card project-featured">
+        <div class="project-head">
           <div>
-            <span class="mono tile-label accent-emerald">FLAGSHIP CONCEPT &middot; SHEETPORTAL</span>
-            <h2>Edit the Google Sheet. Watch the Portal update live.</h2>
+            <span class="mono tile-label accent-emerald">PROJECT 01 &middot; FLEET PAYROLL &amp; PORTAL</span>
+            <h3>SheetPortal &mdash; Automated Payroll &amp; Driver Portal</h3>
+            <p class="project-line">Live Google Sheets payroll &amp; loan engine powering a self-service driver web portal.</p>
           </div>
           <div class="tile-head-actions">
             <div class="segmented" id="sp-mode-switch" role="tablist" aria-label="SheetPortal View Mode">
@@ -135,137 +176,245 @@
 
         <!-- Mode B: Live Driver Portal -->
         <div id="sp-portal-view" class="driver-portal-shell" hidden></div>
-      </section>
+      </article>
 
-      <!-- Tile 8: Mobile Quick-Entry Phone Bezel (1x2) -->
-      <section class="tile tile-phone row-2" aria-label="Mobile Quick-Entry App Frame">
-        <div class="tile-top">
-          <span class="mono tile-label">APPS SCRIPT WEBAPP</span>
-          <span class="mono muted-xs">MOBILE</span>
-        </div>
-        <div class="phone-bezel">
-          <div class="phone-notch-bar mono">
-            <span>9:41</span>
-            <span>Quick Entry</span>
+      <!-- Project 02: Personal Finance Suite & Mobile Quick-Entry App -->
+      <article id="tile-finance" class="tile project-card project-split">
+        <div class="finance-visual-col">
+          <div>
+            <span class="mono tile-label accent-emerald">PROJECT 02 &middot; FINANCIAL SUITE &amp; MOBILE APP</span>
+            <h3>Personal Finance Suite &amp; Quick-Entry App</h3>
+            <p class="project-line">Multi-account Google Sheets ledger paired with a 5-second mobile expense app and pace alerts.</p>
           </div>
-          <div class="phone-body">
-            <label class="phone-field">
-              <span class="mono muted-xs">AMOUNT / MATH</span>
-              <input type="text" id="fin-expr" value="120+45" autocomplete="off">
-            </label>
-            <div class="chip-grid" id="fin-cats" role="group" aria-label="Category">
-              <button type="button" class="chip-btn is-active" data-cat="Food">Food</button>
-              <button type="button" class="chip-btn" data-cat="Fuel">Fuel</button>
-              <button type="button" class="chip-btn" data-cat="Bills">Bills</button>
-              <button type="button" class="chip-btn" data-cat="Tools">Tools</button>
-            </div>
-            <div class="phone-btn-row">
-              <button type="button" class="btn btn-primary btn-xs" id="fin-log-btn">Log</button>
-              <button type="button" class="btn btn-secondary btn-xs" id="fin-reset-btn">Reset</button>
-            </div>
-            <p class="phone-feedback mono" id="fin-feedback">Inline math ready (120+45 &rarr; $165).</p>
-            <div class="phone-bars" id="fin-budget-bars"></div>
-          </div>
-        </div>
-        <div class="mono muted-xs tile-foot-note">38 Unit Tests &middot; 0.00 Variance</div>
-      </section>
 
-      <!-- Tile 6: Live Production Website — AYOAH Transportation (2x1) -->
-      <section id="tile-ayoah" class="tile tile-showcase span-2">
-        <div class="tile-top">
-          <span class="mono tile-label accent-emerald">LIVE PRODUCTION SITE</span>
-          <span class="mono muted-xs">FLEET &amp; DISPATCH</span>
-        </div>
-        <div class="mini-browser">
-          <div class="mini-browser-bar mono">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="url-pill">https://ayoahtransportation.com</span>
-          </div>
-          <div class="mini-browser-canvas ayoah-preview">
-            <div class="preview-left">
-              <span class="mono preview-kicker">AYOAH TRANSPORTATION</span>
-              <h3>Fleet Booking &amp; Driver Operations</h3>
-            </div>
-            <div class="preview-cards-mini mono">
-              <span>Booking UI</span>
-              <span>Driver Intake</span>
-              <span>Payroll Sync</span>
-            </div>
-          </div>
-        </div>
-        <div class="showcase-foot">
-          <span class="mono muted-xs">Live Website &middot; Fleet Ops</span>
-          <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
-            Visit ayoahtransportation.com &nearr;
-          </a>
-        </div>
-      </section>
+          <!-- Green-and-Black Finance Dashboard SVG Figure -->
+          <div class="figure-frame">
+            <svg viewBox="0 0 500 220" class="visual-svg" role="img" aria-label="Green and black Finance Dashboard visual showing cashflow bars and allocation rings">
+              <defs>
+                <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#22c55e" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#14532d" stop-opacity="0.45" />
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="484" height="204" rx="12" fill="rgba(8,11,10,0.85)" stroke="rgba(255,255,255,0.08)" />
 
-      <!-- Tile 7: Live Production Portal — UpSkill Academy Portal (2x1) -->
-      <section id="tile-upskill" class="tile tile-showcase span-2">
-        <div class="tile-top">
-          <span class="mono tile-label">PRODUCTION PORTAL</span>
-          <span class="mono muted-xs">SUPABASE + APPS SCRIPT</span>
-        </div>
-        <div class="mini-browser">
-          <div class="mini-browser-bar mono">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="url-pill">upskill-portal / trainee-studio</span>
-          </div>
-          <div class="mini-browser-canvas upskill-preview">
-            <div class="preview-left">
-              <span class="mono preview-kicker">UPSKILL BILINGUAL PORTAL</span>
-              <h3>Role-Isolated Trainee &amp; Mentor Workspace</h3>
-            </div>
-            <div class="preview-cards-mini mono">
-              <span>Supabase Auth</span>
-              <span>Audio Drills</span>
-              <span>Auto-Emails</span>
-            </div>
-          </div>
-        </div>
-        <div class="showcase-foot">
-          <span class="mono muted-xs">EN/AR Portal &middot; 5-Tab Workspace</span>
-          <button type="button" class="btn btn-primary btn-xs" id="open-upskill-modal">
-            Launch Interactive Demo
-          </button>
-        </div>
-      </section>
+              <!-- Top KPI pills inside figure -->
+              <rect x="24" y="22" width="142" height="46" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+              <text x="36" y="39" class="svg-sub">RECONCILED BALANCE</text>
+              <text x="36" y="58" class="svg-kpi-green">$16,704</text>
 
-      <!-- Tile 9: Capabilities, Stack & Async Turnaround (4x1) -->
-      <section id="tile-capabilities" class="tile tile-capabilities span-4">
+              <rect x="178" y="22" width="142" height="46" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+              <text x="190" y="39" class="svg-sub">MONTHLY VARIANCE</text>
+              <text x="190" y="58" class="svg-kpi-white">0.00</text>
+
+              <!-- Allocation Ring -->
+              <circle cx="412" cy="116" r="56" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" />
+              <circle cx="412" cy="116" r="56" fill="none" stroke="#22c55e" stroke-width="11" stroke-dasharray="255 352" stroke-linecap="round" transform="rotate(-90 412 116)" />
+              <text x="412" y="113" text-anchor="middle" class="svg-kpi-white">72%</text>
+              <text x="412" y="131" text-anchor="middle" class="svg-sub">ON PACE</text>
+
+              <!-- Monthly Cashflow Bars -->
+              <line x1="24" y1="186" x2="320" y2="186" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+              <rect x="34" y="136" width="26" height="50" rx="4" fill="url(#barGrad)" />
+              <rect x="74" y="114" width="26" height="72" rx="4" fill="url(#barGrad)" />
+              <rect x="114" y="124" width="26" height="62" rx="4" fill="url(#barGrad)" />
+              <rect x="154" y="96" width="26" height="90" rx="4" fill="url(#barGrad)" />
+              <rect x="194" y="106" width="26" height="80" rx="4" fill="url(#barGrad)" />
+              <rect x="234" y="86" width="26" height="100" rx="4" fill="#22c55e" />
+              <rect x="274" y="120" width="26" height="66" rx="4" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-dasharray="3 2" />
+
+              <text x="47" y="201" text-anchor="middle" class="svg-sub">JUN</text>
+              <text x="87" y="201" text-anchor="middle" class="svg-sub">JUL</text>
+              <text x="127" y="201" text-anchor="middle" class="svg-sub">AUG</text>
+              <text x="167" y="201" text-anchor="middle" class="svg-sub">SEP</text>
+              <text x="207" y="201" text-anchor="middle" class="svg-sub">OCT</text>
+              <text x="247" y="201" text-anchor="middle" class="svg-sub">NOV</text>
+              <text x="287" y="201" text-anchor="middle" class="svg-sub">DEC</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="finance-phone-col" aria-label="Interactive Mobile Quick-Entry App">
+          <div class="phone-bezel">
+            <div class="phone-notch-bar mono">
+              <span>9:41</span>
+              <span>Quick Entry App</span>
+            </div>
+            <div class="phone-body">
+              <label class="phone-field">
+                <span class="mono muted-xs">AMOUNT OR MATH (TRY 120+45)</span>
+                <input type="text" id="fin-expr" value="120+45" autocomplete="off">
+              </label>
+              <div class="chip-grid" id="fin-cats" role="group" aria-label="Category">
+                <button type="button" class="chip-btn is-active" data-cat="Food">Food</button>
+                <button type="button" class="chip-btn" data-cat="Fuel">Fuel</button>
+                <button type="button" class="chip-btn" data-cat="Bills">Bills</button>
+                <button type="button" class="chip-btn" data-cat="Tools">Tools</button>
+              </div>
+              <div class="phone-btn-row">
+                <button type="button" class="btn btn-primary btn-xs" id="fin-log-btn">Log</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="fin-reset-btn">Reset</button>
+              </div>
+              <p class="phone-feedback mono" id="fin-feedback">Inline math ready (120+45 &rarr; $165).</p>
+              <div class="phone-bars" id="fin-budget-bars"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projects 03 & 04: Two Spacious Live Showcase Cards -->
+      <div class="two-col-projects">
+        <!-- Project 03: AYOAH Transportation -->
+        <article id="tile-ayoah" class="tile project-card">
+          <div class="tile-top">
+            <span class="mono tile-label accent-emerald">PROJECT 03 &middot; LIVE PRODUCTION WEBSITE</span>
+            <span class="mono muted-xs">FLEET OPS</span>
+          </div>
+          <div>
+            <h3>AYOAH Transportation</h3>
+            <p class="project-line">Live fleet booking website connected to driver intake &amp; weekly dispatch operations.</p>
+          </div>
+
+          <div class="mini-browser">
+            <div class="mini-browser-bar mono">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="url-pill">https://ayoahtransportation.com</span>
+            </div>
+            <div class="figure-frame figure-compact">
+              <svg viewBox="0 0 420 155" class="visual-svg" role="img" aria-label="AYOAH fleet dispatch route radar and booking interface visual">
+                <rect x="6" y="6" width="408" height="143" rx="10" fill="rgba(8,11,10,0.88)" stroke="rgba(255,255,255,0.08)" />
+                <!-- Route radar rings -->
+                <circle cx="96" cy="78" r="50" fill="none" stroke="rgba(34,197,94,0.16)" />
+                <circle cx="96" cy="78" r="32" fill="none" stroke="rgba(34,197,94,0.28)" stroke-dasharray="4 3" />
+                <path d="M56 96 Q96 42 146 66" fill="none" stroke="#22c55e" stroke-width="2" />
+                <circle cx="56" cy="96" r="4" fill="#22c55e" />
+                <circle cx="146" cy="66" r="4" fill="#fafafa" />
+
+                <!-- Dispatch status rows -->
+                <rect x="180" y="22" width="214" height="32" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+                <circle cx="196" cy="38" r="4" fill="#22c55e" />
+                <text x="208" y="42" class="svg-sub">BOOKING REQUESTS &middot; LIVE</text>
+
+                <rect x="180" y="62" width="214" height="32" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+                <circle cx="196" cy="78" r="4" fill="#22c55e" />
+                <text x="208" y="82" class="svg-sub">DRIVER ONBOARDING FLOW</text>
+
+                <rect x="180" y="102" width="214" height="32" rx="7" fill="rgba(34,197,94,0.12)" stroke="rgba(34,197,94,0.4)" />
+                <text x="196" y="122" class="svg-kpi-green" style="font-size:11px">SYNCED TO PAYROLL ENGINE</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="showcase-foot">
+            <span class="mono muted-xs">Live Website &amp; Intake</span>
+            <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
+              Visit ayoahtransportation.com &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 04: UpSkill Academy Portal -->
+        <article id="tile-upskill" class="tile project-card">
+          <div class="tile-top">
+            <span class="mono tile-label accent-emerald">PROJECT 04 &middot; CUSTOM WEB PORTAL</span>
+            <span class="mono muted-xs">EN / AR PORTAL</span>
+          </div>
+          <div>
+            <h3>UpSkill Academy Portal</h3>
+            <p class="project-line">Bilingual trainee &amp; mentor portal with audio drills, attendance, and automated email invites.</p>
+          </div>
+
+          <div class="mini-browser">
+            <div class="mini-browser-bar mono">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="url-pill">upskill-portal / trainee-studio</span>
+            </div>
+            <div class="figure-frame figure-compact">
+              <svg viewBox="0 0 420 155" class="visual-svg" role="img" aria-label="UpSkill Academy portal audio drill waveform and 5-tab workspace visual">
+                <rect x="6" y="6" width="408" height="143" rx="10" fill="rgba(8,11,10,0.88)" stroke="rgba(255,255,255,0.08)" />
+                <!-- Left sidebar tabs -->
+                <rect x="18" y="20" width="96" height="115" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" />
+                <rect x="25" y="30" width="82" height="18" rx="4" fill="rgba(34,197,94,0.2)" />
+                <text x="33" y="42" class="svg-sub" style="fill:#22c55e">Overview</text>
+                <text x="33" y="66" class="svg-sub">Syllabus</text>
+                <text x="33" y="88" class="svg-sub">Audio Drills</text>
+                <text x="33" y="110" class="svg-sub">Attendance</text>
+
+                <!-- Audio waveform box -->
+                <rect x="128" y="20" width="272" height="66" rx="8" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.08)" />
+                <text x="142" y="39" class="svg-sub">VOICE DRILL &middot; STAR SCORECARD</text>
+                <rect x="144" y="54" width="6" height="16" rx="3" fill="#22c55e" />
+                <rect x="156" y="48" width="6" height="24" rx="3" fill="#22c55e" />
+                <rect x="168" y="52" width="6" height="18" rx="3" fill="#22c55e" />
+                <rect x="180" y="44" width="6" height="30" rx="3" fill="#22c55e" />
+                <rect x="192" y="50" width="6" height="20" rx="3" fill="#22c55e" />
+                <rect x="204" y="55" width="6" height="14" rx="3" fill="rgba(34,197,94,0.45)" />
+                <rect x="216" y="47" width="6" height="26" rx="3" fill="#22c55e" />
+                <rect x="228" y="53" width="6" height="17" rx="3" fill="rgba(34,197,94,0.45)" />
+                <text x="384" y="64" text-anchor="end" class="svg-kpi-green">4.8 / 5</text>
+
+                <!-- Bottom metrics -->
+                <rect x="128" y="96" width="130" height="39" rx="7" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+                <text x="140" y="120" class="svg-sub">ROLE ISOLATION: ON</text>
+                <rect x="270" y="96" width="130" height="39" rx="7" fill="rgba(34,197,94,0.12)" stroke="rgba(34,197,94,0.38)" />
+                <text x="282" y="120" class="svg-sub" style="fill:#22c55e">AUTO-EMAILS: LIVE</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="showcase-foot">
+            <span class="mono muted-xs">Trainee &amp; Instructor Demo</span>
+            <button type="button" class="btn btn-primary btn-xs" id="open-upskill-modal">
+              Launch Interactive Demo
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 02: Customer-Friendly Capabilities & Flexible Options -->
+    <section id="capabilities" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-pill mono">02 / CAPABILITIES &amp; FLEXIBLE OPTIONS</span>
+          <h2>Pick only the layer you need&mdash;scale anytime.</h2>
+        </div>
+        <p class="section-lead">No unnecessary software bloat. Start with a broken sheet or launch a full portal on top.</p>
+      </div>
+
+      <div id="tile-capabilities" class="tile tile-capabilities">
         <div class="cap-zone">
-          <span class="mono tile-label">CORE STACK</span>
+          <span class="mono tile-label accent-emerald">WHAT YOU GET</span>
           <div class="stack-icon-grid">
-            <div class="stack-chip mono">
+            <div class="stack-chip">
               <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="12" y1="9" x2="12" y2="18"/></svg>
-              <span>Google Sheets</span>
+              <span>Google Sheets Systems</span>
             </div>
-            <div class="stack-chip mono">
-              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
-              <span>Apps Script</span>
+            <div class="stack-chip">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><polyline points="16 3 21 8 16 13"/><path d="M21 8H9a4 4 0 0 0 0 8h2"/><polyline points="8 21 3 16 8 11"/></svg>
+              <span>Automated Workflows</span>
             </div>
-            <div class="stack-chip mono">
-              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg>
-              <span>Supabase</span>
+            <div class="stack-chip">
+              <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+              <span>Live Cloud Databases</span>
             </div>
-            <div class="stack-chip mono">
+            <div class="stack-chip">
               <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
-              <span>HTML / JS</span>
+              <span>Custom Web Portals</span>
             </div>
-            <div class="stack-chip mono">
+            <div class="stack-chip">
               <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><path d="M4 6h16v12H4z"/><polyline points="4 7 12 13 20 7"/></svg>
-              <span>Drive &amp; Gmail API</span>
+              <span>Auto-Emails &amp; PDFs</span>
             </div>
-            <div class="stack-chip mono">
+            <div class="stack-chip">
               <svg viewBox="0 0 24 24" class="chip-svg" aria-hidden="true"><circle cx="12" cy="12" r="8"/><polyline points="12 8 12 12 15 14"/></svg>
-              <span>GitHub Actions</span>
+              <span>24/7 Scheduled Sync</span>
             </div>
           </div>
         </div>
 
         <div class="cap-zone">
-          <span class="mono tile-label">WHAT I BUILD ACROSS INDUSTRIES</span>
+          <span class="mono tile-label">SOLUTIONS ACROSS INDUSTRIES</span>
           <div class="pill-cloud">
             <span class="cap-pill">Payroll Engines</span>
             <span class="cap-pill">Client Portals</span>
@@ -279,7 +428,7 @@
         </div>
 
         <div class="cap-zone">
-          <span class="mono tile-label">FLEXIBLE OPTIONS &middot; PICK WHAT YOU NEED</span>
+          <span class="mono tile-label">FLEXIBLE OPTIONS</span>
           <div class="turnaround-list mono">
             <div class="turn-chip"><strong>3&ndash;6d</strong><span>Messy Sheet Rescue</span></div>
             <div class="turn-chip"><strong>1&ndash;2w</strong><span>Automated Sheet Only</span></div>
@@ -287,12 +436,14 @@
           </div>
           <span class="mono muted-xs quote-note">Fixed-scope quote after a free 30-min inquiry</span>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Always-Visible Contact & Free 30-Min Inquiry Tile -->
-      <section id="contact-tile" class="tile tile-direct span-4">
+    <!-- Section 03: Always-Visible Free 30-Min Inquiry Stage -->
+    <section id="contact" class="section-block section-contact">
+      <div id="contact-tile" class="tile tile-direct">
         <div>
-          <span class="mono tile-label accent-emerald">FREE 30-MINUTE INQUIRY</span>
+          <span class="mono tile-label accent-emerald">03 / FREE 30-MINUTE INQUIRY</span>
           <h2>Start with a free 30-minute inquiry.</h2>
           <p class="hero-line">Show me your messy sheet, automation goal, or website idea&mdash;get a clear plan and fixed quote.</p>
         </div>
@@ -301,14 +452,66 @@
           <a href="mailto:muhammad.essam811@gmail.com?subject=30-Min%20Inquiry%20%E2%80%94%20Sheets%20%2F%20Portal" class="btn btn-secondary">Email Me</a>
           <a href="https://www.linkedin.com/in/muhammad-essam-deepscope-md-cfo-cmo/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &nearr;</a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <footer class="bento-footer mono">
-      <span>Muhammad Essam &middot; Sheets, Automation &amp; Custom Websites &middot; Free 30-Min Inquiry Available</span>
+      <span>Muhammad Essam &middot; Google Sheets, Automation &amp; Custom Websites &middot; Free 30-Min Inquiry Available</span>
       <span>2026</span>
     </footer>
   </main>
+
+  <!-- UpSkill Portal Interactive Modal -->
+  <div id="upskill-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono tile-label accent-emerald">INTERACTIVE PORTAL PREVIEW</span>
+          <h3 id="modal-title">UpSkill Academy Workspace</h3>
+        </div>
+        <button type="button" class="btn-chip-ghost mono" id="close-upskill-modal" aria-label="Close modal">Close &times;</button>
+      </div>
+
+      <div class="portal-toolbar">
+        <div class="segmented" id="portal-role-switch" role="group" aria-label="Portal Role Switcher">
+          <button type="button" class="seg-btn is-active" data-role="trainee">Trainee Workspace</button>
+          <button type="button" class="seg-btn" data-role="instructor">Instructor Studio</button>
+        </div>
+        <span class="mono muted-xs" id="portal-role-badge">TRAINEE WORKSPACE</span>
+      </div>
+
+      <div id="portal-trainee-view" class="modal-portal-body">
+        <div class="kpi-row">
+          <div class="kpi-mini"><span class="mono muted-xs">SESSIONS</span><strong class="mono tabular-nums">03 / 20</strong></div>
+          <div class="kpi-mini"><span class="mono muted-xs">DRILLS</span><strong class="mono tabular-nums">12.5 hrs</strong></div>
+          <div class="kpi-mini"><span class="mono muted-xs">STAR SCORE</span><strong class="mono tabular-nums">4.8 / 5</strong></div>
+        </div>
+        <div class="modal-info-box">
+          <div class="modal-box-head">
+            <span class="mono">SESSION 04 &middot; EXECUTIVE STORYTELLING</span>
+            <span class="status-pill ok mono">SYNCED</span>
+          </div>
+          <p class="muted-xs">Audio recorder unlocked; Sessions 01&ndash;03 rubrics loaded from cloud database.</p>
+        </div>
+      </div>
+
+      <div id="portal-instructor-view" class="modal-portal-body" hidden>
+        <div class="modal-info-box">
+          <div class="modal-box-head">
+            <span class="mono">AUDIO DRILL QUEUE &middot; COHORT 01</span>
+            <span class="status-pill warn mono" id="instructor-review-status">AWAITING RUBRIC</span>
+          </div>
+          <p class="muted-xs">Trainee #A-14 submitted Session 04 audio (01:42). Grade submission:</p>
+          <div class="rating-row" id="instructor-stars" role="group" aria-label="Score Submission">
+            <button type="button" class="chip-btn" data-score="4.0">4.0 / 5</button>
+            <button type="button" class="chip-btn" data-score="4.5">4.5 / 5</button>
+            <button type="button" class="chip-btn" data-score="5.0">5.0 / 5</button>
+          </div>
+          <p class="phone-feedback mono" id="instructor-grade-note">Pick a score to simulate cloud rubric sync.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Free 30-Min Inquiry Booking Modal -->
   <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
@@ -364,58 +567,6 @@
           <button type="button" class="btn-chip-ghost mono" id="booking-edit-btn">Edit</button>
         </div>
         <span class="mono muted-xs" id="booking-copy-status"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- UpSkill Portal Interactive Modal -->
-  <div id="upskill-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="mono tile-label accent-emerald">INTERACTIVE PORTAL PREVIEW</span>
-          <h3 id="modal-title">UpSkill Academy Workspace</h3>
-        </div>
-        <button type="button" class="btn-chip-ghost mono" id="close-upskill-modal" aria-label="Close modal">Close &times;</button>
-      </div>
-
-      <div class="portal-toolbar">
-        <div class="segmented" id="portal-role-switch" role="group" aria-label="Portal Role Switcher">
-          <button type="button" class="seg-btn is-active" data-role="trainee">Trainee Workspace</button>
-          <button type="button" class="seg-btn" data-role="instructor">Instructor Studio</button>
-        </div>
-        <span class="mono muted-xs" id="portal-role-badge">TRAINEE WORKSPACE</span>
-      </div>
-
-      <div id="portal-trainee-view" class="modal-portal-body">
-        <div class="kpi-row">
-          <div class="kpi-mini"><span class="mono muted-xs">SESSIONS</span><strong class="mono tabular-nums">03 / 20</strong></div>
-          <div class="kpi-mini"><span class="mono muted-xs">DRILLS</span><strong class="mono tabular-nums">12.5 hrs</strong></div>
-          <div class="kpi-mini"><span class="mono muted-xs">STAR SCORE</span><strong class="mono tabular-nums">4.8 / 5</strong></div>
-        </div>
-        <div class="modal-info-box">
-          <div class="modal-box-head">
-            <span class="mono">SESSION 04 &middot; EXECUTIVE STORYTELLING</span>
-            <span class="status-pill ok mono">SYNCED</span>
-          </div>
-          <p class="muted-xs">Audio recorder unlocked; Sessions 01&ndash;03 rubrics loaded from Supabase.</p>
-        </div>
-      </div>
-
-      <div id="portal-instructor-view" class="modal-portal-body" hidden>
-        <div class="modal-info-box">
-          <div class="modal-box-head">
-            <span class="mono">AUDIO DRILL QUEUE &middot; COHORT 01</span>
-            <span class="status-pill warn mono" id="instructor-review-status">AWAITING RUBRIC</span>
-          </div>
-          <p class="muted-xs">Trainee #A-14 submitted Session 04 audio (01:42). Grade submission:</p>
-          <div class="rating-row" id="instructor-stars" role="group" aria-label="Score Submission">
-            <button type="button" class="chip-btn" data-score="4.0">4.0 / 5</button>
-            <button type="button" class="chip-btn" data-score="4.5">4.5 / 5</button>
-            <button type="button" class="chip-btn" data-score="5.0">5.0 / 5</button>
-          </div>
-          <p class="phone-feedback mono" id="instructor-grade-note">Pick a score to simulate Supabase rubric sync.</p>
-        </div>
       </div>
     </div>
   </div>
