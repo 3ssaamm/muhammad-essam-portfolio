@@ -1,0 +1,25 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mStemL" x1="13.5" y1="12" x2="13.5" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="mStemR" x1="50.5" y1="12" x2="50.5" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="mFoldR" x1="32" y1="36" x2="52" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="mFoldL" x1="11" y1="14" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="52%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="12" width="11" height="40" rx="5.5" fill="url(#mStemL)"/>
+  <rect x="45" y="12" width="11" height="40" rx="5.5" fill="url(#mStemR)"/>
+  <path d="M 46.61 13.61 A 5.5 5.5 0 0 1 54.39 21.39 L 35.89 39.89 A 5.5 5.5 0 0 1 28.11 32.11 Z" fill="url(#mFoldR)"/>
+  <path d="M 17.39 13.61 L 35.89 32.11 A 5.5 5.5 0 0 1 28.11 39.89 L 9.61 21.39 A 5.5 5.5 0 0 1 17.39 13.61 Z" fill="url(#mFoldL)"/>
+</svg>

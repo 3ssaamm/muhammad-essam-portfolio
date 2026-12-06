@@ -195,21 +195,34 @@ code {
 }
 
 .brand-mark {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
 }
 
+.brand-logo-svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-text-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
 .brand-name {
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--ink-primary);
   letter-spacing: -0.02em;
 }
 
 .brand-sub {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
@@ -1549,11 +1562,24 @@ code {
   border-bottom: 1px solid var(--border-glass);
 }
 
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.footer-logo-svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .footer-brand-name {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--emerald-bright);
-  margin-bottom: 10px;
 }
 
 .footer-bio {
