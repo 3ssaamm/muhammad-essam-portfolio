@@ -458,177 +458,32 @@ code {
 }
 
 /* ==========================================================================
-   iPhone 18 Pro Max Hardware Frame Component
+   Solid Composite iPhone 18 Pro Max Components & Home Preview Cards
    ========================================================================== */
-.iphone-frame {
-  position: relative;
+.iphone-solid-btn {
+  display: block;
   width: 100%;
-  max-width: 245px;
   margin: 0 auto;
-  padding: 8px;
-  border-radius: 38px;
-  background: linear-gradient(145deg, #434a46 0%, #141816 52%, #2f3532 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.65),
-    0 22px 44px rgba(0, 0, 0, 0.6);
-  display: block;
-}
-
-.iphone-frame::before {
-  content: "";
-  position: absolute;
-  left: -3px;
-  top: 72px;
-  width: 3px;
-  height: 30px;
-  border-radius: 2px 0 0 2px;
-  background: #3a403d;
-  box-shadow: 0 40px 0 #3a403d;
-}
-
-.iphone-frame::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 90px;
-  width: 3px;
-  height: 44px;
-  border-radius: 0 2px 2px 0;
-  background: #3a403d;
-}
-
-.iphone-display {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-radius: 30px;
-  overflow: hidden;
-  background: #0a0d0b;
-}
-
-.iphone-statusbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 8px 14px 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  user-select: none;
-}
-
-.iphone-theme-finance .iphone-display {
-  background: #ffffff;
-}
-
-.iphone-theme-finance .iphone-statusbar {
-  background: #1b5e20;
-  color: #ffffff;
-}
-
-.iphone-theme-dark .iphone-display {
-  background: #141820;
-}
-
-.iphone-theme-dark .iphone-statusbar {
-  background: #1d2430;
-  color: #ffffff;
-}
-
-.iphone-theme-light .iphone-display {
-  background: #fbf9f6;
-}
-
-.iphone-theme-light .iphone-statusbar {
-  background: #fbf9f6;
-  color: #141413;
-}
-
-.iphone-time {
-  min-width: 34px;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.iphone-island {
-  width: 62px;
-  height: 17px;
-  border-radius: 999px;
-  background: #050605;
-  flex-shrink: 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.iphone-status-icons {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  min-width: 56px;
-}
-
-.iphone-screen {
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 17.6;
-  overflow: hidden;
-  flex: 1;
-}
-
-.iphone-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-.iphone-home-bar-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 6px 0;
-  background: rgba(10, 12, 11, 0.96);
-}
-
-.iphone-theme-finance .iphone-home-bar-wrap {
-  background: #ffffff;
-}
-
-.iphone-theme-dark .iphone-home-bar-wrap {
-  background: #141820;
-}
-
-.iphone-theme-light .iphone-home-bar-wrap {
-  background: #fbf9f6;
-}
-
-.iphone-home-bar {
-  display: block;
-  width: 74px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.iphone-theme-light .iphone-home-bar,
-.iphone-theme-finance .iphone-home-bar {
-  background: rgba(20, 20, 19, 0.35);
-}
-
-button.iphone-frame {
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: zoom-in;
-  text-align: left;
-  font: inherit;
-  color: inherit;
+  transition: transform 0.22s ease;
+}
+
+.iphone-solid-btn:hover {
+  transform: translateY(-3px);
+}
+
+.iphone-solid-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
 }
 
 /* ==========================================================================
-   Full-Width Home Products Preview Band
+   Full-Width Home Products Preview Band (Uniform Tall Desktop Previews)
    ========================================================================== */
 .products-preview-grid {
   display: grid;
@@ -639,7 +494,8 @@ button.iphone-frame {
 .preview-tile {
   text-decoration: none;
   justify-content: space-between;
-  padding: 22px;
+  padding: 20px;
+  gap: 14px;
   transition: border-color 0.22s ease, transform 0.22s ease;
 }
 
@@ -651,7 +507,30 @@ button.iphone-frame {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 420px;
+  width: 100%;
+}
+
+.home-shot-frame {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  background: #0c100e;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.home-long-shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 934;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.preview-tile:hover .home-long-shot {
+  transform: scale(1.015);
 }
 
 .preview-meta h3 {
@@ -1358,16 +1237,16 @@ button.iphone-frame {
   color: var(--ink-secondary);
 }
 
-/* Real Screenshots & Full-Width Desktop + iPhone Device Stages */
+/* Real Screenshots & Full-Width Desktop + iPhone Device Stages (Always Side-by-Side) */
 .website-device-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 265px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 4.35fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.8vw, 28px);
   align-items: center;
 }
 
-.website-device-stage .iphone-frame {
-  max-width: 265px;
+.website-device-stage .iphone-solid-btn {
+  max-width: 280px;
 }
 
 .mini-browser {
@@ -1420,6 +1299,7 @@ button.iphone-frame {
 
 .real-shot-img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
@@ -1517,8 +1397,12 @@ button.iphone-frame {
 .finance-phones-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(12px, 2vw, 24px);
   align-items: center;
+}
+
+.finance-phones-pair .iphone-solid-btn {
+  max-width: 270px;
 }
 
 /* ==========================================================================
@@ -1929,7 +1813,7 @@ button.iphone-frame {
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1120px) {
   .products-preview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1937,14 +1821,9 @@ button.iphone-frame {
 
 @media (max-width: 1024px) {
   .hero-bento,
-  .website-device-stage,
   .finance-real-card,
   .tile-capabilities {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .website-device-stage {
-    gap: 22px;
   }
 
   .footer-grid {
@@ -1993,7 +1872,6 @@ button.iphone-frame {
   }
 
   .products-preview-grid,
-  .finance-phones-pair,
   .gs-payslip-grid,
   .stack-icon-grid,
   .booking-two-col,
@@ -2003,9 +1881,5 @@ button.iphone-frame {
 
   .gs-p-total {
     grid-column: span 1;
-  }
-
-  .website-device-stage .iphone-frame {
-    max-width: 245px;
   }
 }
