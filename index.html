@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Essam — Google Sheets, Automation &amp; Custom Portals</title>
-  <meta name="description" content="Google Sheets underneath. Custom software on top. Real business automations, formatted reporting, custom portals, and live websites.">
+  <meta name="description" content="Google Sheets underneath. Custom software on top. Automated Google Sheets, business workflows, custom web portals, and live websites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Ambient Liquid Light Stage Behind Glass -->
   <div class="liquid-bg-stage" aria-hidden="true">
     <div class="bg-grid-layer"></div>
     <div class="ambient-blob blob-1"></div>
@@ -21,14 +20,15 @@
 
   <header class="bento-header">
     <div class="bento-container header-inner">
-      <a href="#top" class="brand-mark">
+      <a href="index.html" class="brand-mark">
         <span class="brand-name">Muhammad Essam</span>
         <span class="brand-sub">Sheets &middot; Automation &middot; Portals</span>
       </a>
-      <nav class="header-nav" aria-label="Quick navigation">
-        <a href="#work">Selected Work</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#contact">Contact</a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="index.html" class="is-nav-active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
       <button type="button" class="btn btn-primary btn-xs js-open-booking">
         Book a Free 30-Min Call
@@ -37,7 +37,7 @@
   </header>
 
   <main id="top" class="bento-container page-main">
-    <!-- Hero Stage -->
+    <!-- Hero Stage (2-Column Bento with Restored Modular Flowchart) -->
     <section class="hero-stage" aria-label="Overview">
       <div class="hero-bento">
         <div class="tile tile-hero">
@@ -50,254 +50,166 @@
           </div>
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary js-open-booking">Book a Free 30-Min Call</button>
-            <a href="#work" class="btn btn-secondary">See Real Work</a>
+            <a href="products.html" class="btn btn-secondary">Explore Products &rarr;</a>
           </div>
         </div>
 
-        <!-- Real Work Preview Collage (Zero Fake Cartoons) -->
-        <div class="tile tile-hero-collage" aria-label="Shipped Work Previews">
+        <!-- Restored Green & Black Modular Systems Flowchart -->
+        <div class="tile tile-hero-figure" aria-label="Modular Systems Architecture Flowchart">
           <div class="tile-top">
-            <span class="tile-kicker">Real Shipped Systems</span>
-            <span class="muted-xs">Click any preview to jump</span>
+            <span class="tile-kicker">Modular Systems Architecture</span>
+            <span class="muted-xs">3 Flexible Layers</span>
           </div>
-          <div class="collage-grid">
-            <a href="#tile-ayoah" class="collage-shot">
-              <img src="assets/work/ayoah-desktop.png" alt="Live AYOAH Transportation website" loading="eager">
-              <span class="collage-label">AYOAH Transportation &middot; Live Site</span>
-            </a>
-            <a href="#tile-upskill" class="collage-shot">
-              <img src="assets/work/upskill-trainee.png" alt="UpSkill Academy Trainee Portal workspace" loading="eager">
-              <span class="collage-label">UpSkill Academy &middot; Web Portal</span>
-            </a>
-            <a href="#tile-finance" class="collage-shot collage-shot-phone">
-              <img src="assets/work/finance-mobile-entry.png" alt="Personal Finance Mobile Quick-Entry App" loading="eager">
-              <span class="collage-label">Finance WebApp &middot; Mobile</span>
-            </a>
+          <div class="figure-frame hero-svg-wrap">
+            <svg viewBox="0 0 520 260" class="visual-svg" role="img" aria-label="Modular stack: Google Sheets Base flows into Automated Workflows and optional Website or Portal">
+              <defs>
+                <radialGradient id="emeraldGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22c55e" stop-opacity="0.26" />
+                  <stop offset="55%" stop-color="#10b981" stop-opacity="0.10" />
+                  <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="darkGlassCard" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#19221d" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#0b0f0d" stop-opacity="0.96" />
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="265" cy="130" rx="195" ry="98" fill="url(#emeraldGlow)" />
+
+              <rect x="26" y="168" width="220" height="72" rx="12" fill="url(#darkGlassCard)" stroke="rgba(255,255,255,0.14)" />
+              <rect x="42" y="186" width="18" height="18" rx="4" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-opacity="0.6" />
+              <line x1="47" y1="191" x2="55" y2="191" stroke="#22c55e" stroke-width="1.5" />
+              <line x1="47" y1="196" x2="55" y2="196" stroke="#22c55e" stroke-width="1.5" />
+              <text x="72" y="196" class="svg-title">01. Google Sheets Base</text>
+              <text x="72" y="216" class="svg-sub">Clean structure &amp; reliable math</text>
+
+              <path d="M246 204 C290 204, 260 132, 296 132" fill="none" stroke="#22c55e" stroke-width="2" class="svg-flow-path" />
+              <circle cx="296" cy="132" r="4" fill="#22c55e" />
+
+              <rect x="148" y="92" width="230" height="74" rx="12" fill="url(#darkGlassCard)" stroke="rgba(34,197,94,0.5)" />
+              <circle cx="172" cy="122" r="10" fill="rgba(34,197,94,0.18)" stroke="#22c55e" />
+              <polyline points="168,122 171,125 177,118" fill="none" stroke="#22c55e" stroke-width="1.8" />
+              <text x="192" y="121" class="svg-title">02. Automated Workflows</text>
+              <text x="192" y="141" class="svg-sub">1-click payroll, alerts &amp; sync</text>
+
+              <path d="M378 128 C410 128, 390 56, 360 56" fill="none" stroke="#22c55e" stroke-width="2" class="svg-flow-path" />
+              <circle cx="360" cy="56" r="4" fill="#22c55e" />
+
+              <rect x="266" y="18" width="228" height="72" rx="12" fill="url(#darkGlassCard)" stroke="rgba(255,255,255,0.18)" />
+              <rect x="282" y="34" width="24" height="18" rx="4" fill="rgba(34,197,94,0.14)" stroke="#22c55e" stroke-opacity="0.7" />
+              <circle cx="288" cy="40" r="1.5" fill="#22c55e" />
+              <circle cx="293" cy="40" r="1.5" fill="#22c55e" />
+              <text x="316" y="45" class="svg-title">03. Website or Portal</text>
+              <text x="316" y="65" class="svg-sub">Optional sleek UI on top</text>
+
+              <rect x="308" y="184" width="186" height="54" rx="10" fill="rgba(10,14,12,0.85)" stroke="rgba(255,255,255,0.08)" />
+              <text x="322" y="203" class="svg-sub">SYSTEM SYNC</text>
+              <rect x="322" y="213" width="158" height="7" rx="3.5" fill="rgba(255,255,255,0.08)" />
+              <rect x="322" y="213" width="126" height="7" rx="3.5" fill="#22c55e" />
+            </svg>
+          </div>
+          <div class="hero-fig-foot mono muted-xs">
+            <span>START AT ANY LAYER</span>
+            <span class="accent-emerald">LIVE SYNCED STACK</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work -->
-    <section id="work" class="section-block">
+    <!-- Full-Width Products Preview Band (Click to Preview on Products Page) -->
+    <section id="products-preview" class="section-block">
       <div class="section-header">
         <div>
-          <h2>Selected Work</h2>
+          <h2>Products</h2>
+          <p class="section-lead">Click any product to open the full interactive workspace, live links, and full-size views.</p>
         </div>
-        <p class="section-lead">Real websites, portals, and live Google Sheets automation systems built for actual operations.</p>
+        <a href="products.html" class="btn btn-secondary">View All Products &amp; Live Demo &rarr;</a>
       </div>
 
-      <!-- 1. Fleet Payroll, Weekly Reports & Email Payslips (Authentic Google Sheets Inside Website) -->
-      <article id="tile-payroll" class="tile project-card">
-        <div class="project-head">
-          <div>
-            <p class="project-cat">Google Sheets &amp; Apps Script Automation</p>
-            <h3>Fleet Payroll, Weekly Reports &amp; Email Payslips</h3>
-            <p class="project-line">
-              1-click weekly payroll inside Google Sheets: calculates tiered rates &amp; capped loans, builds printable Payslips &amp; Weekly Reports, and emails drivers automatically.
-            </p>
-          </div>
-          <div class="tile-head-actions">
-            <button type="button" class="btn btn-secondary btn-xs" data-role="reset-btn">Reset Sample</button>
-            <a href="demos/payroll-automation.html" class="btn btn-secondary btn-xs">Open Fullscreen &nearr;</a>
-          </div>
-        </div>
-
-        <div class="gs-window">
-          <div class="gs-header-bar">
-            <div class="gs-doc-left">
-              <span class="gs-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0f9d58"/><rect x="7" y="9" width="10" height="8" fill="none" stroke="#ffffff" stroke-width="1.5"/><line x1="7" y1="13" x2="17" y2="13" stroke="#ffffff" stroke-width="1.3"/><line x1="11.5" y1="9" x2="11.5" y2="17" stroke="#ffffff" stroke-width="1.3"/></svg>
-              </span>
-              <div>
-                <div class="gs-filename">Weekly Fleet Payroll — Live Automation</div>
-                <div class="gs-menus">
-                  <span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span>
-                  <span class="gs-menu-custom">Payroll Automation &#9662;</span>
+      <div class="products-preview-grid">
+        <!-- Preview 1: Fleet Payroll & Email Payslips -->
+        <a href="products.html#payroll" class="tile preview-tile">
+          <div class="preview-visual-slot">
+            <div class="mini-gs-preview">
+              <div class="mini-gs-top">
+                <span class="gs-icon-sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0f9d58"/><rect x="7" y="9" width="10" height="8" fill="none" stroke="#ffffff" stroke-width="1.6"/><line x1="7" y1="13" x2="17" y2="13" stroke="#ffffff" stroke-width="1.3"/><line x1="11.5" y1="9" x2="11.5" y2="17" stroke="#ffffff" stroke-width="1.3"/></svg>
+                </span>
+                <div>
+                  <div class="mini-gs-title">Weekly Fleet Payroll</div>
+                  <div class="mini-gs-sub">Apps Script &middot; 1-Click Run</div>
                 </div>
               </div>
-            </div>
-            <div class="gs-toolbar-actions">
-              <button type="button" class="gs-run-btn" data-role="run-btn">&#9654; Run Weekly Payroll &amp; Email Drivers</button>
-            </div>
-          </div>
-
-          <div class="gs-formula-bar">
-            <span class="gs-fx">fx</span>
-            <span class="gs-fx-val mono" data-role="formula-bar"></span>
-          </div>
-
-          <div class="gs-dirty-banner" data-role="dirty-banner" hidden>
-            Inputs changed &mdash; click <strong>Run Weekly Payroll &amp; Email Drivers</strong> to regenerate Payslips, Weekly Report &amp; Emails.
-          </div>
-          <div class="gs-toast" data-role="sheet-toast" hidden></div>
-
-          <div class="gs-body-area">
-            <div data-sheet-panel="payables" class="sheet-scroll">
-              <table class="gs-table" aria-label="Editable Payables Sheet">
-                <thead>
-                  <tr>
-                    <th class="gs-rownum"></th>
-                    <th>A &middot; Driver</th>
-                    <th>B &middot; Tier</th>
-                    <th>C &middot; Gross ($)</th>
-                    <th>D &middot; Tolls ($)</th>
-                    <th>E &middot; Cash ($)</th>
-                    <th>F &middot; Adv ($)</th>
-                    <th>G &middot; Loan Inst. ($)</th>
-                    <th>H &middot; Live Net</th>
-                  </tr>
-                </thead>
-                <tbody data-role="payables-body"></tbody>
-              </table>
-            </div>
-
-            <div data-sheet-panel="settings" class="sheet-scroll" hidden>
-              <table class="gs-table" aria-label="Settings and Loan Amortization">
-                <thead>
-                  <tr>
-                    <th class="gs-rownum"></th>
-                    <th>A &middot; Driver</th>
-                    <th>B &middot; Commission Rule</th>
-                    <th>C &middot; Promo Gate</th>
-                    <th>D &middot; Total Loan</th>
-                    <th>E &middot; Installment</th>
-                    <th>F &middot; Deducted</th>
-                    <th>G &middot; Remaining</th>
-                    <th>H &middot; Idempotency</th>
-                  </tr>
-                </thead>
-                <tbody data-role="settings-body"></tbody>
-              </table>
-            </div>
-
-            <div data-sheet-panel="payslip" class="gs-doc-panel" hidden>
-              <div data-role="payslip-box"></div>
-            </div>
-
-            <div data-sheet-panel="report" class="gs-doc-panel" hidden>
-              <div data-role="report-box"></div>
-            </div>
-          </div>
-
-          <div class="gs-bottom-tabs" role="tablist" aria-label="Google Sheet Tabs">
-            <button type="button" class="gs-tab is-active" role="tab" aria-selected="true" data-sheet-tab="payables">Payables</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="settings">Settings &amp; Loans</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="payslip">Generated Payslip</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="report">Weekly Report</button>
-          </div>
-        </div>
-
-        <div class="email-dispatch-panel" data-role="email-box"></div>
-      </article>
-
-      <!-- 2 & 3: AYOAH Transportation + UpSkill Academy (Real Footage Cards) -->
-      <div class="two-col-projects">
-        <!-- AYOAH Transportation -->
-        <article id="tile-ayoah" class="tile project-card">
-          <div class="tile-top">
-            <p class="project-cat">Live Production Website</p>
-            <span class="muted-xs">Fleet &amp; Dispatch</span>
-          </div>
-          <div>
-            <h3>AYOAH Transportation</h3>
-            <p class="project-line">Live client-facing fleet website connected to driver recruiting, dispatch operations, and payroll.</p>
-          </div>
-
-          <div class="real-stage-ayoah">
-            <div class="mini-browser">
-              <div class="mini-browser-bar mono">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="url-pill">https://ayoahtransportation.com</span>
+              <div class="mini-gs-rows mono">
+                <div><span>Driver #104</span><span class="gs-green">$783.00</span></div>
+                <div><span>Driver #112</span><span class="gs-green">$1,233.75</span></div>
+                <div><span>Driver #118</span><span class="gs-green">$1,008.50</span></div>
               </div>
-              <button type="button" class="shot-zoom-btn" data-lightbox="assets/work/ayoah-desktop.png" data-caption="AYOAH Transportation — Live Desktop Website" aria-label="Zoom AYOAH desktop screenshot">
-                <img src="assets/work/ayoah-desktop.png" alt="Real screenshot of ayoahtransportation.com desktop website" class="real-shot-img">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <button type="button" class="ayoah-mobile-float shot-zoom-btn" data-lightbox="assets/work/ayoah-mobile.png" data-caption="AYOAH Transportation — Mobile View" aria-label="Zoom AYOAH mobile screenshot">
-              <img src="assets/work/ayoah-mobile.png" alt="Real mobile screenshot of ayoahtransportation.com" class="real-shot-img">
-            </button>
-          </div>
-
-          <div class="showcase-foot">
-            <span class="muted-xs">Production Site &middot; Responsive Mobile</span>
-            <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
-              Visit ayoahtransportation.com &nearr;
-            </a>
-          </div>
-        </article>
-
-        <!-- UpSkill Academy Website & Portal -->
-        <article id="tile-upskill" class="tile project-card">
-          <div class="tile-top">
-            <p class="project-cat">Custom Bilingual Website &amp; Portal</p>
-            <div class="segmented" id="upskill-view-switch" role="tablist" aria-label="UpSkill Real Screenshots">
-              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-upskill-shot="assets/work/upskill-home.png" data-upskill-cap="UpSkill Academy — Public Bilingual Website">Website</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="assets/work/upskill-trainee.png" data-upskill-cap="UpSkill Portal — Trainee 5-Tab Workspace">Trainee Portal</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="assets/work/upskill-instructor.png" data-upskill-cap="UpSkill Portal — Instructor Studio">Instructor Studio</button>
+              <div class="mini-gs-flow">
+                <span>Payables</span>
+                <span>&rarr; Payslips</span>
+                <span>&rarr; Weekly Report</span>
+                <span>&rarr; Email PDF</span>
+              </div>
             </div>
           </div>
-          <div>
-            <h3>UpSkill Academy Website &amp; Portal</h3>
-            <p class="project-line">Bilingual training platform with role-isolated Trainee &amp; Instructor dashboards, audio drill grading, attendance, and automated emails.</p>
+          <div class="preview-meta">
+            <h3>Fleet Payroll &amp; Email Payslips</h3>
+            <p class="muted-xs">Google Sheets automation + email dispatch</p>
           </div>
+        </a>
 
-          <div class="mini-browser">
-            <div class="mini-browser-bar mono">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="url-pill" id="upskill-url-bar">upskill-academy / public-website</span>
+        <!-- Preview 2: AYOAH Transportation (iPhone 18 Pro Max) -->
+        <a href="products.html#ayoah" class="tile preview-tile">
+          <div class="preview-visual-slot">
+            <div class="iphone-frame">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <div class="iphone-screen">
+                <img src="assets/work/ayoah-iphone.png" alt="AYOAH Transportation live mobile website inside iPhone 18 Pro Max frame" loading="eager">
+              </div>
+              <div class="iphone-home-bar" aria-hidden="true"></div>
             </div>
-            <button type="button" class="shot-zoom-btn" id="upskill-zoom-trigger" data-lightbox="assets/work/upskill-home.png" data-caption="UpSkill Academy — Public Bilingual Website" aria-label="Zoom UpSkill screenshot">
-              <img src="assets/work/upskill-home.png" alt="Real screenshot of UpSkill Academy website and portal" id="upskill-preview-img" class="real-shot-img">
-              <span class="zoom-hint">Click to zoom</span>
-            </button>
           </div>
+          <div class="preview-meta">
+            <h3>AYOAH Transportation</h3>
+            <p class="muted-xs">Live Website &middot; Fleet Ops</p>
+          </div>
+        </a>
 
-          <div class="showcase-foot">
-            <span class="muted-xs" id="upskill-caption-label">Public Website &middot; Trainee &amp; Instructor Portals</span>
-            <button type="button" class="btn btn-secondary btn-xs" id="upskill-quick-zoom">
-              View Fullsize
-            </button>
+        <!-- Preview 3: UpSkill Academy (iPhone 18 Pro Max) -->
+        <a href="products.html#upskill" class="tile preview-tile">
+          <div class="preview-visual-slot">
+            <div class="iphone-frame">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <div class="iphone-screen">
+                <img src="assets/work/upskill-iphone.png" alt="UpSkill Academy live mobile website inside iPhone 18 Pro Max frame" loading="eager">
+              </div>
+              <div class="iphone-home-bar" aria-hidden="true"></div>
+            </div>
           </div>
-        </article>
+          <div class="preview-meta">
+            <h3>UpSkill Academy</h3>
+            <p class="muted-xs">Live Bilingual Website &amp; Portal</p>
+          </div>
+        </a>
+
+        <!-- Preview 4: Personal Finance WebApp (iPhone 18 Pro Max) -->
+        <a href="products.html#finance" class="tile preview-tile">
+          <div class="preview-visual-slot">
+            <div class="iphone-frame">
+              <div class="iphone-island" aria-hidden="true"></div>
+              <div class="iphone-screen">
+                <img src="assets/work/finance-iphone-entry.png" alt="Personal Finance Quick-Entry WebApp inside iPhone 18 Pro Max frame" loading="eager">
+              </div>
+              <div class="iphone-home-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="preview-meta">
+            <h3>Personal Finance WebApp</h3>
+            <p class="muted-xs">Google Sheets Mobile App</p>
+          </div>
+        </a>
       </div>
-
-      <!-- 4. Personal Finance Suite & Mobile Web App (Real Sanitized Captures) -->
-      <article id="tile-finance" class="tile project-card finance-real-card">
-        <div class="finance-info-col">
-          <div>
-            <p class="project-cat">Google Sheets Ledger &amp; Mobile Web App</p>
-            <h3>Personal Finance Suite &amp; Mobile Web App</h3>
-            <p class="project-line">
-              An 8-tab formula-first Google Sheets financial suite paired with a custom mobile quick-entry web app built directly on top of the spreadsheet.
-            </p>
-          </div>
-          <ul class="clean-feature-list">
-            <li>8 reconciled tabs covering transactions, loans, investments, and recurring bills</li>
-            <li>Inline math in mobile entry (type <code>120+45</code>) with instant budget pace alerts</li>
-            <li>Automated credit card installment sync &amp; scheduled 80% / 100% email warnings</li>
-            <li>Verified with 38 automated unit tests and 0.00 wallet reconciliation variance</li>
-          </ul>
-        </div>
-
-        <div class="finance-phones-pair">
-          <div class="real-phone-card">
-            <div class="phone-notch-bar mono"><span>9:41</span><span>Quick Entry</span></div>
-            <button type="button" class="shot-zoom-btn" data-lightbox="assets/work/finance-mobile-entry.png" data-caption="Personal Finance Mobile WebApp — Inline Math Expense Entry (Sample Data)" aria-label="Zoom mobile quick entry screenshot">
-              <img src="assets/work/finance-mobile-entry.png" alt="Real mobile screenshot of Personal Finance Quick-Entry WebApp" class="real-phone-img">
-              <span class="zoom-hint">Click to zoom</span>
-            </button>
-          </div>
-          <div class="real-phone-card">
-            <div class="phone-notch-bar mono"><span>9:41</span><span>Budgets &amp; Sync</span></div>
-            <button type="button" class="shot-zoom-btn" data-lightbox="assets/work/finance-mobile-budgets.png" data-caption="Personal Finance Mobile WebApp — Live Budget Pace & Reconciliation (Sample Data)" aria-label="Zoom mobile budgets screenshot">
-              <img src="assets/work/finance-mobile-budgets.png" alt="Real mobile screenshot of Personal Finance Budgets and Reconciliation view" class="real-phone-img">
-              <span class="zoom-hint">Click to zoom</span>
-            </button>
-          </div>
-        </div>
-      </article>
     </section>
 
     <!-- Capabilities & Flexible Options -->
@@ -380,23 +292,67 @@
         </div>
       </div>
     </section>
-
-    <footer class="bento-footer">
-      <span>Muhammad Essam &middot; Google Sheets, Automation &amp; Custom Websites</span>
-      <span>2026</span>
-    </footer>
   </main>
 
-  <!-- Image Lightbox Modal -->
-  <div id="image-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-    <div class="lightbox-card">
-      <div class="lightbox-head">
-        <span id="lightbox-caption" class="lightbox-cap">Screenshot Preview</span>
-        <button type="button" class="btn-chip-ghost" id="close-lightbox" aria-label="Close image preview">Close &times;</button>
+  <!-- MageSheet-Style 4-Column Studio Footer -->
+  <footer class="studio-footer">
+    <div class="bento-container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-name">Muhammad Essam</div>
+          <p class="footer-bio">
+            Google Sheets automation &amp; custom web software. I automate your business on Google Sheets, then build the website or web portal when you outgrow it.
+          </p>
+          <div class="footer-live-links">
+            <span>Live sites built:</span>
+            <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer">AYOAH Transportation &nearr;</a>
+            <span>&middot;</span>
+            <a href="https://upskill-academy.pages.dev/" target="_blank" rel="noopener noreferrer">UpSkill Academy &nearr;</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">PRODUCTS</h4>
+          <a href="products.html#payroll">Fleet Payroll Engine</a>
+          <a href="products.html#ayoah">AYOAH Transportation</a>
+          <a href="products.html#upskill">UpSkill Academy Portal</a>
+          <a href="products.html#finance">Personal Finance WebApp</a>
+          <a href="products.html">All Products</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">SERVICES</h4>
+          <a href="index.html#capabilities">Messy Sheet Rescue</a>
+          <a href="index.html#capabilities">Automated Sheet Only</a>
+          <a href="index.html#capabilities">Sheet + Website / Portal</a>
+          <button type="button" class="footer-link-btn js-open-booking">Book a Free 30-Min Call</button>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">CONNECT</h4>
+          <a href="mailto:muhammad.essam811@gmail.com">Email Me</a>
+          <a href="https://www.linkedin.com/in/muhammad-essam-deepscope-md-cfo-cmo/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+          <a href="https://github.com/3ssaamm" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+          <a href="demos/payroll-automation.html">Fullscreen Payroll Demo</a>
+        </div>
       </div>
-      <img src="" alt="Expanded project screenshot" id="lightbox-img" class="lightbox-img">
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Muhammad Essam. All rights reserved.</span>
+        <div class="footer-icons">
+          <a href="mailto:muhammad.essam811@gmail.com" aria-label="Email Muhammad Essam">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><polyline points="4 7 12 13 20 7"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-essam-deepscope-md-cfo-cmo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5m0 2a3 3 0 0 1 6 0v3"/></svg>
+          </a>
+          <a href="https://github.com/3ssaamm" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </footer>
 
   <!-- Free 30-Min Inquiry Booking Modal -->
   <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
@@ -456,7 +412,6 @@
     </div>
   </div>
 
-  <script src="js/payroll-sheet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

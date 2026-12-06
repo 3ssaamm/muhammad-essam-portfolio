@@ -69,13 +69,13 @@
   // ---------------------------------------------------------------------------
   function initPayrollAutomation() {
     if (!window.PayrollSheetDemo) return;
-    var root = document.getElementById("tile-payroll");
+    var root = document.getElementById("payroll");
     if (!root) return;
     window.PayrollSheetDemo.create({ root: root });
   }
 
   // ---------------------------------------------------------------------------
-  // 2. UpSkill Real Screenshot Switcher
+  // 2. UpSkill Real Screenshot Switcher (Live Site + Live Portal + Workspaces)
   // ---------------------------------------------------------------------------
   function initUpskillSwitcher() {
     var switcher = document.getElementById("upskill-view-switch");
@@ -83,14 +83,14 @@
     var zoomBtn = document.getElementById("upskill-zoom-trigger");
     var urlBar = document.getElementById("upskill-url-bar");
     var capLabel = document.getElementById("upskill-caption-label");
-    var quickZoom = document.getElementById("upskill-quick-zoom");
 
     if (!switcher || !previewImg || !zoomBtn) return;
 
     var urlLabels = {
-      "assets/work/upskill-home.png": "upskill-academy / public-website",
-      "assets/work/upskill-trainee.png": "upskill-academy / portal-trainee",
-      "assets/work/upskill-instructor.png": "upskill-academy / portal-instructor"
+      "assets/work/upskill-live-desktop.png": "https://upskill-academy.pages.dev/",
+      "assets/work/upskill-portal-live.png": "https://upskill-academy.pages.dev/portal/",
+      "assets/work/upskill-trainee.png": "https://upskill-academy.pages.dev/portal/ (Trainee)",
+      "assets/work/upskill-instructor.png": "https://upskill-academy.pages.dev/portal/ (Instructor)"
     };
 
     switcher.querySelectorAll("[data-upskill-shot]").forEach(function (btn) {
@@ -107,16 +107,10 @@
         previewImg.src = shot;
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
-        if (urlBar) urlBar.textContent = urlLabels[shot] || "upskill-academy";
+        if (urlBar) urlBar.textContent = urlLabels[shot] || "https://upskill-academy.pages.dev/";
         if (capLabel) capLabel.textContent = cap;
       });
     });
-
-    if (quickZoom) {
-      quickZoom.addEventListener("click", function () {
-        zoomBtn.click();
-      });
-    }
   }
 
   // ---------------------------------------------------------------------------

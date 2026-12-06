@@ -1,12 +1,11 @@
-# Muhammad Essam — Portfolio
+# Muhammad Essam — Studio Portfolio
 
-iOS Liquid Glass Dark-Emerald portfolio showcasing **real production work** and an embedded **Google Sheets Payroll Automation Replay**:
+2-page iOS Liquid Glass Dark-Emerald portfolio featuring real production sites, custom portals, realistic iPhone 18 Pro Max frames, and an interactive Google Sheets automation replay:
 
-- **Fleet Payroll, Weekly Reports & Email Payslips:** Interactive Google Sheets workspace (`js/payroll-sheet.js`, `demos/payroll-automation.html`) demonstrating 1-click payroll calculations, idempotent loan amortization, formatted Payslips, Weekly Reports, and automated driver email previews.
-- **AYOAH Transportation:** Real desktop & mobile captures (`assets/work/ayoah-desktop.png`, `assets/work/ayoah-mobile.png`) of https://ayoahtransportation.com/.
-- **UpSkill Academy Website & Portal:** Real captures (`assets/work/upskill-home.png`, `assets/work/upskill-trainee.png`, `assets/work/upskill-instructor.png`).
-- **Personal Finance Suite & Mobile WebApp:** Real sanitized mobile captures (`assets/work/finance-mobile-entry.png`, `assets/work/finance-mobile-budgets.png`).
-
-## Optional Booking Calendar
-
-By default, **Book a Free 30-Min Call** opens a modal that prepares an email draft + copyable summary for `muhammad.essam811@gmail.com`. To open a Cal.com / Calendly page instead, paste your link into `BOOKING_URL` at line 5 of `js/app.js`.
+- `index.html` — Home overview with the Modular Systems Flowchart, full-width iPhone-framed **Products** preview strip, Capabilities & Flexible Options, Free 30-Min Call CTA, and 4-column studio footer.
+- `products.html` — Dedicated Products page housing:
+  - **Fleet Payroll, Weekly Reports & Email Payslips** (`js/payroll-sheet.js`, `demos/payroll-automation.html`)
+  - **AYOAH Transportation** (https://ayoahtransportation.com/)
+  - **UpSkill Academy Website & Portal** (https://upskill-academy.pages.dev/ and https://upskill-academy.pages.dev/portal/)
+  - **Personal Finance Suite & Mobile Web App**
+- `assets/work/` — Real desktop & scrollbar-trimmed mobile captures (`ayoah-desktop.png`, `ayoah-iphone.png`, `upskill-live-desktop.png`, `upskill-portal-live.png`, `upskill-iphone.png`, `upskill-trainee.png`, `upskill-instructor.png`, `finance-iphone-entry.png`, `finance-iphone-budgets.png`).

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Muhammad Essam — Anti-AI iOS Liquid Glass Portfolio + Embedded Google Sheets
+   Muhammad Essam — Studio Portfolio (Liquid Glass + iPhone 18 Pro Max + Sheets)
    ========================================================================== */
 
 :root {
@@ -46,7 +46,7 @@ body {
   position: relative;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   margin: 0;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -78,6 +78,10 @@ code {
 .muted-xs {
   font-size: 0.75rem;
   color: var(--ink-muted);
+}
+
+.accent-emerald {
+  color: var(--emerald) !important;
 }
 
 .bento-container {
@@ -223,8 +227,13 @@ code {
   transition: color 0.15s ease;
 }
 
-.header-nav a:hover {
+.header-nav a:hover,
+.header-nav a.is-nav-active {
   color: var(--ink-primary);
+}
+
+.header-nav a.is-nav-active {
+  color: var(--emerald-bright);
 }
 
 /* ==========================================================================
@@ -248,7 +257,7 @@ code {
   flex-direction: column;
   gap: 18px;
   overflow: hidden;
-  transition: border-color 0.22s ease;
+  transition: border-color 0.22s ease, transform 0.22s ease;
 }
 
 .tile::before {
@@ -355,7 +364,7 @@ code {
 }
 
 /* ==========================================================================
-   Hero & Real Preview Collage
+   Hero & Restored Modular Flowchart
    ========================================================================== */
 .hero-stage {
   padding: 40px 0 32px;
@@ -398,57 +407,338 @@ code {
   padding-top: 8px;
 }
 
-.collage-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 0.72fr;
-  gap: 12px;
-  align-items: stretch;
-  flex: 1;
-}
-
-.collage-shot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.tile-hero-figure {
   justify-content: space-between;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border-glass);
-  background: var(--glass-inset);
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.collage-shot:hover {
-  border-color: rgba(34, 197, 94, 0.45);
-  transform: translateY(-2px);
+.hero-fig-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-.collage-shot img {
+.figure-frame {
   width: 100%;
-  height: 190px;
+  border-radius: 14px;
+  background: rgba(5, 8, 6, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px;
+  overflow: hidden;
+}
+
+.visual-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-title {
+  fill: #fafafa;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.svg-sub {
+  fill: #8d9690;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+}
+
+.svg-flow-path {
+  stroke-dasharray: 6 5;
+  animation: flowDash 1.6s linear infinite;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+/* ==========================================================================
+   iPhone 18 Pro Max Hardware Frame Component
+   ========================================================================== */
+.iphone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 245px;
+  margin: 0 auto;
+  padding: 9px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #3e4541 0%, #151917 50%, #2f3532 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.65),
+    0 22px 44px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.iphone-frame::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 72px;
+  width: 3px;
+  height: 30px;
+  border-radius: 2px 0 0 2px;
+  background: #3a403d;
+  box-shadow: 0 40px 0 #3a403d;
+}
+
+.iphone-frame::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 90px;
+  width: 3px;
+  height: 44px;
+  border-radius: 0 2px 2px 0;
+  background: #3a403d;
+}
+
+.iphone-island {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 17px;
+  border-radius: 999px;
+  background: #040504;
+  z-index: 3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.iphone-screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0a0d0b;
+}
+
+.iphone-screen img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
   display: block;
 }
 
-.collage-label {
-  padding: 8px 10px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  background: rgba(8, 12, 10, 0.9);
-  border-top: 1px solid var(--border-glass);
+.iphone-home-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 3;
+}
+
+/* Compact Overlapping iPhone 18 Pro Max for Desktop Cards */
+.iphone-frame-sm {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  z-index: 4;
+  width: 132px;
+  padding: 5px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #434a46 0%, #151917 55%, #2f3532 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+  cursor: zoom-in;
+  display: block;
+}
+
+.iphone-island-sm {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 9px;
+  border-radius: 999px;
+  background: #040504;
+  z-index: 3;
+}
+
+.iphone-screen-sm {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #0a0d0b;
+}
+
+.iphone-screen-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.iphone-home-bar-sm {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 3;
 }
 
 /* ==========================================================================
-   Sections & Project Cards
+   Full-Width Home Products Preview Band
+   ========================================================================== */
+.products-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.preview-tile {
+  text-decoration: none;
+  justify-content: space-between;
+  padding: 22px;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.preview-tile:hover {
+  transform: translateY(-3px);
+}
+
+.preview-visual-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.preview-meta h3 {
+  font-size: 1.15rem;
+  margin-bottom: 3px;
+}
+
+/* Mini Google Sheets Preview Card on Home */
+.mini-gs-preview {
+  width: 100%;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #202124;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.mini-gs-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e3e7;
+}
+
+.gs-icon-sm {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.gs-icon-sm svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mini-gs-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #202124;
+}
+
+.mini-gs-sub {
+  font-size: 0.72rem;
+  color: #137333;
+  font-weight: 600;
+}
+
+.mini-gs-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.mini-gs-rows > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 9px;
+  background: #f8f9fa;
+  border: 1px solid #e0e2e0;
+  border-radius: 6px;
+}
+
+.gs-green {
+  color: #137333;
+  font-weight: 700;
+}
+
+.mini-gs-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #e0e3e7;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #137333;
+}
+
+/* ==========================================================================
+   Sections, Products Page & Embedded Google Sheets
    ========================================================================== */
 .section-block {
-  padding: 40px 0;
+  padding: 36px 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.products-intro {
+  padding: 40px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.products-intro h1 {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  margin-bottom: 6px;
+}
+
+.jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.products-stack {
+  gap: 28px;
 }
 
 .section-header {
@@ -462,10 +752,11 @@ code {
 .section-header h2 {
   font-size: clamp(1.85rem, 2.8vw, 2.45rem);
   line-height: 1.1;
+  margin-bottom: 6px;
 }
 
 .section-lead {
-  max-width: 44ch;
+  max-width: 48ch;
   font-size: 0.96rem;
 }
 
@@ -507,9 +798,7 @@ code {
   gap: 22px;
 }
 
-/* ==========================================================================
-   Authentic Embedded Google Sheets Chrome (Light Workspace Inside Dark Card)
-   ========================================================================== */
+/* Google Sheets Chrome */
 .gs-window {
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -757,7 +1046,6 @@ code {
   white-space: nowrap;
 }
 
-/* Generated Payslip & Weekly Report Panels inside Sheet */
 .gs-doc-panel {
   padding: 18px 20px;
   background: #ffffff;
@@ -904,7 +1192,6 @@ code {
   color: #444746;
 }
 
-/* Google Sheets Bottom Tabs */
 .gs-bottom-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -939,7 +1226,7 @@ code {
   border-bottom-color: #137333;
 }
 
-/* Automated Driver Email Dispatched Strip */
+/* Email Dispatched Panel */
 .email-dispatch-panel {
   border-radius: 12px;
   border: 1px solid var(--border-glass);
@@ -1041,12 +1328,10 @@ code {
   color: var(--ink-secondary);
 }
 
-/* ==========================================================================
-   Real Screenshots & Browser/Phone Frames
-   ========================================================================== */
-.real-stage-ayoah {
+/* Real Screenshots & Browser Frames */
+.real-stage-device {
   position: relative;
-  padding-bottom: 14px;
+  padding-bottom: 18px;
 }
 
 .mini-browser {
@@ -1086,7 +1371,7 @@ code {
   text-overflow: ellipsis;
 }
 
-.shot-zoom-btn {
+.shot-zoom-btn:not(.iphone-frame):not(.iphone-frame-sm) {
   position: relative;
   display: block;
   width: 100%;
@@ -1127,21 +1412,6 @@ code {
 
 .shot-zoom-btn:hover .zoom-hint {
   opacity: 1;
-}
-
-.ayoah-mobile-float {
-  position: absolute;
-  right: 14px;
-  bottom: 0;
-  width: 112px;
-  border-radius: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
-  background: #0b0f0d;
-}
-
-.ayoah-mobile-float .real-shot-img {
-  aspect-ratio: 9 / 17;
 }
 
 .segmented {
@@ -1187,7 +1457,7 @@ code {
 /* Personal Finance Real Card */
 .finance-real-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 28px;
   align-items: center;
 }
@@ -1211,39 +1481,12 @@ code {
 .finance-phones-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.real-phone-card {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 20px;
-  background: rgba(6, 10, 8, 0.88);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.phone-notch-bar {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-  padding: 0 4px 6px;
-  border-bottom: 1px solid var(--border-glass);
-}
-
-.real-phone-img {
-  width: 100%;
-  aspect-ratio: 9 / 17.5;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 12px;
-  display: block;
+  gap: 20px;
+  align-items: center;
 }
 
 /* ==========================================================================
-   Capabilities & Flexible Options
+   Capabilities & Contact
    ========================================================================== */
 .tile-capabilities {
   display: grid;
@@ -1324,11 +1567,8 @@ code {
   color: var(--emerald-bright);
 }
 
-/* ==========================================================================
-   Contact, Footer, Chips & Modals (Booking + Lightbox)
-   ========================================================================== */
 .section-contact {
-  padding-bottom: 24px;
+  padding-bottom: 48px;
 }
 
 .tile-direct {
@@ -1350,17 +1590,129 @@ code {
   gap: 10px;
 }
 
-.bento-footer {
+/* ==========================================================================
+   MageSheet-Style 4-Column Studio Footer
+   ========================================================================== */
+.studio-footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(6, 10, 8, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid var(--border-glass);
+  padding: 48px 0 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.footer-brand-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--emerald-bright);
+  margin-bottom: 10px;
+}
+
+.footer-bio {
+  font-size: 0.88rem;
+  max-width: 38ch;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.footer-live-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.footer-live-links a {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-col h4 {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.footer-col a,
+.footer-link-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--emerald-bright);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.footer-col a:hover,
+.footer-link-btn:hover {
+  color: var(--ink-primary);
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 18px 0 38px;
+  gap: 14px;
+  padding-top: 22px;
   font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
+.footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-icons a {
+  color: var(--ink-secondary);
+  display: inline-flex;
+  transition: color 0.15s ease;
+}
+
+.footer-icons a:hover {
+  color: var(--emerald-bright);
+}
+
+.footer-icons svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   Chips & Modals (Booking + Lightbox)
+   ========================================================================== */
 .chip-btn {
   appearance: none;
   background: rgba(255, 255, 255, 0.05);
@@ -1535,8 +1887,15 @@ code {
    Reduced Motion & Responsive Breakpoints
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .ambient-blob {
+  .ambient-blob,
+  .svg-flow-path {
     animation: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .products-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1546,6 +1905,10 @@ code {
   .finance-real-card,
   .tile-capabilities {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .gs-report-kpis {
@@ -1589,11 +1952,12 @@ code {
     border-radius: 18px;
   }
 
-  .collage-grid,
+  .products-preview-grid,
   .finance-phones-pair,
   .gs-payslip-grid,
   .stack-icon-grid,
-  .booking-two-col {
+  .booking-two-col,
+  .footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1601,8 +1965,8 @@ code {
     grid-column: span 1;
   }
 
-  .ayoah-mobile-float {
-    width: 82px;
+  .iphone-frame-sm {
+    width: 90px;
     right: 8px;
   }
 }
