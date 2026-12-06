@@ -176,6 +176,22 @@ code {
 /* ==========================================================================
    Sticky Liquid Glass Header
    ========================================================================== */
+/* Top Scroll Progress Hairline & Scrolled Header State */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #10b981 0%, #22c55e 60%, #86efac 100%);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
 .bento-header {
   position: sticky;
   top: 0;
@@ -184,6 +200,33 @@ code {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--border-glass);
+  transition: background-color 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.bento-header.is-scrolled {
+  background: rgba(5, 9, 7, 0.88);
+  border-bottom-color: rgba(34, 197, 94, 0.24);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Linear / Stripe Blur-to-Sharp Scroll Reveals (Progressive Enhancement) */
+html.has-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+html.has-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
+  will-change: auto;
 }
 
 .header-inner {
@@ -343,10 +386,21 @@ code {
   background: var(--emerald);
   color: #041209;
   border-color: rgba(74, 222, 128, 0.5);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-primary:hover {
   background: var(--emerald-bright);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+}
+
+.btn-primary:active {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.975);
 }
 
 .btn-secondary {
@@ -470,6 +524,22 @@ code {
   }
 }
 
+.svg-sync-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: syncBarPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes syncBarPulse {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.55));
+  }
+}
+
 /* ==========================================================================
    Solid Composite iPhone 18 Pro Max Components & Home Preview Cards
    ========================================================================== */
@@ -509,11 +579,12 @@ code {
   justify-content: space-between;
   padding: 20px;
   gap: 14px;
-  transition: border-color 0.22s ease, transform 0.22s ease;
+  transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: border-color 0.22s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .preview-tile:hover {
-  transform: translateY(-3px);
+  --ty: -4px;
 }
 
 .preview-visual-slot {
@@ -1285,6 +1356,14 @@ code {
   max-width: none;
   z-index: 4;
   filter: drop-shadow(-14px 18px 28px rgba(0, 0, 0, 0.62));
+  transform: translate3d(0, calc(var(--py, 0px) + var(--hover-y, 0px)), 0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.website-device-stage .iphone-solid-btn:hover {
+  --hover-y: -4px;
+  transform: translate3d(0, calc(var(--py, 0px) + var(--hover-y, 0px)), 0);
 }
 
 .mini-browser {
@@ -1339,7 +1418,12 @@ code {
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 0.25s ease;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.real-shot-img.is-swapping {
+  opacity: 0.14;
+  transform: scale(0.992);
 }
 
 .shot-zoom-btn:hover .real-shot-img {
@@ -1717,6 +1801,22 @@ code {
   padding: 16px;
 }
 
+@keyframes modalSpringIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop:not([hidden]) .modal-card,
+.modal-backdrop:not([hidden]) .lightbox-card {
+  animation: modalSpringIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .modal-card {
   width: 100%;
   max-width: 560px;
@@ -1856,8 +1956,28 @@ code {
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .ambient-blob,
-  .svg-flow-path {
+  .svg-flow-path,
+  .svg-sync-bar {
     animation: none;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+
+  html.has-motion [data-reveal],
+  html.has-motion [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .preview-tile,
+  .btn-primary,
+  .website-device-stage .iphone-solid-btn {
+    transform: none !important;
+    transition: none;
   }
 }
 

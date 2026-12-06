@@ -92,11 +92,13 @@
       "assets/work/upskill-trainee.png": "https://upskill-academy.pages.dev/portal/ (Trainee)",
       "assets/work/upskill-instructor.png": "https://upskill-academy.pages.dev/portal/ (Instructor)"
     };
+    var swapTimer = null;
 
     switcher.querySelectorAll("[data-upskill-shot]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var shot = btn.getAttribute("data-upskill-shot");
         var cap = btn.getAttribute("data-upskill-cap") || "UpSkill Academy";
+        if (!shot) return;
 
         switcher.querySelectorAll("[data-upskill-shot]").forEach(function (b) {
           var active = b === btn;
@@ -104,11 +106,23 @@
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
 
-        previewImg.src = shot;
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
         if (urlBar) urlBar.textContent = urlLabels[shot] || "https://upskill-academy.pages.dev/";
         if (capLabel) capLabel.textContent = cap;
+
+        if (previewImg.getAttribute("src") === shot) return;
+        if (swapTimer) window.clearTimeout(swapTimer);
+        previewImg.classList.add("is-swapping");
+        swapTimer = window.setTimeout(function () {
+          var clearSwap = function () {
+            previewImg.classList.remove("is-swapping");
+          };
+          previewImg.onload = clearSwap;
+          previewImg.src = shot;
+          if (previewImg.complete) clearSwap();
+          window.setTimeout(clearSwap, 180);
+        }, 110);
       });
     });
   }
@@ -281,9 +295,199 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 5. Linear / Stripe Precision Scroll Reveals, Vertical Parallax & Tilt Motion
+  // ---------------------------------------------------------------------------
+  function initMotionSystem() {
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    var coarsePointer =
+      window.matchMedia &&
+      window.matchMedia("(pointer: coarse)").matches;
+
+    document.documentElement.classList.add("has-motion");
+
+    // 5a. Top Emerald Scroll-Progress Hairline + Header Scrolled State
+    var progressBar = document.createElement("div");
+    progressBar.className = "scroll-progress-bar";
+    progressBar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progressBar);
+
+    var header = document.querySelector(".bento-header");
+
+    // 5b. Tag & Stagger Reveal Targets
+    var singleSelectors = [
+      ".tile-hero",
+      ".tile-hero-figure",
+      ".section-header",
+      ".tile-capabilities",
+      ".tile-direct",
+      ".project-card"
+    ];
+    singleSelectors.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (!el.hasAttribute("data-reveal")) {
+          el.setAttribute("data-reveal", "");
+        }
+      });
+    });
+
+    var heroFig = document.querySelector(".tile-hero-figure");
+    if (heroFig) heroFig.style.setProperty("--reveal-delay", "110ms");
+
+    document.querySelectorAll(".preview-tile").forEach(function (el, idx) {
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--reveal-delay", (idx % 4) * 85 + "ms");
+    });
+
+    document.querySelectorAll(".footer-grid > div").forEach(function (el, idx) {
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--reveal-delay", idx * 75 + "ms");
+    });
+
+    var revealEls = Array.prototype.slice.call(
+      document.querySelectorAll("[data-reveal]")
+    );
+
+    function revealVisibleNow() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      revealEls.forEach(function (el) {
+        if (el.classList.contains("is-revealed")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top <= vh + 40 && rect.bottom >= -40) {
+          el.classList.add("is-revealed");
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach(function (el) {
+        io.observe(el);
+      });
+    } else {
+      revealEls.forEach(function (el) {
+        el.classList.add("is-revealed");
+      });
+    }
+
+    window.requestAnimationFrame(revealVisibleNow);
+    window.setTimeout(revealVisibleNow, 900);
+
+    // 5c. Scroll Progress + Vertical-Only Parallax (Products Phones & Hero SVG Layers)
+    var parallaxPhones = Array.prototype.slice.call(
+      document.querySelectorAll(".website-device-stage .iphone-solid-btn")
+    );
+    var heroLayers = [
+      { el: document.getElementById("svg-layer-1"), factor: 7 },
+      { el: document.getElementById("svg-layer-2"), factor: 3.5 },
+      { el: document.getElementById("svg-layer-3"), factor: -6 }
+    ].filter(function (item) {
+      return Boolean(item.el);
+    });
+
+    var scrollTicking = false;
+    function updateScrollEffects() {
+      scrollTicking = false;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var docHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      var progress = Math.min(Math.max(scrollY / docHeight, 0), 1);
+      progressBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollY > 24);
+      }
+
+      revealVisibleNow();
+
+      if (!coarsePointer) {
+        var vh = window.innerHeight || 900;
+        var midScreen = vh * 0.5;
+        parallaxPhones.forEach(function (phone) {
+          var rect = phone.getBoundingClientRect();
+          var center = rect.top + rect.height * 0.5;
+          var norm = Math.max(-1, Math.min(1, (center - midScreen) / vh));
+          phone.style.setProperty("--py", (norm * 14).toFixed(1) + "px");
+        });
+
+        var heroNorm = Math.min(1, scrollY / Math.max(vh * 0.85, 360));
+        heroLayers.forEach(function (item) {
+          item.el.setAttribute(
+            "transform",
+            "translate(0 " + (heroNorm * item.factor).toFixed(1) + ")"
+          );
+        });
+      }
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollEffects);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollEffects();
+
+    // 5d. Subtle 3D Liquid-Glass Card Tilt & Magnetic Primary CTA
+    if (!coarsePointer) {
+      document.querySelectorAll(".preview-tile").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var nx = (e.clientX - r.left) / r.width - 0.5;
+          var ny = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty("--rx", (-ny * 4.2).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (nx * 4.2).toFixed(2) + "deg");
+          card.style.setProperty("--ty", "-4px");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+          card.style.setProperty("--ty", "0px");
+        });
+      });
+
+      document.querySelectorAll(".btn-primary").forEach(function (btn) {
+        btn.addEventListener("pointermove", function (e) {
+          var r = btn.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var nx = (e.clientX - r.left) / r.width - 0.5;
+          var ny = (e.clientY - r.top) / r.height - 0.5;
+          btn.style.setProperty("--mag-x", (nx * 6).toFixed(1) + "px");
+          btn.style.setProperty("--mag-y", (ny * 5).toFixed(1) + "px");
+        });
+        btn.addEventListener("pointerleave", function () {
+          btn.style.setProperty("--mag-x", "0px");
+          btn.style.setProperty("--mag-y", "0px");
+        });
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
+    initMotionSystem();
     initLiquidCursor();
     initPayrollAutomation();
     initUpskillSwitcher();
