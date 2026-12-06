@@ -108,7 +108,8 @@
 
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
-        if (urlBar) urlBar.textContent = urlLabels[shot] || "https://upskill-academy.pages.dev/";
+        var urlKey = shot.replace(/^\.\.\//, "");
+        if (urlBar) urlBar.textContent = urlLabels[urlKey] || "https://upskill-academy.pages.dev/";
         if (capLabel) capLabel.textContent = cap;
 
         if (previewImg.getAttribute("src") === shot) return;
@@ -335,28 +336,29 @@
     });
 
     var heroFig = document.querySelector(".tile-hero-figure");
-    if (heroFig) heroFig.style.setProperty("--reveal-delay", "110ms");
+    if (heroFig) heroFig.style.setProperty("--reveal-delay", "160ms");
 
     document.querySelectorAll(".preview-tile").forEach(function (el, idx) {
       el.setAttribute("data-reveal", "");
-      el.style.setProperty("--reveal-delay", (idx % 4) * 85 + "ms");
+      el.style.setProperty("--reveal-delay", (idx % 4) * 120 + "ms");
     });
 
     document.querySelectorAll(".footer-grid > div").forEach(function (el, idx) {
       el.setAttribute("data-reveal", "");
-      el.style.setProperty("--reveal-delay", idx * 75 + "ms");
+      el.style.setProperty("--reveal-delay", idx * 95 + "ms");
     });
 
     var revealEls = Array.prototype.slice.call(
       document.querySelectorAll("[data-reveal]")
     );
 
-    function revealVisibleNow() {
+    function revealInView(thresholdRatio) {
       var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var limit = vh * (thresholdRatio || 0.94);
       revealEls.forEach(function (el) {
         if (el.classList.contains("is-revealed")) return;
         var rect = el.getBoundingClientRect();
-        if (rect.top <= vh + 40 && rect.bottom >= -40) {
+        if (rect.top <= limit && rect.bottom >= 0) {
           el.classList.add("is-revealed");
         }
       });
@@ -372,7 +374,7 @@
             }
           });
         },
-        { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.12, rootMargin: "0px 0px -70px 0px" }
       );
       revealEls.forEach(function (el) {
         io.observe(el);
@@ -383,17 +385,18 @@
       });
     }
 
-    window.requestAnimationFrame(revealVisibleNow);
-    window.setTimeout(revealVisibleNow, 900);
+    window.requestAnimationFrame(function () {
+      revealInView(0.92);
+    });
 
     // 5c. Scroll Progress + Vertical-Only Parallax (Products Phones & Hero SVG Layers)
     var parallaxPhones = Array.prototype.slice.call(
       document.querySelectorAll(".website-device-stage .iphone-solid-btn")
     );
     var heroLayers = [
-      { el: document.getElementById("svg-layer-1"), factor: 7 },
-      { el: document.getElementById("svg-layer-2"), factor: 3.5 },
-      { el: document.getElementById("svg-layer-3"), factor: -6 }
+      { el: document.getElementById("svg-layer-1"), factor: 16 },
+      { el: document.getElementById("svg-layer-2"), factor: 6 },
+      { el: document.getElementById("svg-layer-3"), factor: -16 }
     ].filter(function (item) {
       return Boolean(item.el);
     });
@@ -413,7 +416,7 @@
         header.classList.toggle("is-scrolled", scrollY > 24);
       }
 
-      revealVisibleNow();
+      revealInView(0.94);
 
       if (!coarsePointer) {
         var vh = window.innerHeight || 900;
@@ -422,7 +425,7 @@
           var rect = phone.getBoundingClientRect();
           var center = rect.top + rect.height * 0.5;
           var norm = Math.max(-1, Math.min(1, (center - midScreen) / vh));
-          phone.style.setProperty("--py", (norm * 14).toFixed(1) + "px");
+          phone.style.setProperty("--py", (norm * 34).toFixed(1) + "px");
         });
 
         var heroNorm = Math.min(1, scrollY / Math.max(vh * 0.85, 360));
@@ -455,9 +458,9 @@
           if (!r.width || !r.height) return;
           var nx = (e.clientX - r.left) / r.width - 0.5;
           var ny = (e.clientY - r.top) / r.height - 0.5;
-          card.style.setProperty("--rx", (-ny * 4.2).toFixed(2) + "deg");
-          card.style.setProperty("--ry", (nx * 4.2).toFixed(2) + "deg");
-          card.style.setProperty("--ty", "-4px");
+          card.style.setProperty("--rx", (-ny * 11).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (nx * 11).toFixed(2) + "deg");
+          card.style.setProperty("--ty", "-8px");
         });
         card.addEventListener("pointerleave", function () {
           card.style.setProperty("--rx", "0deg");
@@ -472,8 +475,8 @@
           if (!r.width || !r.height) return;
           var nx = (e.clientX - r.left) / r.width - 0.5;
           var ny = (e.clientY - r.top) / r.height - 0.5;
-          btn.style.setProperty("--mag-x", (nx * 6).toFixed(1) + "px");
-          btn.style.setProperty("--mag-y", (ny * 5).toFixed(1) + "px");
+          btn.style.setProperty("--mag-x", (nx * 10).toFixed(1) + "px");
+          btn.style.setProperty("--mag-y", (ny * 8).toFixed(1) + "px");
         });
         btn.addEventListener("pointerleave", function () {
           btn.style.setProperty("--mag-x", "0px");
