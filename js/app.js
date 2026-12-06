@@ -65,7 +65,104 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Free 30-Min Inquiry Booking Modal
+  // 1. Embedded Google Sheets Payroll Automation Demo
+  // ---------------------------------------------------------------------------
+  function initPayrollAutomation() {
+    if (!window.PayrollSheetDemo) return;
+    var root = document.getElementById("tile-payroll");
+    if (!root) return;
+    window.PayrollSheetDemo.create({ root: root });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. UpSkill Real Screenshot Switcher
+  // ---------------------------------------------------------------------------
+  function initUpskillSwitcher() {
+    var switcher = document.getElementById("upskill-view-switch");
+    var previewImg = document.getElementById("upskill-preview-img");
+    var zoomBtn = document.getElementById("upskill-zoom-trigger");
+    var urlBar = document.getElementById("upskill-url-bar");
+    var capLabel = document.getElementById("upskill-caption-label");
+    var quickZoom = document.getElementById("upskill-quick-zoom");
+
+    if (!switcher || !previewImg || !zoomBtn) return;
+
+    var urlLabels = {
+      "assets/work/upskill-home.png": "upskill-academy / public-website",
+      "assets/work/upskill-trainee.png": "upskill-academy / portal-trainee",
+      "assets/work/upskill-instructor.png": "upskill-academy / portal-instructor"
+    };
+
+    switcher.querySelectorAll("[data-upskill-shot]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var shot = btn.getAttribute("data-upskill-shot");
+        var cap = btn.getAttribute("data-upskill-cap") || "UpSkill Academy";
+
+        switcher.querySelectorAll("[data-upskill-shot]").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        previewImg.src = shot;
+        zoomBtn.setAttribute("data-lightbox", shot);
+        zoomBtn.setAttribute("data-caption", cap);
+        if (urlBar) urlBar.textContent = urlLabels[shot] || "upskill-academy";
+        if (capLabel) capLabel.textContent = cap;
+      });
+    });
+
+    if (quickZoom) {
+      quickZoom.addEventListener("click", function () {
+        zoomBtn.click();
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Global Screenshot Lightbox Modal
+  // ---------------------------------------------------------------------------
+  function initLightbox() {
+    var modal = document.getElementById("image-lightbox");
+    var closeBtn = document.getElementById("close-lightbox");
+    var imgEl = document.getElementById("lightbox-img");
+    var capEl = document.getElementById("lightbox-caption");
+
+    if (!modal || !imgEl || !capEl) return;
+
+    function openLightbox(src, caption) {
+      imgEl.src = src;
+      capEl.textContent = caption || "Screenshot Preview";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var src = trigger.getAttribute("data-lightbox");
+        var cap = trigger.getAttribute("data-caption");
+        if (src) openLightbox(src, cap);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeLightbox();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Free 30-Min Inquiry Booking Modal
   // ---------------------------------------------------------------------------
   function initBookingModal() {
     var modal = document.getElementById("booking-modal");
@@ -190,230 +287,13 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Project 01: SheetPortal Embedded Toggle (Sheet Backend <-> Driver Portal)
-  // ---------------------------------------------------------------------------
-  function initEmbeddedSheetPortal() {
-    if (!window.SheetPortalEngine) return;
-
-    var sheetBody = document.getElementById("sp-sheet-body");
-    var portalContainer = document.getElementById("sp-portal-view");
-    var formulaBar = document.getElementById("sp-formula-bar");
-    var sheetView = document.getElementById("sp-sheet-view");
-    var switcher = document.getElementById("sp-mode-switch");
-
-    if (!sheetBody || !portalContainer || !sheetView || !switcher) return;
-
-    window.SheetPortalEngine.create({
-      sheetBody: sheetBody,
-      portalContainer: portalContainer,
-      formulaBar: formulaBar
-    });
-
-    switcher.querySelectorAll(".seg-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var mode = btn.getAttribute("data-sp-mode");
-        switcher.querySelectorAll(".seg-btn").forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        var showSheet = mode === "sheet";
-        sheetView.hidden = !showSheet;
-        portalContainer.hidden = showSheet;
-      });
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 3. Project 02: Mobile Phone Quick-Entry App + Live Budget Pace
-  // ---------------------------------------------------------------------------
-  function parseSimpleMath(expr) {
-    var cleaned = String(expr || "").replace(/\s+/g, "");
-    if (!cleaned || !/^[0-9.+]+([+-][0-9.]+)*$/.test(cleaned)) {
-      return null;
-    }
-    var tokens = cleaned.match(/[+-]?[0-9.]+/g);
-    if (!tokens) return null;
-    var sum = 0;
-    for (var i = 0; i < tokens.length; i += 1) {
-      var num = parseFloat(tokens[i]);
-      if (!Number.isFinite(num)) return null;
-      sum += num;
-    }
-    return sum > 0 ? Math.round(sum * 100) / 100 : null;
-  }
-
-  function initPhoneQuickEntry() {
-    var exprInput = document.getElementById("fin-expr");
-    var catsGroup = document.getElementById("fin-cats");
-    var logBtn = document.getElementById("fin-log-btn");
-    var resetBtn = document.getElementById("fin-reset-btn");
-    var feedbackEl = document.getElementById("fin-feedback");
-    var barsEl = document.getElementById("fin-budget-bars");
-
-    if (!exprInput || !catsGroup || !barsEl) return;
-
-    var selectedCat = "Food";
-
-    var initialBudgets = {
-      Food: { spent: 340, cap: 500 },
-      Fuel: { spent: 145, cap: 220 },
-      Bills: { spent: 190, cap: 240 },
-      Tools: { spent: 95, cap: 150 }
-    };
-
-    var budgets = JSON.parse(JSON.stringify(initialBudgets));
-
-    function renderBars() {
-      barsEl.innerHTML = "";
-      Object.keys(budgets).forEach(function (cat) {
-        var b = budgets[cat];
-        var pct = Math.round((b.spent / b.cap) * 100);
-        var widthPct = Math.min(100, pct);
-        var statusLabel = "ON TRACK";
-        var statusClass = "ok";
-        var fillClass = "";
-
-        if (pct > 100) {
-          statusLabel = "OVER BUDGET";
-          statusClass = "over";
-          fillClass = "is-over";
-        } else if (pct >= 80) {
-          statusLabel = "NEAR LIMIT";
-          statusClass = "warn";
-          fillClass = "is-warn";
-        }
-
-        var row = document.createElement("div");
-        row.className = "phone-bar-row";
-        row.innerHTML =
-          '<div class="phone-bar-top">' +
-            "<span>" + cat + "</span>" +
-            '<span class="mono tabular-nums">' + pct + "%</span>" +
-            '<span class="status-pill mono ' + statusClass + '">' + statusLabel + "</span>" +
-          "</div>" +
-          '<div class="phone-track"><div class="phone-fill ' + fillClass + '" style="width:' + widthPct + '%"></div></div>';
-        barsEl.appendChild(row);
-      });
-    }
-
-    catsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        selectedCat = btn.getAttribute("data-cat") || "Food";
-        catsGroup.querySelectorAll(".chip-btn").forEach(function (b) {
-          b.classList.toggle("is-active", b === btn);
-        });
-      });
-    });
-
-    if (logBtn) {
-      logBtn.addEventListener("click", function () {
-        var parsed = parseSimpleMath(exprInput.value);
-        if (parsed === null) {
-          feedbackEl.textContent = "Use numbers or +/- math (e.g. 120+45).";
-          return;
-        }
-        budgets[selectedCat].spent =
-          Math.round((budgets[selectedCat].spent + parsed) * 100) / 100;
-        feedbackEl.textContent =
-          "Logged $" + parsed.toFixed(2) + " to " + selectedCat + ".";
-        renderBars();
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener("click", function () {
-        budgets = JSON.parse(JSON.stringify(initialBudgets));
-        exprInput.value = "120+45";
-        feedbackEl.textContent = "Inline math ready (120+45 -> $165).";
-        renderBars();
-      });
-    }
-
-    renderBars();
-  }
-
-  // ---------------------------------------------------------------------------
-  // 4. Project 04: UpSkill Academy Portal Interactive Modal
-  // ---------------------------------------------------------------------------
-  function initUpskillModal() {
-    var openBtn = document.getElementById("open-upskill-modal");
-    var closeBtn = document.getElementById("close-upskill-modal");
-    var modal = document.getElementById("upskill-modal");
-    var switcher = document.getElementById("portal-role-switch");
-    var traineeView = document.getElementById("portal-trainee-view");
-    var instructorView = document.getElementById("portal-instructor-view");
-    var roleBadge = document.getElementById("portal-role-badge");
-    var starsGroup = document.getElementById("instructor-stars");
-    var gradeNote = document.getElementById("instructor-grade-note");
-    var reviewStatus = document.getElementById("instructor-review-status");
-
-    if (!openBtn || !modal) return;
-
-    function openModal() {
-      modal.hidden = false;
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-    }
-
-    openBtn.addEventListener("click", openModal);
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
-    });
-
-    if (switcher && traineeView && instructorView) {
-      switcher.querySelectorAll(".seg-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var role = btn.getAttribute("data-role");
-          switcher.querySelectorAll(".seg-btn").forEach(function (b) {
-            b.classList.toggle("is-active", b === btn);
-          });
-          var isTrainee = role === "trainee";
-          traineeView.hidden = !isTrainee;
-          instructorView.hidden = isTrainee;
-          if (roleBadge) {
-            roleBadge.textContent = isTrainee
-              ? "TRAINEE WORKSPACE"
-              : "INSTRUCTOR STUDIO";
-          }
-        });
-      });
-    }
-
-    if (starsGroup && gradeNote && reviewStatus) {
-      starsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var score = btn.getAttribute("data-score");
-          starsGroup.querySelectorAll(".chip-btn").forEach(function (b) {
-            b.classList.toggle("is-active", b === btn);
-          });
-          reviewStatus.textContent = "GRADED " + score + " / 5";
-          reviewStatus.className = "status-pill ok mono";
-          gradeNote.textContent =
-            "Synced " + score + "/5 STAR rubric to cloud database.";
-        });
-      });
-    }
-  }
-
-  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
     initLiquidCursor();
+    initPayrollAutomation();
+    initUpskillSwitcher();
+    initLightbox();
     initBookingModal();
-    initEmbeddedSheetPortal();
-    initPhoneQuickEntry();
-    initUpskillModal();
   });
 })();
