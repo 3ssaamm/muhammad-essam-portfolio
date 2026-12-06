@@ -533,6 +533,19 @@ code {
   transform: scale(1.015);
 }
 
+.home-phone-only-img {
+  width: 70%;
+  max-width: 236px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.25s ease;
+}
+
+.preview-tile:hover .home-phone-only-img {
+  transform: translateY(-4px) scale(1.015);
+}
+
 .preview-meta h3 {
   font-size: 1.15rem;
   margin-bottom: 3px;
@@ -1237,16 +1250,21 @@ code {
   color: var(--ink-secondary);
 }
 
-/* Real Screenshots & Full-Width Desktop + iPhone Device Stages (Always Side-by-Side) */
+/* Real Screenshots & Full-Width Desktop + Overlapping Bigger iPhone (Always Locked) */
 .website-device-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 4.35fr) minmax(0, 1fr);
-  gap: clamp(10px, 1.8vw, 28px);
-  align-items: center;
+  position: relative;
+  padding-right: 18%;
+  padding-bottom: 18px;
 }
 
 .website-device-stage .iphone-solid-btn {
-  max-width: 280px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24.5%;
+  max-width: none;
+  z-index: 4;
+  filter: drop-shadow(-14px 18px 28px rgba(0, 0, 0, 0.62));
 }
 
 .mini-browser {
