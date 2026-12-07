@@ -351,43 +351,37 @@
     var revealEls = Array.prototype.slice.call(
       document.querySelectorAll("[data-reveal]")
     );
+    var revealsReady = false;
 
-    function revealInView(thresholdRatio) {
+    function updateRevealStates() {
       var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      var limit = vh * (thresholdRatio || 0.94);
+      var headerH = header ? header.getBoundingClientRect().height : 68;
+      var enterBottomLimit = vh * 0.94;
+      var enterTopLimit = Math.max(40, headerH - 20);
+      var exitTopLimit = Math.min(20, headerH - 48);
+      var exitBottomLimit = vh + 12;
+
       revealEls.forEach(function (el) {
-        if (el.classList.contains("is-revealed")) return;
         var rect = el.getBoundingClientRect();
-        if (rect.top <= limit && rect.bottom >= 0) {
-          el.classList.add("is-revealed");
+        if (el.classList.contains("is-revealed")) {
+          if (rect.bottom <= exitTopLimit) {
+            el.classList.remove("is-revealed");
+            el.classList.add("reveal-from-top");
+          } else if (rect.top >= exitBottomLimit) {
+            el.classList.remove("is-revealed");
+            el.classList.remove("reveal-from-top");
+          }
+        } else {
+          if (rect.bottom <= exitTopLimit) {
+            el.classList.add("reveal-from-top");
+          } else if (rect.top >= exitBottomLimit) {
+            el.classList.remove("reveal-from-top");
+          } else if (rect.top <= enterBottomLimit && rect.bottom >= enterTopLimit) {
+            el.classList.add("is-revealed");
+          }
         }
       });
     }
-
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -70px 0px" }
-      );
-      revealEls.forEach(function (el) {
-        io.observe(el);
-      });
-    } else {
-      revealEls.forEach(function (el) {
-        el.classList.add("is-revealed");
-      });
-    }
-
-    window.requestAnimationFrame(function () {
-      revealInView(0.92);
-    });
 
     // 5c. Scroll Progress + Vertical-Only Parallax (Products Phones & Hero SVG Layers)
     var parallaxPhones = Array.prototype.slice.call(
@@ -416,7 +410,9 @@
         header.classList.toggle("is-scrolled", scrollY > 24);
       }
 
-      revealInView(0.94);
+      if (revealsReady) {
+        updateRevealStates();
+      }
 
       if (!coarsePointer) {
         var vh = window.innerHeight || 900;
@@ -438,17 +434,24 @@
       }
     }
 
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!scrollTicking) {
-          scrollTicking = true;
-          window.requestAnimationFrame(updateScrollEffects);
-        }
-      },
-      { passive: true }
-    );
+    function scheduleScrollUpdate() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollEffects);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleScrollUpdate);
+
     updateScrollEffects();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        revealsReady = true;
+        updateRevealStates();
+      });
+    });
 
     // 5d. Subtle 3D Liquid-Glass Card Tilt & Magnetic Primary CTA
     if (!coarsePointer) {
