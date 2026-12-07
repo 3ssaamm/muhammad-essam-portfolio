@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261207g">
+  <link rel="stylesheet" href="../css/styles.css?v=20261207h">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -28,15 +28,21 @@
           <span class="brand-sub">Sheets &middot; Automation &middot; Portals</span>
         </span>
       </a>
-      <nav class="header-nav" aria-label="Primary navigation">
+      <nav class="header-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="../">Home</a>
         <a href="./" class="is-nav-active">Products</a>
         <a href="../#capabilities">Capabilities</a>
         <a href="../#contact">Contact</a>
       </nav>
-      <button type="button" class="btn btn-primary btn-xs js-open-booking">
-        Book a Free 30-Min Call
-      </button>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-xs js-open-booking">
+          <span class="cta-label-full">Book a Free 30-Min Call</span>
+          <span class="cta-label-short">Book Call</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -196,18 +202,18 @@
 
       <!-- 3: UpSkill Academy Website & Portal (Single-Screen Desktop + Overlapping iPhone 18 Pro Max) -->
       <article id="upskill" class="tile project-card">
-        <div class="tile-top">
-          <p class="project-cat">Live Website &amp; Custom Portal</p>
+        <div class="upskill-card-head">
+          <div class="upskill-title-col">
+            <p class="project-cat">Live Website &amp; Custom Portal</p>
+            <h3>UpSkill Academy Website &amp; Portal</h3>
+            <p class="project-line">Live bilingual training platform with role-isolated Trainee &amp; Instructor portals, audio drill grading, attendance, and automated emails.</p>
+          </div>
           <div class="segmented" id="upskill-view-switch" role="tablist" aria-label="UpSkill Real Screenshots">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-upskill-shot="../assets/work/upskill-live-desktop.png" data-upskill-cap="UpSkill Academy — Live Website">Live Website</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-portal-live.png" data-upskill-cap="UpSkill Academy — Live Portal Gate">Live Portal</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-trainee.png" data-upskill-cap="UpSkill Portal — Trainee 5-Tab Workspace">Trainee View</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-instructor.png" data-upskill-cap="UpSkill Portal — Instructor Studio">Instructor View</button>
           </div>
-        </div>
-        <div>
-          <h3>UpSkill Academy Website &amp; Portal</h3>
-          <p class="project-line">Live bilingual training platform with role-isolated Trainee &amp; Instructor portals, audio drill grading, attendance, and automated emails.</p>
         </div>
 
         <div class="website-device-stage">
@@ -402,6 +408,6 @@
   </div>
 
   <script src="../js/payroll-sheet.js?v=20261207f"></script>
-  <script src="../js/app.js?v=20261207g"></script>
+  <script src="../js/app.js?v=20261207h"></script>
 </body>
 </html>

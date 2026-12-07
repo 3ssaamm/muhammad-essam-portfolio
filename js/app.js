@@ -490,10 +490,59 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 6. Mobile Navigation Drawer
+  // ---------------------------------------------------------------------------
+  function initMobileNav() {
+    var header = document.querySelector(".bento-header");
+    var btn = document.getElementById("mobile-menu-btn");
+    var nav = document.getElementById("primary-nav");
+    if (!header || !btn || !nav) return;
+
+    function setOpen(open) {
+      header.classList.toggle("is-menu-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!header.classList.contains("is-menu-open"));
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (header.classList.contains("is-menu-open") && !header.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("is-menu-open")) {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener(
+      "resize",
+      function () {
+        if (window.innerWidth > 768 && header.classList.contains("is-menu-open")) {
+          setOpen(false);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
     initMotionSystem();
+    initMobileNav();
     initLiquidCursor();
     initPayrollAutomation();
     initUpskillSwitcher();

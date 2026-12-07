@@ -315,6 +315,39 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   color: var(--emerald-bright);
 }
 
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cta-label-short {
+  display: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+.menu-bars i {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
 /* ==========================================================================
    iOS Liquid Glass Tiles
    ========================================================================== */
@@ -1501,6 +1534,23 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   opacity: 1;
 }
 
+.upskill-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+}
+
+#payroll,
+#ayoah,
+#upskill,
+#finance,
+#products-preview,
+#capabilities,
+#contact {
+  scroll-margin-top: 84px;
+}
+
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2056,29 +2106,129 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   }
 }
 
+@media (max-width: 768px) {
+  .header-inner {
+    min-height: 58px;
+    padding: 10px 14px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .brand-logo-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .cta-label-full {
+    display: none;
+  }
+
+  .cta-label-short {
+    display: inline;
+  }
+
+  .header-actions .btn-xs {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .bento-header.is-menu-open .mobile-menu-btn {
+    border-color: rgba(34, 197, 94, 0.5);
+    background: rgba(34, 197, 94, 0.14);
+  }
+
+  .bento-header.is-menu-open .menu-bars i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .bento-header.is-menu-open .menu-bars i:nth-child(2) {
+    opacity: 0;
+  }
+
+  .bento-header.is-menu-open .menu-bars i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 10px 14px 14px;
+    background: rgba(6, 11, 8, 0.96);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border-bottom: 1px solid rgba(34, 197, 94, 0.28);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    z-index: 45;
+  }
+
+  .bento-header.is-menu-open .header-nav {
+    display: flex;
+  }
+
+  .header-nav a {
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .header-nav a.is-nav-active {
+    background: rgba(34, 197, 94, 0.12);
+  }
+
+  #payroll,
+  #ayoah,
+  #upskill,
+  #finance,
+  #products-preview,
+  #capabilities,
+  #contact {
+    scroll-margin-top: 72px;
+  }
+}
+
 @media (max-width: 640px) {
   .bento-container {
     max-width: 100%;
     padding: 0 14px;
   }
 
-  .header-inner {
-    flex-wrap: wrap;
-    padding: 10px 0;
-    gap: 8px;
-  }
-
-  .header-nav {
-    order: 3;
-    width: 100%;
-    padding-top: 6px;
-    border-top: 1px solid var(--border-glass);
-    gap: 16px;
-    overflow-x: auto;
-  }
-
   .hero-stage {
     padding: 24px 0 20px;
+  }
+
+  .products-intro {
+    padding: 22px 0 6px;
+    gap: 12px;
   }
 
   .section-block {
@@ -2090,6 +2240,42 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   .tile-hero {
     padding: 18px;
     border-radius: 18px;
+  }
+
+  .website-device-stage {
+    padding-right: 12%;
+    padding-bottom: 10px;
+  }
+
+  .website-device-stage .iphone-solid-btn {
+    width: 28%;
+    filter: drop-shadow(-8px 12px 18px rgba(0, 0, 0, 0.65));
+  }
+
+  .upskill-card-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #upskill-view-switch.segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  #upskill-view-switch .seg-btn {
+    padding: 9px 10px;
+    text-align: center;
+    border-right: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  #upskill-view-switch .seg-btn:nth-child(2n) {
+    border-right: none;
+  }
+
+  #upskill-view-switch .seg-btn:nth-last-child(-n + 2) {
+    border-bottom: none;
   }
 
   .products-preview-grid,
