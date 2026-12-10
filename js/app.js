@@ -65,42 +65,26 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Embedded Google Sheets Payroll Automation Demo
+  // 1. Real Screenshot Switcher (Balance Portal + UpSkill Academy)
   // ---------------------------------------------------------------------------
-  function initPayrollAutomation() {
-    if (!window.PayrollSheetDemo) return;
-    var root = document.getElementById("payroll");
-    if (!root) return;
-    window.PayrollSheetDemo.create({ root: root });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 2. UpSkill Real Screenshot Switcher (Live Site + Live Portal + Workspaces)
-  // ---------------------------------------------------------------------------
-  function initUpskillSwitcher() {
-    var switcher = document.getElementById("upskill-view-switch");
-    var previewImg = document.getElementById("upskill-preview-img");
-    var zoomBtn = document.getElementById("upskill-zoom-trigger");
-    var urlBar = document.getElementById("upskill-url-bar");
-    var capLabel = document.getElementById("upskill-caption-label");
+  function initShotSwitcher(cfg) {
+    var switcher = document.getElementById(cfg.switchId);
+    var previewImg = document.getElementById(cfg.imgId);
+    var zoomBtn = document.getElementById(cfg.zoomId);
+    var urlBar = document.getElementById(cfg.urlBarId);
+    var capLabel = document.getElementById(cfg.capId);
 
     if (!switcher || !previewImg || !zoomBtn) return;
 
-    var urlLabels = {
-      "assets/work/upskill-live-desktop.png": "https://upskill-academy.pages.dev/",
-      "assets/work/upskill-portal-live.png": "https://upskill-academy.pages.dev/portal/",
-      "assets/work/upskill-trainee.png": "https://upskill-academy.pages.dev/portal/ (Trainee)",
-      "assets/work/upskill-instructor.png": "https://upskill-academy.pages.dev/portal/ (Instructor)"
-    };
     var swapTimer = null;
 
-    switcher.querySelectorAll("[data-upskill-shot]").forEach(function (btn) {
+    switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var shot = btn.getAttribute("data-upskill-shot");
-        var cap = btn.getAttribute("data-upskill-cap") || "UpSkill Academy";
+        var shot = btn.getAttribute(cfg.attrShot);
+        var cap = btn.getAttribute(cfg.attrCap) || cfg.defaultCap;
         if (!shot) return;
 
-        switcher.querySelectorAll("[data-upskill-shot]").forEach(function (b) {
+        switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (b) {
           var active = b === btn;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-selected", active ? "true" : "false");
@@ -109,7 +93,7 @@
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
         var urlKey = shot.replace(/^\.\.\//, "");
-        if (urlBar) urlBar.textContent = urlLabels[urlKey] || "https://upskill-academy.pages.dev/";
+        if (urlBar) urlBar.textContent = cfg.urlLabels[urlKey] || cfg.defaultUrl;
         if (capLabel) capLabel.textContent = cap;
 
         if (previewImg.getAttribute("src") === shot) return;
@@ -544,8 +528,40 @@
     initMotionSystem();
     initMobileNav();
     initLiquidCursor();
-    initPayrollAutomation();
-    initUpskillSwitcher();
+    initShotSwitcher({
+      switchId: "portal-view-switch",
+      imgId: "portal-preview-img",
+      zoomId: "portal-zoom-trigger",
+      urlBarId: "portal-url-bar",
+      capId: "portal-caption-label",
+      attrShot: "data-portal-shot",
+      attrCap: "data-portal-cap",
+      defaultUrl: "https://3ssaamm.github.io/ayoah-balance-portal/#/",
+      defaultCap: "Balance Portal",
+      urlLabels: {
+        "assets/work/portal-overview.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/",
+        "assets/work/portal-payroll.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/payroll",
+        "assets/work/portal-daily.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/daily-balances",
+        "assets/work/portal-ledgers.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/ledgers"
+      }
+    });
+    initShotSwitcher({
+      switchId: "upskill-view-switch",
+      imgId: "upskill-preview-img",
+      zoomId: "upskill-zoom-trigger",
+      urlBarId: "upskill-url-bar",
+      capId: "upskill-caption-label",
+      attrShot: "data-upskill-shot",
+      attrCap: "data-upskill-cap",
+      defaultUrl: "https://upskill-academy.pages.dev/",
+      defaultCap: "UpSkill Academy",
+      urlLabels: {
+        "assets/work/upskill-live-desktop.png": "https://upskill-academy.pages.dev/",
+        "assets/work/upskill-portal-live.png": "https://upskill-academy.pages.dev/portal/",
+        "assets/work/upskill-trainee.png": "https://upskill-academy.pages.dev/portal/ (Trainee)",
+        "assets/work/upskill-instructor.png": "https://upskill-academy.pages.dev/portal/ (Instructor)"
+      }
+    });
     initLightbox();
     initBookingModal();
   });

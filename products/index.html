@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products — Muhammad Essam | Google Sheets, Portals &amp; Live Websites</title>
-  <meta name="description" content="Explore real websites, custom web portals, and interactive Google Sheets payroll automation built by Muhammad Essam.">
+  <meta name="description" content="Explore real websites, custom web portals, and a live Google Sheets-backed operations portal built by Muhammad Essam.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261207i">
+  <link rel="stylesheet" href="../css/styles.css?v=20261210a">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -53,7 +53,7 @@
         <p class="section-lead">Real websites, custom portals, and live Google Sheets automation systems built for actual operations.</p>
       </div>
       <div class="jump-pills">
-        <a href="#payroll" class="btn btn-secondary btn-xs">Fleet Payroll</a>
+        <a href="#portal" class="btn btn-secondary btn-xs">Balance Portal</a>
         <a href="#ayoah" class="btn btn-secondary btn-xs">AYOAH Transportation</a>
         <a href="#upskill" class="btn btn-secondary btn-xs">UpSkill Academy</a>
         <a href="#finance" class="btn btn-secondary btn-xs">Personal Finance</a>
@@ -61,108 +61,49 @@
     </section>
 
     <section class="section-block products-stack">
-      <!-- 1. Fleet Payroll, Weekly Reports & Email Payslips -->
-      <article id="payroll" class="tile project-card">
-        <div class="project-head">
-          <div>
-            <p class="project-cat">Google Sheets &amp; Apps Script Automation</p>
-            <h3>Fleet Payroll, Weekly Reports &amp; Email Payslips</h3>
+      <!-- 1. AYOAH Go Balance Portal (Single-Screen Desktop + Overlapping iPhone 18 Pro Max) -->
+      <article id="portal" class="tile project-card">
+        <div class="upskill-card-head">
+          <div class="upskill-title-col">
+            <p class="project-cat">Google Sheets + Apps Script + Custom Web Portal</p>
+            <h3>AYOAH Go Balance Portal</h3>
             <p class="project-line">
-              1-click weekly payroll inside Google Sheets: calculates tiered rates &amp; capped loans, builds printable Payslips &amp; Weekly Reports, and emails drivers automatically.
+              Role-based operations portal on top of AYOAH Go's live Google Sheets payroll system: daily balances, weekly payroll and payslips, loan and promo ledgers, and fleet totals, while the team keeps working in Google Sheets.
             </p>
+            <p class="muted-xs mono">Google Sheets &rarr; Apps Script API &rarr; Cloudflare Worker &rarr; React portal</p>
           </div>
+          <div class="segmented" id="portal-view-switch" role="tablist" aria-label="Balance Portal Screenshots">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.png" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-payroll.png" data-portal-cap="Balance Portal — Weekly Payroll &amp; Payslips">Payroll</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-daily.png" data-portal-cap="Balance Portal — Daily Driver Balances">Daily Balances</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-ledgers.png" data-portal-cap="Balance Portal — Loans &amp; Promo Ledgers">Ledgers</button>
+          </div>
+        </div>
+
+        <div class="website-device-stage">
+          <div class="mini-browser">
+            <div class="mini-browser-bar mono">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="url-pill" id="portal-url-bar">https://3ssaamm.github.io/ayoah-balance-portal/</span>
+            </div>
+            <button type="button" class="shot-zoom-btn" id="portal-zoom-trigger" data-lightbox="../assets/work/portal-overview.png" data-caption="Balance Portal — Fleet Overview" aria-label="Zoom Balance Portal screenshot">
+              <img src="../assets/work/portal-overview.png" alt="Real screenshot of AYOAH Go Balance Portal live sandbox" id="portal-preview-img" class="real-shot-img">
+              <span class="zoom-hint">Click to zoom</span>
+            </button>
+          </div>
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/portal-iphone-framed.png?v=20261210a" data-caption="Balance Portal — Mobile View" aria-label="Zoom Balance Portal mobile screenshot">
+            <img src="../assets/work/portal-iphone-framed.png?v=20261210a" alt="Real mobile screenshot of AYOAH Go Balance Portal in iPhone 18 Pro Max" class="iphone-solid-img">
+          </button>
+        </div>
+
+        <div class="showcase-foot">
+          <span class="muted-xs" id="portal-caption-label">Live Sandbox &middot; Synthetic Data &middot; 1-Click Demo Login</span>
           <div class="tile-head-actions">
-            <button type="button" class="btn btn-secondary btn-xs" data-role="reset-btn">Reset Sample</button>
-            <a href="../demos/payroll-automation.html" class="btn btn-secondary btn-xs">Open Fullscreen &nearr;</a>
+            <a href="https://3ssaamm.github.io/ayoah-balance-portal/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">
+              Open Live Demo &nearr;
+            </a>
           </div>
         </div>
-
-        <div class="gs-window">
-          <div class="gs-header-bar">
-            <div class="gs-doc-left">
-              <span class="gs-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0f9d58"/><rect x="7" y="9" width="10" height="8" fill="none" stroke="#ffffff" stroke-width="1.5"/><line x1="7" y1="13" x2="17" y2="13" stroke="#ffffff" stroke-width="1.3"/><line x1="11.5" y1="9" x2="11.5" y2="17" stroke="#ffffff" stroke-width="1.3"/></svg>
-              </span>
-              <div>
-                <div class="gs-filename">Weekly Fleet Payroll — Live Automation</div>
-                <div class="gs-menus">
-                  <span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span>
-                  <span class="gs-menu-custom">Payroll Automation &#9662;</span>
-                </div>
-              </div>
-            </div>
-            <div class="gs-toolbar-actions">
-              <button type="button" class="gs-run-btn" data-role="run-btn">&#9654; Run Weekly Payroll &amp; Email Drivers</button>
-            </div>
-          </div>
-
-          <div class="gs-formula-bar">
-            <span class="gs-fx">fx</span>
-            <span class="gs-fx-val mono" data-role="formula-bar"></span>
-          </div>
-
-          <div class="gs-dirty-banner" data-role="dirty-banner" hidden>
-            Inputs changed &mdash; click <strong>Run Weekly Payroll &amp; Email Drivers</strong> to regenerate Payslips, Weekly Report &amp; Emails.
-          </div>
-          <div class="gs-toast" data-role="sheet-toast" hidden></div>
-
-          <div class="gs-body-area">
-            <div data-sheet-panel="payables" class="sheet-scroll">
-              <table class="gs-table" aria-label="Editable Payables Sheet">
-                <thead>
-                  <tr>
-                    <th class="gs-rownum"></th>
-                    <th>A &middot; Driver</th>
-                    <th>B &middot; Tier</th>
-                    <th>C &middot; Gross ($)</th>
-                    <th>D &middot; Tolls ($)</th>
-                    <th>E &middot; Cash ($)</th>
-                    <th>F &middot; Adv ($)</th>
-                    <th>G &middot; Loan Inst. ($)</th>
-                    <th>H &middot; Live Net</th>
-                  </tr>
-                </thead>
-                <tbody data-role="payables-body"></tbody>
-              </table>
-            </div>
-
-            <div data-sheet-panel="settings" class="sheet-scroll" hidden>
-              <table class="gs-table" aria-label="Settings and Loan Amortization">
-                <thead>
-                  <tr>
-                    <th class="gs-rownum"></th>
-                    <th>A &middot; Driver</th>
-                    <th>B &middot; Commission Rule</th>
-                    <th>C &middot; Promo Gate</th>
-                    <th>D &middot; Total Loan</th>
-                    <th>E &middot; Installment</th>
-                    <th>F &middot; Deducted</th>
-                    <th>G &middot; Remaining</th>
-                    <th>H &middot; Idempotency</th>
-                  </tr>
-                </thead>
-                <tbody data-role="settings-body"></tbody>
-              </table>
-            </div>
-
-            <div data-sheet-panel="payslip" class="gs-doc-panel" hidden>
-              <div data-role="payslip-box"></div>
-            </div>
-
-            <div data-sheet-panel="report" class="gs-doc-panel" hidden>
-              <div data-role="report-box"></div>
-            </div>
-          </div>
-
-          <div class="gs-bottom-tabs" role="tablist" aria-label="Google Sheet Tabs">
-            <button type="button" class="gs-tab is-active" role="tab" aria-selected="true" data-sheet-tab="payables">Payables</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="settings">Settings &amp; Loans</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="payslip">Generated Payslip</button>
-            <button type="button" class="gs-tab" role="tab" aria-selected="false" data-sheet-tab="report">Weekly Report</button>
-          </div>
-        </div>
-
-        <div class="email-dispatch-panel" data-role="email-box"></div>
       </article>
 
       <!-- 2: AYOAH Transportation (Single-Screen Desktop + Overlapping iPhone 18 Pro Max) -->
@@ -292,12 +233,14 @@
             <a href="https://ayoahtransportation.com/" target="_blank" rel="noopener noreferrer">AYOAH Transportation &nearr;</a>
             <span>&middot;</span>
             <a href="https://upskill-academy.pages.dev/" target="_blank" rel="noopener noreferrer">UpSkill Academy &nearr;</a>
+            <span>&middot;</span>
+            <a href="https://3ssaamm.github.io/ayoah-balance-portal/" target="_blank" rel="noopener noreferrer">AYOAH Balance Portal &nearr;</a>
           </div>
         </div>
 
         <div class="footer-col">
           <h4 class="mono">PRODUCTS</h4>
-          <a href="./#payroll">Fleet Payroll Engine</a>
+          <a href="./#portal">AYOAH Balance Portal</a>
           <a href="./#ayoah">AYOAH Transportation</a>
           <a href="./#upskill">UpSkill Academy Portal</a>
           <a href="./#finance">Personal Finance WebApp</a>
@@ -317,7 +260,7 @@
           <a href="mailto:muhammad.essam811@gmail.com">Email Me</a>
           <a href="https://www.linkedin.com/in/muhammad-essam-deepscope-md-cfo-cmo/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
           <a href="https://github.com/3ssaamm" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-          <a href="../demos/payroll-automation.html">Fullscreen Payroll Demo</a>
+          <a href="https://3ssaamm.github.io/ayoah-balance-portal/" target="_blank" rel="noopener noreferrer">Live Portal Demo &nearr;</a>
         </div>
       </div>
 
@@ -407,7 +350,6 @@
     </div>
   </div>
 
-  <script src="../js/payroll-sheet.js?v=20261207f"></script>
-  <script src="../js/app.js?v=20261207h"></script>
+  <script src="../js/app.js?v=20261210a"></script>
 </body>
 </html>
