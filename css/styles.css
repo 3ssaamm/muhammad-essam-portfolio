@@ -629,6 +629,12 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   height: auto;
   display: block;
   border-radius: 0;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iphone-solid-img.is-swapping {
+  opacity: 0.14;
+  transform: scale(0.985);
 }
 
 /* ==========================================================================

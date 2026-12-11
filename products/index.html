@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261211b">
+  <link rel="stylesheet" href="../css/styles.css?v=20261211c">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -71,10 +71,10 @@
             </p>
           </div>
           <div class="segmented" id="portal-view-switch" role="tablist" aria-label="Balance Portal Screenshots">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.png" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-payroll.png" data-portal-cap="Balance Portal — Weekly Payroll &amp; Payslips">Payroll</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-daily.png" data-portal-cap="Balance Portal — Daily Driver Balances">Daily Balances</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-ledgers.png" data-portal-cap="Balance Portal — Loans &amp; Promo Ledgers">Ledgers</button>
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.png" data-portal-phone="../assets/work/portal-overview-iphone.png?v=20261211c" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-payroll.png" data-portal-phone="../assets/work/portal-payroll-iphone.png?v=20261211c" data-portal-cap="Balance Portal — Weekly Payroll &amp; Payslips">Payroll</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-daily.png" data-portal-phone="../assets/work/portal-daily-iphone.png?v=20261211c" data-portal-cap="Balance Portal — Daily Driver Balances">Daily Balances</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-ledgers.png" data-portal-phone="../assets/work/portal-ledgers-iphone.png?v=20261211c" data-portal-cap="Balance Portal — Loans &amp; Promo Ledgers">Ledgers</button>
           </div>
         </div>
 
@@ -89,8 +89,8 @@
               <span class="zoom-hint">Click to zoom</span>
             </button>
           </div>
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/portal-iphone-framed.png?v=20261210a" data-caption="Balance Portal — Mobile View" aria-label="Zoom Balance Portal mobile screenshot">
-            <img src="../assets/work/portal-iphone-framed.png?v=20261210a" alt="Real mobile screenshot of AYOAH Go Balance Portal in iPhone 18 Pro Max" class="iphone-solid-img">
+          <button type="button" class="iphone-solid-btn" id="portal-phone-trigger" data-lightbox="../assets/work/portal-overview-iphone.png?v=20261211c" data-caption="Balance Portal — Fleet Overview (Mobile)" aria-label="Zoom Balance Portal mobile screenshot">
+            <img src="../assets/work/portal-overview-iphone.png?v=20261211c" alt="Real mobile screenshot of AYOAH Go Balance Portal in iPhone 18 Pro Max" id="portal-phone-img" class="iphone-solid-img">
           </button>
         </div>
 
@@ -126,8 +126,8 @@
               <span class="zoom-hint">Click to zoom</span>
             </button>
           </div>
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/ayoah-iphone-framed.png?v=20261207f" data-caption="AYOAH Transportation — Mobile View" aria-label="Zoom AYOAH mobile screenshot">
-            <img src="../assets/work/ayoah-iphone-framed.png?v=20261207f" alt="Real mobile screenshot of ayoahtransportation.com in iPhone 18 Pro Max" class="iphone-solid-img">
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/ayoah-iphone-framed.png?v=20261211c" data-caption="AYOAH Transportation — Mobile View" aria-label="Zoom AYOAH mobile screenshot">
+            <img src="../assets/work/ayoah-iphone-framed.png?v=20261211c" alt="Real mobile screenshot of ayoahtransportation.com in iPhone 18 Pro Max" class="iphone-solid-img">
           </button>
         </div>
 
@@ -148,10 +148,10 @@
             <p class="project-line">Live bilingual training platform with role-isolated Trainee &amp; Instructor portals, audio drill grading, attendance, and automated emails.</p>
           </div>
           <div class="segmented" id="upskill-view-switch" role="tablist" aria-label="UpSkill Real Screenshots">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-upskill-shot="../assets/work/upskill-live-desktop.png" data-upskill-cap="UpSkill Academy — Live Website">Live Website</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-portal-live.png" data-upskill-cap="UpSkill Academy — Live Portal Gate">Live Portal</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-trainee.png" data-upskill-cap="UpSkill Portal — Trainee 5-Tab Workspace">Trainee View</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-instructor.png" data-upskill-cap="UpSkill Portal — Instructor Studio">Instructor View</button>
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-upskill-shot="../assets/work/upskill-live-desktop.png" data-upskill-phone="../assets/work/upskill-iphone-framed.png?v=20261211c" data-upskill-cap="UpSkill Academy — Live Website">Live Website</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-portal-live.png" data-upskill-phone="../assets/work/upskill-portal-iphone.png?v=20261211c" data-upskill-cap="UpSkill Academy — Live Portal Gate">Live Portal</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-trainee.png" data-upskill-phone="../assets/work/upskill-trainee-iphone.png?v=20261211c" data-upskill-cap="UpSkill Portal — Trainee 5-Tab Workspace">Trainee View</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-upskill-shot="../assets/work/upskill-instructor.png" data-upskill-phone="../assets/work/upskill-instructor-iphone.png?v=20261211c" data-upskill-cap="UpSkill Portal — Instructor Studio">Instructor View</button>
           </div>
         </div>
 
@@ -166,8 +166,8 @@
               <span class="zoom-hint">Click to zoom</span>
             </button>
           </div>
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/upskill-iphone-framed.png?v=20261207f" data-caption="UpSkill Academy — Live Mobile View" aria-label="Zoom UpSkill mobile screenshot">
-            <img src="../assets/work/upskill-iphone-framed.png?v=20261207f" alt="Real mobile screenshot of upskill-academy.pages.dev in iPhone 18 Pro Max" class="iphone-solid-img">
+          <button type="button" class="iphone-solid-btn" id="upskill-phone-trigger" data-lightbox="../assets/work/upskill-iphone-framed.png?v=20261211c" data-caption="UpSkill Academy — Live Website (Mobile)" aria-label="Zoom UpSkill mobile screenshot">
+            <img src="../assets/work/upskill-iphone-framed.png?v=20261211c" alt="Real mobile screenshot of upskill-academy.pages.dev in iPhone 18 Pro Max" id="upskill-phone-img" class="iphone-solid-img">
           </button>
         </div>
 
@@ -203,11 +203,11 @@
         </div>
 
         <div class="finance-phones-pair">
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-entry-framed.png?v=20261207f" data-caption="Personal Finance Mobile WebApp — Quick Expense Entry (Sample Data)" aria-label="Zoom mobile quick entry screenshot">
-            <img src="../assets/work/finance-entry-framed.png?v=20261207f" alt="Real mobile screenshot of Personal Finance Quick-Entry WebApp in iPhone 18 Pro Max" class="iphone-solid-img">
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-entry-framed.png?v=20261211c" data-caption="Personal Finance Mobile WebApp — Quick Expense Entry (Sample Data)" aria-label="Zoom mobile quick entry screenshot">
+            <img src="../assets/work/finance-entry-framed.png?v=20261211c" alt="Real mobile screenshot of Personal Finance Quick-Entry WebApp in iPhone 18 Pro Max" class="iphone-solid-img">
           </button>
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-budgets-framed.png?v=20261207f" data-caption="Personal Finance Mobile WebApp — Live Budget Pace & Reconciliation (Sample Data)" aria-label="Zoom mobile budgets screenshot">
-            <img src="../assets/work/finance-budgets-framed.png?v=20261207f" alt="Real mobile screenshot of Personal Finance Budgets view in iPhone 18 Pro Max" class="iphone-solid-img">
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-budgets-framed.png?v=20261211c" data-caption="Personal Finance Mobile WebApp — Live Budget Pace & Reconciliation (Sample Data)" aria-label="Zoom mobile budgets screenshot">
+            <img src="../assets/work/finance-budgets-framed.png?v=20261211c" alt="Real mobile screenshot of Personal Finance Budgets view in iPhone 18 Pro Max" class="iphone-solid-img">
           </button>
         </div>
       </article>
@@ -348,6 +348,6 @@
     </div>
   </div>
 
-  <script src="../js/app.js?v=20261210a"></script>
+  <script src="../js/app.js?v=20261211c"></script>
 </body>
 </html>

@@ -65,22 +65,55 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Real Screenshot Switcher (Balance Portal + UpSkill Academy)
+  // 1. Real Screenshot Switcher (Balance Portal + UpSkill Academy, Desktop + Mobile)
   // ---------------------------------------------------------------------------
+  function swapImageWithFade(imgEl, nextSrc, timerRef) {
+    if (!imgEl || !nextSrc || imgEl.getAttribute("src") === nextSrc) return timerRef;
+    if (timerRef) window.clearTimeout(timerRef);
+    imgEl.classList.add("is-swapping");
+    return window.setTimeout(function () {
+      var clearSwap = function () {
+        imgEl.classList.remove("is-swapping");
+      };
+      imgEl.onload = clearSwap;
+      imgEl.src = nextSrc;
+      if (imgEl.complete) clearSwap();
+      window.setTimeout(clearSwap, 180);
+    }, 110);
+  }
+
   function initShotSwitcher(cfg) {
     var switcher = document.getElementById(cfg.switchId);
     var previewImg = document.getElementById(cfg.imgId);
     var zoomBtn = document.getElementById(cfg.zoomId);
+    var phoneImg = cfg.phoneImgId ? document.getElementById(cfg.phoneImgId) : null;
+    var phoneZoom = cfg.phoneZoomId ? document.getElementById(cfg.phoneZoomId) : null;
     var urlBar = document.getElementById(cfg.urlBarId);
     var capLabel = document.getElementById(cfg.capId);
 
     if (!switcher || !previewImg || !zoomBtn) return;
 
-    var swapTimer = null;
+    var desktopTimer = null;
+    var phoneTimer = null;
+
+    // Preload all switcher desktop & phone shots so tab transitions never flicker
+    switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
+      var s = btn.getAttribute(cfg.attrShot);
+      var p = cfg.attrPhone ? btn.getAttribute(cfg.attrPhone) : null;
+      if (s) {
+        var preS = new Image();
+        preS.src = s;
+      }
+      if (p) {
+        var preP = new Image();
+        preP.src = p;
+      }
+    });
 
     switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var shot = btn.getAttribute(cfg.attrShot);
+        var phoneShot = cfg.attrPhone ? btn.getAttribute(cfg.attrPhone) : null;
         var cap = btn.getAttribute(cfg.attrCap) || cfg.defaultCap;
         if (!shot) return;
 
@@ -96,18 +129,15 @@
         if (urlBar) urlBar.textContent = cfg.urlLabels[urlKey] || cfg.defaultUrl;
         if (capLabel) capLabel.textContent = cap;
 
-        if (previewImg.getAttribute("src") === shot) return;
-        if (swapTimer) window.clearTimeout(swapTimer);
-        previewImg.classList.add("is-swapping");
-        swapTimer = window.setTimeout(function () {
-          var clearSwap = function () {
-            previewImg.classList.remove("is-swapping");
-          };
-          previewImg.onload = clearSwap;
-          previewImg.src = shot;
-          if (previewImg.complete) clearSwap();
-          window.setTimeout(clearSwap, 180);
-        }, 110);
+        desktopTimer = swapImageWithFade(previewImg, shot, desktopTimer);
+
+        if (phoneImg && phoneShot) {
+          if (phoneZoom) {
+            phoneZoom.setAttribute("data-lightbox", phoneShot);
+            phoneZoom.setAttribute("data-caption", cap + " (Mobile)");
+          }
+          phoneTimer = swapImageWithFade(phoneImg, phoneShot, phoneTimer);
+        }
       });
     });
   }
@@ -532,9 +562,12 @@
       switchId: "portal-view-switch",
       imgId: "portal-preview-img",
       zoomId: "portal-zoom-trigger",
+      phoneImgId: "portal-phone-img",
+      phoneZoomId: "portal-phone-trigger",
       urlBarId: "portal-url-bar",
       capId: "portal-caption-label",
       attrShot: "data-portal-shot",
+      attrPhone: "data-portal-phone",
       attrCap: "data-portal-cap",
       defaultUrl: "https://3ssaamm.github.io/ayoah-balance-portal/#/",
       defaultCap: "Balance Portal",
@@ -549,9 +582,12 @@
       switchId: "upskill-view-switch",
       imgId: "upskill-preview-img",
       zoomId: "upskill-zoom-trigger",
+      phoneImgId: "upskill-phone-img",
+      phoneZoomId: "upskill-phone-trigger",
       urlBarId: "upskill-url-bar",
       capId: "upskill-caption-label",
       attrShot: "data-upskill-shot",
+      attrPhone: "data-upskill-phone",
       attrCap: "data-upskill-cap",
       defaultUrl: "https://upskill-academy.pages.dev/",
       defaultCap: "UpSkill Academy",
