@@ -1416,7 +1416,7 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 .website-device-stage {
   position: relative;
   width: 100%;
-  max-width: min(100%, 1140px, max(320px, calc((100vh - 310px) * 1.82)));
+  max-width: min(100%, 1100px, max(320px, calc((100vh - 345px) * 1.72)));
   margin: 0 auto;
   padding-right: 13%;
   padding-bottom: 14px;
