@@ -125,7 +125,7 @@
 
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
-        var urlKey = shot.replace(/^\.\.\//, "");
+        var urlKey = shot.replace(/^\.\.\//, "").replace(/\?.*$/, "");
         if (urlBar) urlBar.textContent = cfg.urlLabels[urlKey] || cfg.defaultUrl;
         if (capLabel) capLabel.textContent = cap;
 
