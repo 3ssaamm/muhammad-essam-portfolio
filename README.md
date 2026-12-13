@@ -1,11 +1,13 @@
-# Muhammad Essam — Studio Portfolio
+# Muhammad Essam — Portfolio
 
-2-page iOS Liquid Glass Dark-Emerald portfolio featuring real production sites, custom web portals, and realistic iPhone 18 Pro Max frames:
+Portfolio showcasing production Google Sheets automation systems, Google Apps Script backends, and custom role-based web portals (`https://3ssaamm.github.io/muhammad-essam-portfolio/`).
 
-- `index.html` — Home overview with the Modular Systems Flowchart, full-width **Products** preview strip, Capabilities & Flexible Options, Free 30-Min Call CTA, and 4-column studio footer.
-- `products/index.html` — Dedicated Products page housing:
-  - **AYOAH Go Balance Portal** (https://3ssaamm.github.io/ayoah-balance-portal/), a Google Sheets + Apps Script + custom portal live sandbox
-  - **AYOAH Transportation** (https://ayoahtransportation.com/)
-  - **UpSkill Academy Website & Portal** (https://upskill-academy.pages.dev/ and https://upskill-academy.pages.dev/portal/)
-  - **Personal Finance Suite & Mobile Web App**
-- `assets/work/` — Optimized WebP desktop & iPhone-framed captures (`home-portal-long.webp`, `home-ayoah-long.webp`, `home-upskill-long.webp`, `home-finance-phone.webp`, `portal-overview.webp`, `portal-payroll.webp`, `portal-daily.webp`, `portal-ledgers.webp`, `portal-overview-iphone.webp`, `portal-payroll-iphone.webp`, `portal-daily-iphone.webp`, `portal-ledgers-iphone.webp`, `ayoah-desktop.webp`, `ayoah-iphone-framed.webp`, `upskill-live-desktop.webp`, `upskill-portal-live.webp`, `upskill-trainee.webp`, `upskill-instructor.webp`, `upskill-iphone-framed.webp`, `upskill-portal-iphone.webp`, `upskill-trainee-iphone.webp`, `upskill-instructor-iphone.webp`, `finance-entry-framed.webp`, `finance-budgets-framed.webp`).
+## Structure
+
+- `index.html` — Studio overview, flagship product previews, 3-tier service packages, stack & guarantees, FAQ accordion (`#faq`), and inquiry modal.
+- `products/index.html` — Case studies with synced desktop + iPhone 18 Pro Max screenshot switchers and operational outcome strips (`#portal`, `#ayoah`, `#upskill`, `#finance`).
+- `css/styles.css` — Dark-emerald liquid-glass design system and responsive layout rules.
+- `js/app.js` — Synced screenshot switchers, keyboard-trapped lightbox & inquiry modal (Gmail compose, Copy Summary, `mailto:` fallback, optional Cal.com/Calendly `BOOKING_URL`, optional Apps Script `INQUIRY_ENDPOINT`), and hash-offset scrolling.
+- `apps-script/inquiry-endpoint.gs` — Optional Google Apps Script `doPost(e)` web app to log modal inquiries into a Google Sheet (`Inquiries` tab) and send email notifications.
+- `assets/og-card.png` — `1200×630` Open Graph & Twitter preview card, alongside compressed WebP screenshots in `assets/work/`.
+- `robots.txt` & `sitemap.xml` — Crawler directives and canonical sitemap URLs.

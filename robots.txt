@@ -1,0 +1,5 @@
+# Custom domain swap: update Sitemap URL below when ready
+User-agent: *
+Allow: /
+
+Sitemap: https://3ssaamm.github.io/muhammad-essam-portfolio/sitemap.xml

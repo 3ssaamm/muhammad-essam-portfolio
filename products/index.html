@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products — Muhammad Essam | Google Sheets, Portals &amp; Live Websites</title>
   <meta name="description" content="Explore real websites, custom web portals, and a live Google Sheets-backed operations portal built by Muhammad Essam.">
+  <!-- Custom domain swap: replace base URL below when ready -->
+  <link rel="canonical" href="https://3ssaamm.github.io/muhammad-essam-portfolio/products/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Essam">
+  <meta property="og:title" content="Products — Muhammad Essam | Google Sheets, Portals &amp; Live Websites">
+  <meta property="og:description" content="Real websites, role-based custom portals, and automated Google Sheets systems built for live operations.">
+  <meta property="og:url" content="https://3ssaamm.github.io/muhammad-essam-portfolio/products/">
+  <meta property="og:image" content="https://3ssaamm.github.io/muhammad-essam-portfolio/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Products — Muhammad Essam | Google Sheets, Portals &amp; Live Websites">
+  <meta name="twitter:description" content="Real websites, role-based custom portals, and automated Google Sheets systems built for live operations.">
+  <meta name="twitter:image" content="https://3ssaamm.github.io/muhammad-essam-portfolio/assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261211c">
+  <link rel="stylesheet" href="../css/styles.css?v=20261213c">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -69,6 +83,11 @@
             <p class="project-line">
               Custom role-based operations portal replacing raw spreadsheets&mdash;unifying payroll, balances, and loans over a clean Google Sheets backend.
             </p>
+            <div class="impact-strip mono">
+              <span class="impact-pill">Manual Excel pivots &rarr; 1-click automation</span>
+              <span class="impact-pill">Zero manual file copying</span>
+              <span class="impact-pill">4 role-based live views</span>
+            </div>
           </div>
           <div class="segmented" id="portal-view-switch" role="tablist" aria-label="Balance Portal Screenshots">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.webp?v=20261213b" data-portal-phone="../assets/work/portal-overview-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
@@ -113,6 +132,11 @@
         <div>
           <h3>AYOAH Transportation</h3>
           <p class="project-line">Live client-facing fleet website connected to driver recruiting, dispatch operations, and payroll.</p>
+          <div class="impact-strip mono">
+            <span class="impact-pill">Live fleet &amp; recruiting site</span>
+            <span class="impact-pill">Connected to dispatch ops</span>
+            <span class="impact-pill">Mobile-first conversion UX</span>
+          </div>
         </div>
 
         <div class="website-device-stage">
@@ -146,6 +170,11 @@
             <p class="project-cat">Live Website &amp; Custom Portal</p>
             <h3>UpSkill Academy Website &amp; Portal</h3>
             <p class="project-line">Live bilingual training platform with role-isolated Trainee &amp; Instructor portals, audio drill grading, attendance, and automated emails.</p>
+            <div class="impact-strip mono">
+              <span class="impact-pill">Built end-to-end from scratch</span>
+              <span class="impact-pill">Booking, grading &amp; 20-session syllabus</span>
+              <span class="impact-pill">Bilingual EN/AR dual portals</span>
+            </div>
           </div>
           <div class="segmented" id="upskill-view-switch" role="tablist" aria-label="UpSkill Real Screenshots">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-upskill-shot="../assets/work/upskill-live-desktop.webp?v=20261213b" data-upskill-phone="../assets/work/upskill-iphone-framed.webp?v=20261213b" data-upskill-cap="UpSkill Academy — Live Website">Live Website</button>
@@ -336,11 +365,13 @@
       </form>
 
       <div id="booking-confirm" class="booking-confirm" hidden>
-        <span class="tile-kicker">Inquiry Ready</span>
+        <span class="tile-kicker" id="booking-confirm-kicker">Inquiry Ready</span>
         <p class="muted-xs" id="booking-summary-text"></p>
+        <span class="muted-xs" id="booking-direct-status"></span>
         <div class="booking-confirm-actions">
-          <a href="#" id="booking-mailto-link" class="btn btn-primary btn-xs">Open Email Draft &nearr;</a>
+          <a href="#" id="booking-gmail-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Open in Gmail &nearr;</a>
           <button type="button" class="btn btn-secondary btn-xs" id="booking-copy-btn">Copy Summary</button>
+          <a href="#" id="booking-mailto-link" class="btn-chip-ghost">Default Mail App</a>
           <button type="button" class="btn-chip-ghost" id="booking-edit-btn">Edit</button>
         </div>
         <span class="muted-xs" id="booking-copy-status"></span>
@@ -348,6 +379,6 @@
     </div>
   </div>
 
-  <script src="../js/app.js?v=20261213b"></script>
+  <script src="../js/app.js?v=20261213c"></script>
 </body>
 </html>

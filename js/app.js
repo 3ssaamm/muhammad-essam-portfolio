@@ -3,6 +3,8 @@
 
   // Optional: paste your Cal.com or Calendly 30-min booking link here to open directly
   var BOOKING_URL = "";
+  // Optional: paste your deployed Apps Script Web App URL (apps-script/inquiry-endpoint.gs)
+  var INQUIRY_ENDPOINT = "";
   var CONTACT_EMAIL = "muhammad.essam811@gmail.com";
 
   // ---------------------------------------------------------------------------
@@ -169,8 +171,70 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Global Screenshot Lightbox Modal
+  // 3. Global Screenshot Lightbox Modal & Focus Trap Helper
   // ---------------------------------------------------------------------------
+  function createFocusTrap(modalEl, closeFn) {
+    var lastFocused = null;
+
+    function getFocusable() {
+      return Array.prototype.slice
+        .call(
+          modalEl.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        )
+        .filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (modalEl.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeFn();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      var focusable = getFocusable();
+      if (!focusable.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modalEl.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !modalEl.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    return {
+      focusFirst: function () {
+        window.requestAnimationFrame(function () {
+          var focusable = getFocusable();
+          if (focusable.length) focusable[0].focus();
+        });
+      },
+      activate: function () {
+        lastFocused = document.activeElement;
+        this.focusFirst();
+      },
+      deactivate: function () {
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+        lastFocused = null;
+      }
+    };
+  }
+
   function initLightbox() {
     var modal = document.getElementById("image-lightbox");
     var closeBtn = document.getElementById("close-lightbox");
@@ -179,16 +243,20 @@
 
     if (!modal || !imgEl || !capEl) return;
 
+    var trap = createFocusTrap(modal, closeLightbox);
+
     function openLightbox(src, caption) {
       imgEl.src = src;
       capEl.textContent = caption || "Screenshot Preview";
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+      trap.activate();
     }
 
     function closeLightbox() {
       modal.hidden = true;
       document.body.style.overflow = "";
+      trap.deactivate();
     }
 
     document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
@@ -203,10 +271,6 @@
 
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeLightbox();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.hidden) closeLightbox();
     });
   }
 
@@ -224,6 +288,9 @@
     var timeInput = document.getElementById("book-time");
     var notesInput = document.getElementById("book-notes");
     var summaryEl = document.getElementById("booking-summary-text");
+    var kickerEl = document.getElementById("booking-confirm-kicker");
+    var directStatus = document.getElementById("booking-direct-status");
+    var gmailLink = document.getElementById("booking-gmail-link");
     var mailtoLink = document.getElementById("booking-mailto-link");
     var copyBtn = document.getElementById("booking-copy-btn");
     var editBtn = document.getElementById("booking-edit-btn");
@@ -233,23 +300,39 @@
 
     var selectedScope = "Messy Sheet Rescue";
     var lastSummaryText = "";
+    var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
+    var trap = createFocusTrap(modal, closeBooking);
 
-    function openBooking() {
+    function setScope(scope) {
+      if (!scope) return;
+      selectedScope = scope;
+      if (!pillsGroup) return;
+      pillsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-scope") === scope);
+      });
+    }
+
+    function openBooking(presetScope) {
       if (BOOKING_URL) {
         window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
         return;
       }
+      if (presetScope) setScope(presetScope);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+      trap.activate();
     }
 
     function closeBooking() {
       modal.hidden = true;
       document.body.style.overflow = "";
+      trap.deactivate();
     }
 
     document.querySelectorAll(".js-open-booking").forEach(function (trigger) {
-      trigger.addEventListener("click", openBooking);
+      trigger.addEventListener("click", function () {
+        openBooking(trigger.getAttribute("data-booking-scope"));
+      });
     });
 
     if (closeBtn) closeBtn.addEventListener("click", closeBooking);
@@ -258,17 +341,10 @@
       if (e.target === modal) closeBooking();
     });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.hidden) closeBooking();
-    });
-
     if (pillsGroup) {
       pillsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          selectedScope = btn.getAttribute("data-scope") || "Messy Sheet Rescue";
-          pillsGroup.querySelectorAll(".chip-btn").forEach(function (b) {
-            b.classList.toggle("is-active", b === btn);
-          });
+          setScope(btn.getAttribute("data-scope") || "Messy Sheet Rescue");
         });
       });
     }
@@ -298,21 +374,72 @@
         "&body=" +
         encodeURIComponent(lastSummaryText);
 
+      var gmailHref =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        encodeURIComponent(CONTACT_EMAIL) +
+        "&su=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lastSummaryText);
+
+      if (gmailLink) gmailLink.href = gmailHref;
       if (mailtoLink) mailtoLink.href = mailtoHref;
       if (summaryEl) {
         summaryEl.textContent =
           selectedScope + " · " + clientName + " (" + preferredTime + ")";
       }
       if (copyStatus) copyStatus.textContent = "";
+      if (kickerEl) kickerEl.textContent = defaultKicker;
+      if (directStatus) {
+        directStatus.textContent = "";
+        directStatus.hidden = true;
+      }
 
       form.hidden = true;
       confirmBox.hidden = false;
+      trap.focusFirst();
+
+      if (INQUIRY_ENDPOINT) {
+        if (directStatus) {
+          directStatus.hidden = false;
+          directStatus.textContent = "Sending inquiry directly...";
+        }
+        fetch(INQUIRY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            scope: selectedScope,
+            name: clientName,
+            email: clientEmail,
+            preferredTime: preferredTime,
+            notes: notes,
+            page: window.location.href
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            if (kickerEl) kickerEl.textContent = "Inquiry Sent Directly";
+            if (directStatus) {
+              directStatus.hidden = false;
+              directStatus.textContent =
+                "Saved and emailed to Muhammad. You can also keep a copy below.";
+            }
+          })
+          .catch(function () {
+            if (directStatus) {
+              directStatus.hidden = false;
+              directStatus.textContent =
+                "Direct send unavailable — use Open in Gmail or Copy Summary below.";
+            }
+          });
+      }
     });
 
     if (editBtn) {
       editBtn.addEventListener("click", function () {
         confirmBox.hidden = true;
         form.hidden = false;
+        trap.focusFirst();
       });
     }
 
@@ -325,11 +452,11 @@
               if (copyStatus) copyStatus.textContent = "Copied inquiry summary to clipboard.";
             },
             function () {
-              if (copyStatus) copyStatus.textContent = "Send via Open Email Draft above.";
+              if (copyStatus) copyStatus.textContent = "Send via Open in Gmail above.";
             }
           );
         } else if (copyStatus) {
-          copyStatus.textContent = "Send via Open Email Draft above.";
+          copyStatus.textContent = "Send via Open in Gmail above.";
         }
       });
     }
@@ -578,6 +705,29 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 7. Hash Scroll Offset for Fixed Header
+  // ---------------------------------------------------------------------------
+  function initHashScrollFix() {
+    function scrollToHash() {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      var header = document.querySelector(".bento-header, .site-header");
+      var headerH = header ? header.getBoundingClientRect().height : 69;
+      var top = target.getBoundingClientRect().top + window.scrollY - headerH - 14;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    }
+
+    if (document.readyState === "complete") {
+      scrollToHash();
+    } else {
+      window.addEventListener("load", scrollToHash);
+    }
+    window.addEventListener("hashchange", scrollToHash);
+  }
+
+  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
@@ -627,5 +777,6 @@
     });
     initLightbox();
     initBookingModal();
+    initHashScrollFix();
   });
 })();
