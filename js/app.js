@@ -95,20 +95,46 @@
 
     var desktopTimer = null;
     var phoneTimer = null;
+    var preloaded = false;
 
-    // Preload all switcher desktop & phone shots so tab transitions never flicker
-    switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
-      var s = btn.getAttribute(cfg.attrShot);
-      var p = cfg.attrPhone ? btn.getAttribute(cfg.attrPhone) : null;
-      if (s) {
-        var preS = new Image();
-        preS.src = s;
-      }
-      if (p) {
-        var preP = new Image();
-        preP.src = p;
-      }
+    function preloadAll() {
+      if (preloaded) return;
+      preloaded = true;
+      switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
+        if (btn.classList.contains("is-active")) return;
+        var s = btn.getAttribute(cfg.attrShot);
+        var p = cfg.attrPhone ? btn.getAttribute(cfg.attrPhone) : null;
+        if (s) {
+          var preS = new Image();
+          preS.src = s;
+        }
+        if (p) {
+          var preP = new Image();
+          preP.src = p;
+        }
+      });
+    }
+
+    // Warm non-active tab assets on user intent (hover/focus/touch) instead of blocking initial load
+    var hostCard = switcher.closest(".project-card") || switcher;
+    ["pointerenter", "focusin", "touchstart"].forEach(function (evName) {
+      hostCard.addEventListener(evName, preloadAll, { once: true, passive: true });
     });
+
+    if (cfg.preloadOnIdle) {
+      var scheduleIdle = function () {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(preloadAll, { timeout: 2500 });
+        } else {
+          window.setTimeout(preloadAll, 1200);
+        }
+      };
+      if (document.readyState === "complete") {
+        scheduleIdle();
+      } else {
+        window.addEventListener("load", scheduleIdle, { once: true });
+      }
+    }
 
     switcher.querySelectorAll("[" + cfg.attrShot + "]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -569,13 +595,14 @@
       attrShot: "data-portal-shot",
       attrPhone: "data-portal-phone",
       attrCap: "data-portal-cap",
-      defaultUrl: "https://3ssaamm.github.io/ayoah-balance-portal/#/",
+      preloadOnIdle: true,
+      defaultUrl: "AYOAH Balance Portal — Fleet Overview",
       defaultCap: "Balance Portal",
       urlLabels: {
-        "assets/work/portal-overview.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/",
-        "assets/work/portal-payroll.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/payroll",
-        "assets/work/portal-daily.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/daily-balances",
-        "assets/work/portal-ledgers.png": "https://3ssaamm.github.io/ayoah-balance-portal/#/ledgers"
+        "assets/work/portal-overview.webp": "AYOAH Balance Portal — Fleet Overview",
+        "assets/work/portal-payroll.webp": "AYOAH Balance Portal — Weekly Payroll",
+        "assets/work/portal-daily.webp": "AYOAH Balance Portal — Daily Balances",
+        "assets/work/portal-ledgers.webp": "AYOAH Balance Portal — Loans & Promos"
       }
     });
     initShotSwitcher({
@@ -589,13 +616,13 @@
       attrShot: "data-upskill-shot",
       attrPhone: "data-upskill-phone",
       attrCap: "data-upskill-cap",
-      defaultUrl: "https://upskill-academy.pages.dev/",
+      defaultUrl: "UpSkill Academy — Live Website",
       defaultCap: "UpSkill Academy",
       urlLabels: {
-        "assets/work/upskill-live-desktop.png": "https://upskill-academy.pages.dev/",
-        "assets/work/upskill-portal-live.png": "https://upskill-academy.pages.dev/portal/",
-        "assets/work/upskill-trainee.png": "https://upskill-academy.pages.dev/portal/ (Trainee)",
-        "assets/work/upskill-instructor.png": "https://upskill-academy.pages.dev/portal/ (Instructor)"
+        "assets/work/upskill-live-desktop.webp": "UpSkill Academy — Live Website",
+        "assets/work/upskill-portal-live.webp": "UpSkill Academy — Portal Login",
+        "assets/work/upskill-trainee.webp": "UpSkill Academy — Trainee Workspace",
+        "assets/work/upskill-instructor.webp": "UpSkill Academy — Instructor Studio"
       }
     });
     initLightbox();
