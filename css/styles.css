@@ -1621,6 +1621,7 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 }
 
 .booking-field input,
+.booking-field select,
 .booking-field textarea {
   width: 100%;
   background: var(--glass-inset);
@@ -1633,9 +1634,25 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 }
 
 .booking-field input:focus,
+.booking-field select:focus,
 .booking-field textarea:focus {
   outline: 1px solid var(--emerald);
   border-color: var(--emerald);
+}
+
+.booking-field input[type="date"],
+.booking-field select {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.booking-field select option {
+  background: #0d1410;
+  color: var(--ink-primary);
+}
+
+.booking-field input[hidden] {
+  display: none;
 }
 
 .scope-pills {

@@ -283,9 +283,12 @@
     var form = document.getElementById("booking-form");
     var confirmBox = document.getElementById("booking-confirm");
     var pillsGroup = document.getElementById("booking-scope-pills");
+    var otherScopeInput = document.getElementById("book-other-scope");
     var nameInput = document.getElementById("book-name");
     var emailInput = document.getElementById("book-email");
-    var timeInput = document.getElementById("book-time");
+    var dateInput = document.getElementById("book-date");
+    var slotInput = document.getElementById("book-slot");
+    var tzLabel = document.getElementById("book-tz-label");
     var notesInput = document.getElementById("book-notes");
     var summaryEl = document.getElementById("booking-summary-text");
     var kickerEl = document.getElementById("booking-confirm-kicker");
@@ -307,13 +310,36 @@
     var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
     var trap = createFocusTrap(modal, closeBooking);
 
+    var visitorTz = "Local time";
+    try {
+      var resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (resolvedTz) visitorTz = resolvedTz;
+    } catch (_) {}
+    if (tzLabel) tzLabel.textContent = visitorTz;
+
+    function setMinBookingDate() {
+      if (!dateInput) return;
+      var now = new Date();
+      var yyyy = String(now.getFullYear());
+      var mm = String(now.getMonth() + 1).padStart(2, "0");
+      var dd = String(now.getDate()).padStart(2, "0");
+      dateInput.min = yyyy + "-" + mm + "-" + dd;
+    }
+    setMinBookingDate();
+
     function setScope(scope) {
       if (!scope) return;
       selectedScope = scope;
-      if (!pillsGroup) return;
-      pillsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-scope") === scope);
-      });
+      if (pillsGroup) {
+        pillsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-scope") === scope);
+        });
+      }
+      if (otherScopeInput) {
+        var isOther = scope === "Other";
+        otherScopeInput.hidden = !isOther;
+        if (!isOther) otherScopeInput.value = "";
+      }
     }
 
     function openBooking(presetScope) {
@@ -323,10 +349,15 @@
       }
       if (didDirectSend) {
         form.reset();
+        if (otherScopeInput) {
+          otherScopeInput.hidden = true;
+          otherScopeInput.value = "";
+        }
         confirmBox.hidden = true;
         form.hidden = false;
         didDirectSend = false;
       }
+      setMinBookingDate();
       setScope(presetScope || selectedScope);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
@@ -363,14 +394,36 @@
       e.preventDefault();
       var clientName = (nameInput.value || "").trim();
       var clientEmail = (emailInput.value || "").trim();
-      var preferredTime = (timeInput.value || "").trim();
+      var dateVal = dateInput ? (dateInput.value || "").trim() : "";
+      var slotVal = slotInput ? (slotInput.value || "").trim() : "";
       var notes = (notesInput.value || "").trim() || "Walk through current workflow";
 
-      if (!clientName || !clientEmail || !preferredTime) return;
+      if (!clientName || !clientEmail || !dateVal || !slotVal) return;
 
-      var subject = "Free 30-Min Inquiry: " + selectedScope + " (" + clientName + ")";
+      var parts = dateVal.split("-");
+      var formattedDate = dateVal;
+      if (parts.length === 3) {
+        var localDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (!isNaN(localDate.getTime())) {
+          formattedDate = localDate.toLocaleDateString("en-US", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+        }
+      }
+      var preferredTime = formattedDate + " at " + slotVal + " (" + visitorTz + ")";
+
+      var effectiveScope = selectedScope;
+      if (selectedScope === "Other" && otherScopeInput) {
+        var customScope = (otherScopeInput.value || "").trim().slice(0, 60);
+        if (customScope) effectiveScope = "Other: " + customScope;
+      }
+
+      var subject = "Free 30-Min Inquiry: " + effectiveScope + " (" + clientName + ")";
       lastSummaryText =
-        "Scope: " + selectedScope + "\n" +
+        "Scope: " + effectiveScope + "\n" +
         "Name: " + clientName + "\n" +
         "Email: " + clientEmail + "\n" +
         "Preferred Time: " + preferredTime + "\n" +
@@ -396,7 +449,7 @@
       if (mailtoLink) mailtoLink.href = mailtoHref;
       if (summaryEl) {
         summaryEl.textContent =
-          selectedScope + " · " + clientName + " (" + preferredTime + ")";
+          effectiveScope + " · " + clientName + " (" + preferredTime + ")";
       }
       didDirectSend = false;
       if (copyStatus) copyStatus.textContent = "";
@@ -418,7 +471,7 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            scope: selectedScope,
+            scope: effectiveScope,
             name: clientName,
             email: clientEmail,
             preferredTime: preferredTime,
