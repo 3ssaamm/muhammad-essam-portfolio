@@ -1732,6 +1732,18 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   display: block;
 }
 
+.video-modal-card {
+  max-width: 920px;
+}
+
+.walkthrough-video {
+  width: 100%;
+  max-height: calc(88vh - 80px);
+  border-radius: 10px;
+  background: #040806;
+  display: block;
+}
+
 .modal-head {
   display: flex;
   justify-content: space-between;

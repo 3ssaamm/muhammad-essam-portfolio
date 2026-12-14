@@ -302,6 +302,53 @@
     });
   }
 
+  function initVideoModal() {
+    var modal = document.getElementById("video-modal");
+    var closeBtn = document.getElementById("close-video-modal");
+    var titleEl = document.getElementById("video-modal-title");
+    var videoEl = document.getElementById("walkthrough-video");
+
+    if (!modal || !videoEl) return;
+
+    var trap = createFocusTrap(modal, closeVideo);
+
+    function openVideo(src, title) {
+      if (videoEl.getAttribute("src") !== src) {
+        videoEl.src = src;
+        videoEl.load();
+      }
+      if (titleEl) titleEl.textContent = title || "Walkthrough Video";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      trap.activate();
+      var playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
+    function closeVideo() {
+      videoEl.pause();
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      trap.deactivate();
+    }
+
+    document.querySelectorAll("[data-video-src]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var src = trigger.getAttribute("data-video-src");
+        var title = trigger.getAttribute("data-video-title");
+        if (src) openVideo(src, title);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeVideo);
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeVideo();
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // 4. Free 30-Min Inquiry Booking Modal
   // ---------------------------------------------------------------------------
@@ -1556,6 +1603,7 @@
       }
     });
     initLightbox();
+    initVideoModal();
     initBookingModal();
     initHashScrollFix();
   });

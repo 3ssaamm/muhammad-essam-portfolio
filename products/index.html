@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261215c">
+  <link rel="stylesheet" href="../css/styles.css?v=20261215d">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -114,8 +114,8 @@
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="url-pill">Weekly Payroll &mdash; Dynamic Rate Formula</span>
               </div>
-              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-1.webp?v=20261215b" data-caption="Sandbox Weekly Payroll — Formula-First Settings Tab" aria-label="Zoom Weekly Payroll Sheet screenshot">
-                <img src="../assets/work/sheets-proof-1.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing weekly payroll formulas" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
+              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-1.webp?v=20261215d" data-caption="Sandbox Weekly Payroll — Formula-First Settings Tab" aria-label="Zoom Weekly Payroll Sheet screenshot">
+                <img src="../assets/work/sheets-proof-1.webp?v=20261215d" alt="Zero-PII sandbox Google Sheet showing weekly payroll formulas" class="real-shot-img" width="1024" height="640" loading="lazy" decoding="async">
                 <span class="zoom-hint">Click to zoom</span>
               </button>
             </div>
@@ -124,8 +124,8 @@
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="url-pill">Master Database &mdash; Driver Loan Ledger</span>
               </div>
-              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-2.webp?v=20261215b" data-caption="Sandbox Master Database — Automated Loan Amortization" aria-label="Zoom Master Database Loans screenshot">
-                <img src="../assets/work/sheets-proof-2.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing automated loan balances" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
+              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-2.webp?v=20261215d" data-caption="Sandbox Master Database — Automated Loan Amortization" aria-label="Zoom Master Database Loans screenshot">
+                <img src="../assets/work/sheets-proof-2.webp?v=20261215d" alt="Zero-PII sandbox Google Sheet showing automated loan balances" class="real-shot-img" width="1024" height="640" loading="lazy" decoding="async">
                 <span class="zoom-hint">Click to zoom</span>
               </button>
             </div>
@@ -138,6 +138,7 @@
         <div class="showcase-foot">
           <span class="muted-xs" id="portal-caption-label">Role-Based Web Portal &middot; 1-Click Live Demo</span>
           <div class="tile-head-actions">
+            <button type="button" class="btn btn-secondary btn-xs" id="open-walkthrough-video" data-video-src="../assets/work/ayoah-walkthrough.mp4?v=20261215d" data-video-title="AYOAH Balance Portal — 60s Walkthrough">&#9654; Watch 60s Walkthrough</button>
             <a href="https://3ssaamm.github.io/ayoah-balance-portal/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">
               Open Live Demo &nearr;
             </a>
@@ -341,6 +342,17 @@
     </div>
   </div>
 
+  <!-- Walkthrough Video Modal -->
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="lightbox-card video-modal-card">
+      <div class="lightbox-head">
+        <span class="lightbox-cap" id="video-modal-title">Walkthrough Video</span>
+        <button type="button" class="btn-chip-ghost" id="close-video-modal" aria-label="Close video modal">Close &times;</button>
+      </div>
+      <video id="walkthrough-video" class="walkthrough-video" controls playsinline preload="none"></video>
+    </div>
+  </div>
+
   <!-- Free 30-Min Inquiry Booking Modal -->
   <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
     <div class="modal-card">
@@ -450,6 +462,6 @@
     </div>
   </div>
 
-  <script src="../js/app.js?v=20261215c"></script>
+  <script src="../js/app.js?v=20261215d"></script>
 </body>
 </html>
