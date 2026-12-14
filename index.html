@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="css/styles.css?v=20261214e">
+  <link rel="stylesheet" href="css/styles.css?v=20261214f">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -508,9 +508,11 @@
 
         <div class="booking-field">
           <div class="scheduler-head">
-            <span class="muted-xs">SELECT A 30-MIN SLOT &middot; <span id="book-month-label"></span></span>
+            <span class="muted-xs">CHOOSE DAY &amp; TIME &middot; <span id="book-month-label"></span></span>
             <div class="scheduler-head-right">
-              <span class="scheduler-tz mono" id="book-tz-label">LOCAL</span>
+              <button type="button" class="scheduler-tz mono" id="book-tz-btn" aria-haspopup="listbox" aria-expanded="false" title="Change timezone">
+                <span id="book-tz-label">LOCAL</span> <span aria-hidden="true">&#9662;</span>
+              </button>
               <div class="scheduler-nav">
                 <button type="button" class="scheduler-nav-btn" id="book-week-prev" aria-label="Previous 7 days">&lsaquo;</button>
                 <button type="button" class="scheduler-nav-btn" id="book-week-next" aria-label="Next 7 days">&rsaquo;</button>
@@ -519,14 +521,30 @@
           </div>
           <div class="scheduler-box" id="booking-scheduler">
             <div class="day-strip" id="book-day-strip" role="group" aria-label="Choose a day"></div>
-            <div class="period-tabs" id="book-period-tabs" role="tablist" aria-label="Time of day">
-              <button type="button" class="period-tab" role="tab" data-period="morning" aria-selected="false">Morning</button>
-              <button type="button" class="period-tab is-active" role="tab" data-period="afternoon" aria-selected="true">Afternoon</button>
-              <button type="button" class="period-tab" role="tab" data-period="evening" aria-selected="false">Evening</button>
+            <div class="tz-popover" id="book-tz-popover" hidden>
+              <input type="search" class="tz-search" id="book-tz-search" placeholder="Search city or timezone (e.g. New York, London, Dubai)..." autocomplete="off">
+              <div class="tz-list" id="book-tz-list" role="listbox" aria-label="Select timezone"></div>
             </div>
-            <div class="slot-grid" id="book-slot-grid" role="group" aria-label="Choose a 30-minute time slot"></div>
+            <div class="time-stage">
+              <div class="clock-dial-wrap" title="Click or drag around the dial to pick the hour">
+                <svg class="clock-svg" id="book-clock-svg" viewBox="0 0 120 120" role="img" aria-label="Interactive analog clock preview">
+                  <circle class="clock-face" cx="60" cy="60" r="56" />
+                  <g class="clock-ticks" id="book-clock-ticks"></g>
+                  <line class="clock-hand clock-hand-hour" id="book-clock-hour" x1="60" y1="60" x2="60" y2="30" />
+                  <line class="clock-hand clock-hand-min" id="book-clock-min" x1="60" y1="60" x2="60" y2="18" />
+                  <circle class="clock-pivot" cx="60" cy="60" r="4" />
+                </svg>
+              </div>
+              <div class="apple-wheel" id="book-wheel" aria-label="Time picker wheel">
+                <div class="wheel-highlight" aria-hidden="true"></div>
+                <div class="wheel-col" id="wheel-hour" tabindex="0" role="listbox" aria-label="Hour"></div>
+                <span class="wheel-colon" aria-hidden="true">:</span>
+                <div class="wheel-col" id="wheel-min" tabindex="0" role="listbox" aria-label="Minute"></div>
+                <div class="wheel-col wheel-col-ampm" id="wheel-ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div>
+              </div>
+            </div>
             <div class="scheduler-foot">
-              <span class="muted-xs mono" id="book-schedule-summary">Choose a day &amp; 30-min time slot above</span>
+              <span class="muted-xs mono" id="book-schedule-summary">Choose a day &amp; time above</span>
             </div>
           </div>
         </div>
@@ -557,6 +575,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261214d"></script>
+  <script src="js/app.js?v=20261214f"></script>
 </body>
 </html>

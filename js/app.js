@@ -286,12 +286,22 @@
     var nameInput = document.getElementById("book-name");
     var emailInput = document.getElementById("book-email");
     var monthLabel = document.getElementById("book-month-label");
+    var tzBtn = document.getElementById("book-tz-btn");
     var tzLabel = document.getElementById("book-tz-label");
+    var tzPopover = document.getElementById("book-tz-popover");
+    var tzSearch = document.getElementById("book-tz-search");
+    var tzList = document.getElementById("book-tz-list");
     var weekPrevBtn = document.getElementById("book-week-prev");
     var weekNextBtn = document.getElementById("book-week-next");
     var dayStrip = document.getElementById("book-day-strip");
-    var periodTabs = document.getElementById("book-period-tabs");
-    var slotGrid = document.getElementById("book-slot-grid");
+    var clockWrap = document.querySelector(".clock-dial-wrap");
+    var clockSvg = document.getElementById("book-clock-svg");
+    var clockTicks = document.getElementById("book-clock-ticks");
+    var clockHourHand = document.getElementById("book-clock-hour");
+    var clockMinHand = document.getElementById("book-clock-min");
+    var wheelHourEl = document.getElementById("wheel-hour");
+    var wheelMinEl = document.getElementById("wheel-min");
+    var wheelAmpmEl = document.getElementById("wheel-ampm");
     var scheduleSummary = document.getElementById("book-schedule-summary");
     var notesInput = document.getElementById("book-notes");
     var summaryEl = document.getElementById("booking-summary-text");
@@ -312,23 +322,146 @@
     var lastSummaryText = "";
     var didDirectSend = false;
     var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
-    var trap = createFocusTrap(modal, closeBooking);
 
-    var PERIOD_SLOTS = {
-      morning: ["09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"],
-      afternoon: [
-        "12:00 PM", "12:30 PM", "01:00 PM", "01:30 PM", "02:00 PM",
-        "02:30 PM", "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM"
-      ],
-      evening: ["05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM", "08:00 PM", "08:30 PM"]
-    };
+    function handleModalEscape() {
+      if (tzPopover && !tzPopover.hidden) {
+        closeTzPopover();
+        if (tzBtn) tzBtn.focus();
+        return;
+      }
+      closeBooking();
+    }
 
-    var visitorTz = "Local time";
+    var trap = createFocusTrap(modal, handleModalEscape);
+
+    var HOURS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
+    var MINS = ["00", "30"];
+    var AMPMS = ["AM", "PM"];
+    var ITEM_H = 40;
+    var FALLBACK_TIMEZONES = [
+      "UTC", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles",
+      "America/Toronto", "America/Sao_Paulo", "Europe/London", "Europe/Paris", "Europe/Berlin",
+      "Europe/Amsterdam", "Europe/Madrid", "Europe/Rome", "Europe/Istanbul", "Africa/Cairo",
+      "Africa/Johannesburg", "Asia/Riyadh", "Asia/Dubai", "Asia/Kolkata", "Asia/Singapore",
+      "Asia/Tokyo", "Asia/Seoul", "Australia/Sydney", "Pacific/Auckland"
+    ];
+
+    var detectedTz = "UTC";
     try {
       var resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (resolvedTz) visitorTz = resolvedTz;
+      if (resolvedTz) detectedTz = resolvedTz;
     } catch (_) {}
-    if (tzLabel) tzLabel.textContent = visitorTz;
+    var selectedTz = detectedTz;
+
+    function buildTimezoneCatalog() {
+      var raw = [];
+      try {
+        if (typeof Intl.supportedValuesOf === "function") {
+          raw = Intl.supportedValuesOf("timeZone");
+        }
+      } catch (_) {}
+      if (!raw || !raw.length) raw = FALLBACK_TIMEZONES.slice();
+      var seen = {};
+      var ordered = [];
+      if (detectedTz) {
+        seen[detectedTz] = true;
+        ordered.push(detectedTz);
+      }
+      raw.forEach(function (tz) {
+        if (!seen[tz]) {
+          seen[tz] = true;
+          ordered.push(tz);
+        }
+      });
+      return ordered;
+    }
+
+    var ALL_TIMEZONES = buildTimezoneCatalog();
+
+    function getTzOffsetLabel(tz) {
+      try {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: tz,
+          timeZoneName: "shortOffset"
+        }).formatToParts(new Date());
+        for (var i = 0; i < parts.length; i += 1) {
+          if (parts[i].type === "timeZoneName") return parts[i].value;
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function updateTzButton() {
+      if (tzLabel) tzLabel.textContent = selectedTz;
+    }
+
+    function openTzPopover() {
+      if (!tzPopover) return;
+      tzPopover.hidden = false;
+      if (tzBtn) tzBtn.setAttribute("aria-expanded", "true");
+      if (tzSearch) {
+        tzSearch.value = "";
+        renderTzList("");
+        tzSearch.focus();
+      }
+    }
+
+    function closeTzPopover() {
+      if (!tzPopover) return;
+      tzPopover.hidden = true;
+      if (tzBtn) tzBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function renderTzList(query) {
+      if (!tzList) return;
+      tzList.innerHTML = "";
+      var q = (query || "").trim().toLowerCase().replace(/\s+/g, "_");
+      var matches = ALL_TIMEZONES.filter(function (tz) {
+        if (!q) return true;
+        var norm = tz.toLowerCase();
+        return norm.indexOf(q) !== -1 || norm.replace(/_/g, " ").indexOf((query || "").trim().toLowerCase()) !== -1;
+      }).slice(0, 60);
+
+      if (!matches.length) {
+        var empty = document.createElement("span");
+        empty.className = "muted-xs";
+        empty.textContent = "No matching timezones.";
+        tzList.appendChild(empty);
+        return;
+      }
+
+      matches.forEach(function (tz) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tz-option";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("data-tz", tz);
+        var isSel = tz === selectedTz;
+        btn.setAttribute("aria-selected", isSel ? "true" : "false");
+        if (isSel) btn.classList.add("is-active");
+
+        var nameSpan = document.createElement("span");
+        nameSpan.textContent = tz === detectedTz ? tz + " (Detected)" : tz.replace(/_/g, " ");
+
+        var offSpan = document.createElement("span");
+        offSpan.className = "tz-offset";
+        offSpan.textContent = getTzOffsetLabel(tz);
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(offSpan);
+
+        btn.addEventListener("click", function () {
+          selectedTz = tz;
+          updateTzButton();
+          closeTzPopover();
+          updateScheduleSummary();
+        });
+
+        tzList.appendChild(btn);
+      });
+    }
+
+    updateTzButton();
 
     function startOfLocalDay(d) {
       return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -354,6 +487,35 @@
       return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     }
 
+    function getNowInTz(tz) {
+      try {
+        var parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: tz,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        var map = {};
+        parts.forEach(function (p) {
+          map[p.type] = p.value;
+        });
+        var hr = Number(map.hour) % 24;
+        return {
+          dateKey: map.year + "-" + map.month + "-" + map.day,
+          minutes: hr * 60 + Number(map.minute)
+        };
+      } catch (_) {
+        var d = new Date();
+        return {
+          dateKey: formatDateKey(startOfLocalDay(d)),
+          minutes: d.getHours() * 60 + d.getMinutes()
+        };
+      }
+    }
+
     function getBaseDate() {
       var now = new Date();
       var today = startOfLocalDay(now);
@@ -361,86 +523,313 @@
       return today;
     }
 
-    function parseSlotMinutes(label) {
-      var m = /^(\d{2}):(\d{2})\s(AM|PM)$/.exec(label || "");
-      if (!m) return 0;
-      var h = Number(m[1]) % 12;
-      if (m[3] === "PM") h += 12;
-      return h * 60 + Number(m[2]);
+    function getSelectedMinutes24() {
+      var h = Number(selectedHour) % 12;
+      if (selectedAmpm === "PM") h += 12;
+      return h * 60 + Number(selectedMin);
     }
 
-    function isSlotDisabled(dateKey, slotLabel) {
-      var now = new Date();
-      if (dateKey !== formatDateKey(startOfLocalDay(now))) return false;
-      var nowMinutes = now.getHours() * 60 + now.getMinutes() + 30;
-      return parseSlotMinutes(slotLabel) < nowMinutes;
+    function isSelectedTimeInPast() {
+      var nowTz = getNowInTz(selectedTz);
+      if (selectedDateKey !== nowTz.dateKey) return false;
+      return getSelectedMinutes24() < nowTz.minutes + 15;
     }
 
-    function firstAvailablePeriod(dateKey) {
-      var order = ["morning", "afternoon", "evening"];
-      for (var i = 0; i < order.length; i += 1) {
-        var list = PERIOD_SLOTS[order[i]];
-        for (var j = 0; j < list.length; j += 1) {
-          if (!isSlotDisabled(dateKey, list[j])) return order[i];
+    function computeDefaultSlot(dateKey) {
+      var nowTz = getNowInTz(selectedTz);
+      if (dateKey === nowTz.dateKey) {
+        var target = nowTz.minutes + 30;
+        var rounded = Math.ceil(target / 30) * 30;
+        if (rounded < 9 * 60) rounded = 9 * 60;
+        if (rounded <= 20 * 60 + 30) {
+          var h24 = Math.floor(rounded / 60);
+          var mm = rounded % 60 === 30 ? "30" : "00";
+          var ap = h24 >= 12 ? "PM" : "AM";
+          var h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+          return {
+            hour: String(h12).padStart(2, "0"),
+            min: mm,
+            ampm: ap
+          };
         }
       }
-      return "morning";
+      return { hour: "02", min: "00", ampm: "PM" };
     }
 
     var baseDate = getBaseDate();
     var weekOffset = 0;
     var selectedDateKey = formatDateKey(baseDate);
-    var activePeriod = firstAvailablePeriod(selectedDateKey);
-    var selectedSlot = "";
+    var defSlot = computeDefaultSlot(selectedDateKey);
+    var selectedHour = defSlot.hour;
+    var selectedMin = defSlot.min;
+    var selectedAmpm = defSlot.ampm;
+    var curHourAngle = 0;
+    var curMinAngle = 0;
+    var hasInitAngles = false;
 
-    function updateScheduleSummary(showError) {
-      if (!scheduleSummary) return;
-      scheduleSummary.classList.remove("scheduler-summary-ok", "scheduler-summary-err");
-      if (selectedDateKey && selectedSlot) {
-        var d = parseDateKey(selectedDateKey);
-        var shortDay = d
-          ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
-          : selectedDateKey;
-        scheduleSummary.textContent = "Selected: " + shortDay + " · " + selectedSlot + " (" + visitorTz + ")";
-        scheduleSummary.classList.add("scheduler-summary-ok");
-      } else if (showError) {
-        scheduleSummary.textContent = "Please pick a 30-min time slot above.";
-        scheduleSummary.classList.add("scheduler-summary-err");
-      } else {
-        scheduleSummary.textContent = "Choose a day & 30-min time slot above";
+    function buildClockTicks() {
+      if (!clockTicks || clockTicks.childNodes.length) return;
+      var svgNS = "http://www.w3.org/2000/svg";
+      for (var i = 0; i < 12; i += 1) {
+        var rad = ((i * 30 - 90) * Math.PI) / 180;
+        var isMajor = i % 3 === 0;
+        var r1 = isMajor ? 43 : 47;
+        var r2 = 51;
+        var line = document.createElementNS(svgNS, "line");
+        line.setAttribute("class", isMajor ? "clock-tick clock-tick-major" : "clock-tick");
+        line.setAttribute("x1", (60 + r1 * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y1", (60 + r1 * Math.sin(rad)).toFixed(2));
+        line.setAttribute("x2", (60 + r2 * Math.cos(rad)).toFixed(2));
+        line.setAttribute("y2", (60 + r2 * Math.sin(rad)).toFixed(2));
+        clockTicks.appendChild(line);
       }
     }
 
-    function renderSlotGrid() {
-      if (periodTabs) {
-        periodTabs.querySelectorAll(".period-tab").forEach(function (tab) {
-          var isAct = tab.getAttribute("data-period") === activePeriod;
-          tab.classList.toggle("is-active", isAct);
-          tab.setAttribute("aria-selected", isAct ? "true" : "false");
-        });
+    function shortestAngle(cur, target) {
+      var delta = ((target - (cur % 360) + 540) % 360) - 180;
+      return cur + delta;
+    }
+
+    function updateClockHands() {
+      var hrNum = Number(selectedHour) % 12;
+      var minNum = Number(selectedMin);
+      var targetHour = (hrNum + minNum / 60) * 30;
+      var targetMin = minNum * 6;
+      if (!hasInitAngles) {
+        curHourAngle = targetHour;
+        curMinAngle = targetMin;
+        hasInitAngles = true;
+      } else {
+        curHourAngle = shortestAngle(curHourAngle, targetHour);
+        curMinAngle = shortestAngle(curMinAngle, targetMin);
       }
-      if (!slotGrid) return;
-      slotGrid.innerHTML = "";
-      var list = PERIOD_SLOTS[activePeriod] || PERIOD_SLOTS.afternoon;
-      list.forEach(function (label) {
+      if (clockHourHand) clockHourHand.style.transform = "rotate(" + curHourAngle + "deg)";
+      if (clockMinHand) clockMinHand.style.transform = "rotate(" + curMinAngle + "deg)";
+    }
+
+    function getFormattedSlot() {
+      return selectedHour + ":" + selectedMin + " " + selectedAmpm;
+    }
+
+    function updateScheduleSummary(forcePastWarning) {
+      if (!scheduleSummary) return;
+      scheduleSummary.classList.remove("scheduler-summary-ok", "scheduler-summary-err");
+      var d = parseDateKey(selectedDateKey);
+      var shortDay = d
+        ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
+        : selectedDateKey;
+      var past = isSelectedTimeInPast();
+      if (past && forcePastWarning) {
+        scheduleSummary.textContent = "That time already passed in " + selectedTz + " — pick an upcoming slot.";
+        scheduleSummary.classList.add("scheduler-summary-err");
+      } else if (past) {
+        scheduleSummary.textContent = shortDay + " · " + getFormattedSlot() + " (past in " + selectedTz + ")";
+        scheduleSummary.classList.add("scheduler-summary-err");
+      } else {
+        scheduleSummary.textContent = "Selected: " + shortDay + " · " + getFormattedSlot() + " (" + selectedTz + ")";
+        scheduleSummary.classList.add("scheduler-summary-ok");
+      }
+    }
+
+    var wheelControls = [];
+
+    function setupWheelColumn(colEl, values, getVal, setVal) {
+      if (!colEl) return null;
+      colEl.innerHTML = "";
+      var lockTimer = null;
+      var wheelStepTimer = null;
+
+      values.forEach(function (val, idx) {
         var btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "slot-chip";
-        btn.setAttribute("data-slot", label);
-        btn.textContent = label;
-        var disabled = isSlotDisabled(selectedDateKey, label);
-        btn.disabled = disabled;
-        if (!disabled && selectedSlot === label) btn.classList.add("is-active");
+        btn.className = "wheel-item";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("data-value", val);
+        btn.textContent = val;
         btn.addEventListener("click", function () {
-          if (btn.disabled) return;
-          selectedSlot = label;
-          slotGrid.querySelectorAll(".slot-chip").forEach(function (b) {
-            b.classList.toggle("is-active", b === btn);
-          });
-          updateScheduleSummary(false);
+          setVal(val);
+          refreshSelection();
+          smoothScrollToIndex(idx, false);
+          updateClockHands();
+          updateScheduleSummary();
         });
-        slotGrid.appendChild(btn);
+        colEl.appendChild(btn);
       });
+
+      function refreshSelection() {
+        var cur = getVal();
+        colEl.querySelectorAll(".wheel-item").forEach(function (btn) {
+          var isSel = btn.getAttribute("data-value") === cur;
+          btn.classList.toggle("is-selected", isSel);
+          btn.setAttribute("aria-selected", isSel ? "true" : "false");
+        });
+      }
+
+      function smoothScrollToIndex(idx, instant) {
+        var clamped = Math.max(0, Math.min(values.length - 1, idx));
+        if (lockTimer) clearTimeout(lockTimer);
+        if (instant) {
+          colEl.scrollTop = clamped * ITEM_H;
+        } else {
+          colEl.dataset.programmatic = "1";
+          colEl.scrollTo({ top: clamped * ITEM_H, behavior: "smooth" });
+          lockTimer = window.setTimeout(function () {
+            delete colEl.dataset.programmatic;
+          }, 260);
+        }
+      }
+
+      function syncToCurrent(instant) {
+        var idx = values.indexOf(getVal());
+        if (idx < 0) idx = 0;
+        refreshSelection();
+        smoothScrollToIndex(idx, instant);
+      }
+
+      colEl.addEventListener(
+        "scroll",
+        function () {
+          if (colEl.dataset.programmatic === "1") return;
+          var idx = Math.round(colEl.scrollTop / ITEM_H);
+          idx = Math.max(0, Math.min(values.length - 1, idx));
+          var nextVal = values[idx];
+          if (nextVal !== getVal()) {
+            setVal(nextVal);
+            refreshSelection();
+            updateClockHands();
+            updateScheduleSummary();
+          }
+        },
+        { passive: true }
+      );
+
+      colEl.addEventListener(
+        "wheel",
+        function (e) {
+          e.preventDefault();
+          if (wheelStepTimer) return;
+          var dir = e.deltaY > 0 ? 1 : -1;
+          var curIdx = values.indexOf(getVal());
+          var nextIdx = Math.max(0, Math.min(values.length - 1, curIdx + dir));
+          if (nextIdx !== curIdx) {
+            setVal(values[nextIdx]);
+            refreshSelection();
+            smoothScrollToIndex(nextIdx, false);
+            updateClockHands();
+            updateScheduleSummary();
+          }
+          wheelStepTimer = window.setTimeout(function () {
+            wheelStepTimer = null;
+          }, 70);
+        },
+        { passive: false }
+      );
+
+      colEl.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        var dir = e.key === "ArrowDown" ? 1 : -1;
+        var curIdx = values.indexOf(getVal());
+        var nextIdx = Math.max(0, Math.min(values.length - 1, curIdx + dir));
+        if (nextIdx !== curIdx) {
+          setVal(values[nextIdx]);
+          refreshSelection();
+          smoothScrollToIndex(nextIdx, false);
+          updateClockHands();
+          updateScheduleSummary();
+        }
+      });
+
+      var ctrl = { sync: syncToCurrent, refresh: refreshSelection };
+      wheelControls.push(ctrl);
+      return ctrl;
+    }
+
+    var hourCtrl = setupWheelColumn(
+      wheelHourEl,
+      HOURS,
+      function () {
+        return selectedHour;
+      },
+      function (v) {
+        selectedHour = v;
+      }
+    );
+    setupWheelColumn(
+      wheelMinEl,
+      MINS,
+      function () {
+        return selectedMin;
+      },
+      function (v) {
+        selectedMin = v;
+      }
+    );
+    setupWheelColumn(
+      wheelAmpmEl,
+      AMPMS,
+      function () {
+        return selectedAmpm;
+      },
+      function (v) {
+        selectedAmpm = v;
+      }
+    );
+
+    function syncWheelPositions(instant) {
+      wheelControls.forEach(function (ctrl) {
+        ctrl.sync(instant);
+      });
+    }
+
+    if (clockSvg && clockWrap) {
+      var isClockDragging = false;
+      function setHourFromPointer(e) {
+        var rect = clockSvg.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var deg = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        var hNum = Math.round(deg / 30) % 12;
+        if (hNum === 0) hNum = 12;
+        var nextHour = String(hNum).padStart(2, "0");
+        if (nextHour !== selectedHour) {
+          selectedHour = nextHour;
+          if (hourCtrl) hourCtrl.sync(false);
+          updateClockHands();
+          updateScheduleSummary();
+        }
+      }
+
+      clockWrap.addEventListener("pointerdown", function (e) {
+        isClockDragging = true;
+        clockWrap.classList.add("is-dragging");
+        if (clockWrap.setPointerCapture) {
+          try {
+            clockWrap.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+        setHourFromPointer(e);
+      });
+
+      clockWrap.addEventListener("pointermove", function (e) {
+        if (!isClockDragging) return;
+        setHourFromPointer(e);
+      });
+
+      function endClockDrag(e) {
+        if (!isClockDragging) return;
+        isClockDragging = false;
+        clockWrap.classList.remove("is-dragging");
+        if (e && clockWrap.releasePointerCapture) {
+          try {
+            clockWrap.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+      }
+
+      clockWrap.addEventListener("pointerup", endClockDrag);
+      clockWrap.addEventListener("pointercancel", endClockDrag);
     }
 
     function renderDayStrip() {
@@ -478,18 +867,8 @@
 
           btn.addEventListener("click", function () {
             selectedDateKey = key;
-            if (selectedSlot && isSlotDisabled(selectedDateKey, selectedSlot)) {
-              selectedSlot = "";
-            }
-            var hasEnabledInPeriod = (PERIOD_SLOTS[activePeriod] || []).some(function (s) {
-              return !isSlotDisabled(selectedDateKey, s);
-            });
-            if (!hasEnabledInPeriod) {
-              activePeriod = firstAvailablePeriod(selectedDateKey);
-            }
             renderDayStrip();
-            renderSlotGrid();
-            updateScheduleSummary(false);
+            updateScheduleSummary();
           });
 
           dayStrip.appendChild(btn);
@@ -501,12 +880,39 @@
       baseDate = getBaseDate();
       weekOffset = 0;
       selectedDateKey = formatDateKey(baseDate);
-      activePeriod = firstAvailablePeriod(selectedDateKey);
-      selectedSlot = "";
+      var ds = computeDefaultSlot(selectedDateKey);
+      selectedHour = ds.hour;
+      selectedMin = ds.min;
+      selectedAmpm = ds.ampm;
+      closeTzPopover();
       renderDayStrip();
-      renderSlotGrid();
-      updateScheduleSummary(false);
+      updateClockHands();
+      syncWheelPositions(true);
+      updateScheduleSummary();
     }
+
+    if (tzBtn) {
+      tzBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (tzPopover && !tzPopover.hidden) {
+          closeTzPopover();
+        } else {
+          openTzPopover();
+        }
+      });
+    }
+
+    if (tzSearch) {
+      tzSearch.addEventListener("input", function () {
+        renderTzList(tzSearch.value);
+      });
+    }
+
+    modal.addEventListener("click", function (e) {
+      if (tzPopover && !tzPopover.hidden && !tzPopover.contains(e.target) && e.target !== tzBtn) {
+        closeTzPopover();
+      }
+    });
 
     if (weekPrevBtn) {
       weekPrevBtn.addEventListener("click", function () {
@@ -524,15 +930,7 @@
       });
     }
 
-    if (periodTabs) {
-      periodTabs.querySelectorAll(".period-tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          activePeriod = tab.getAttribute("data-period") || "afternoon";
-          renderSlotGrid();
-        });
-      });
-    }
-
+    buildClockTicks();
     resetScheduler();
 
     function setScope(scope) {
@@ -557,13 +955,19 @@
         form.hidden = false;
         didDirectSend = false;
       }
+      closeTzPopover();
       setScope(presetScope || selectedScope);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+      window.requestAnimationFrame(function () {
+        syncWheelPositions(true);
+        updateClockHands();
+      });
       trap.activate();
     }
 
     function closeBooking() {
+      closeTzPopover();
       modal.hidden = true;
       document.body.style.overflow = "";
       trap.deactivate();
@@ -594,11 +998,11 @@
       var clientName = (nameInput.value || "").trim();
       var clientEmail = (emailInput.value || "").trim();
       var dateVal = selectedDateKey;
-      var slotVal = selectedSlot;
+      var slotVal = getFormattedSlot();
       var notes = (notesInput.value || "").trim() || "Walk through current workflow";
 
       if (!clientName || !clientEmail || !dateVal) return;
-      if (!slotVal) {
+      if (isSelectedTimeInPast()) {
         updateScheduleSummary(true);
         return;
       }
@@ -612,7 +1016,7 @@
             year: "numeric"
           })
         : dateVal;
-      var preferredTime = formattedDate + " at " + slotVal + " (" + visitorTz + ")";
+      var preferredTime = formattedDate + " at " + slotVal + " (" + selectedTz + ")";
 
       var subject = "Free 30-Min Inquiry: " + selectedScope + " (" + clientName + ")";
       lastSummaryText =
