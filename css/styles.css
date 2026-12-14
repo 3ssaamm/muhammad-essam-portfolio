@@ -1123,6 +1123,128 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   line-height: 1.35;
 }
 
+.tile-about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 28px;
+}
+
+.about-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1.5px solid rgba(34, 197, 94, 0.42);
+}
+
+.about-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-avatar-monogram {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--emerald-bright);
+  letter-spacing: 0.04em;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-body h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.about-role {
+  color: var(--emerald-bright);
+  font-weight: 600;
+}
+
+.about-bio {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+.about-tz-pill {
+  width: fit-content;
+  font-size: 0.75rem;
+  color: var(--emerald-bright);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--glass-inset);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.testimonial-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.testimonial-quote {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.testimonial-cite {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--emerald-bright);
+}
+
+.portal-outcomes {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.portal-outcomes li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.79rem;
+  line-height: 1.38;
+  color: var(--emerald-bright);
+}
+
+.portal-outcomes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--emerald-bright);
+}
+
+.sheets-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
 .packages-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1173,6 +1295,13 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 
 .package-card h3 {
   font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+
+.package-price {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--emerald-bright);
   margin-bottom: 8px;
 }
 
@@ -2335,6 +2464,17 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 
   .scope-pills {
     flex-wrap: wrap;
+  }
+
+  .tile-about {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .sheets-proof-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .preview-visual-slot-phone {

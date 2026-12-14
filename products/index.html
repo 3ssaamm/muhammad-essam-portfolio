@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261214h">
+  <link rel="stylesheet" href="../css/styles.css?v=20261214i">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -83,11 +83,11 @@
             <p class="project-line">
               Custom role-based operations portal replacing raw spreadsheets&mdash;unifying payroll, balances, and loans over a clean Google Sheets backend.
             </p>
-            <div class="impact-strip mono">
-              <span class="impact-pill">Manual Excel pivots &rarr; 1-click automation</span>
-              <span class="impact-pill">Zero manual file copying</span>
-              <span class="impact-pill">4 role-based live views</span>
-            </div>
+            <ul class="portal-outcomes">
+              <li>Weekly driver payroll cut from all day Friday (with frequent errors) to 1 click with zero errors.</li>
+              <li>Reconciled 3 data sources (Myle Live Dashboard, Myle Export, Internal Balance Sheet) to catch systemic cash/No-Show variances.</li>
+              <li>Automated driver payslips, loan amortization, promo rates, and dispatch efficiency tracking.</li>
+            </ul>
           </div>
           <div class="segmented" id="portal-view-switch" role="tablist" aria-label="Balance Portal Screenshots">
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.webp?v=20261213b" data-portal-phone="../assets/work/portal-overview-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
@@ -122,6 +122,23 @@
           </div>
         </div>
       </article>
+
+      <!-- READY: Uncomment once anonymized Google Sheets screenshots & 90s Loom URL are added
+      <article id="sheets-proof" class="tile project-card sheets-proof-card">
+        <div class="tile-top">
+          <p class="project-cat">Under the Hood &middot; Google Sheets + Apps Script</p>
+          <a href="PASTE_LOOM_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Watch 90s Loom Walkthrough &nearr;</a>
+        </div>
+        <div class="sheets-proof-grid">
+          <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-1.webp" data-caption="Anonymized Master Payroll Sheet">
+            <img src="../assets/work/sheets-proof-1.webp" alt="Anonymized Google Sheets payroll automation" class="real-shot-img" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-2.webp" data-caption="1-Click Apps Script Reconciliation Output">
+            <img src="../assets/work/sheets-proof-2.webp" alt="Anonymized 1-click Apps Script output" class="real-shot-img" loading="lazy" decoding="async">
+          </button>
+        </div>
+      </article>
+      -->
 
       <!-- 2: AYOAH Transportation (Single-Screen Desktop + Overlapping iPhone 18 Pro Max) -->
       <article id="ayoah" class="tile project-card">
@@ -232,11 +249,11 @@
         </div>
 
         <div class="finance-phones-pair">
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-entry-framed.webp?v=20261213b" data-caption="Personal Finance Mobile WebApp — Quick Expense Entry (Sample Data)" aria-label="Zoom mobile quick entry screenshot">
-            <img src="../assets/work/finance-entry-framed.webp?v=20261213b" alt="Real mobile screenshot of Personal Finance Quick-Entry WebApp in iPhone 18 Pro Max" class="iphone-solid-img" width="640" height="1321" loading="lazy" decoding="async">
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-entry-framed.webp?v=20261214i" data-caption="Personal Finance Mobile WebApp — Quick Expense Entry (Sample Data)" aria-label="Zoom mobile quick entry screenshot">
+            <img src="../assets/work/finance-entry-framed.webp?v=20261214i" alt="Real mobile screenshot of Personal Finance Quick-Entry WebApp in iPhone 18 Pro Max" class="iphone-solid-img" width="640" height="1321" loading="lazy" decoding="async">
           </button>
-          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-budgets-framed.webp?v=20261213b" data-caption="Personal Finance Mobile WebApp — Live Budget Pace & Reconciliation (Sample Data)" aria-label="Zoom mobile budgets screenshot">
-            <img src="../assets/work/finance-budgets-framed.webp?v=20261213b" alt="Real mobile screenshot of Personal Finance Budgets view in iPhone 18 Pro Max" class="iphone-solid-img" width="640" height="1321" loading="lazy" decoding="async">
+          <button type="button" class="iphone-solid-btn" data-lightbox="../assets/work/finance-budgets-framed.webp?v=20261214i" data-caption="Personal Finance Mobile WebApp — Live Budget Pace & Reconciliation (Sample Data)" aria-label="Zoom mobile budgets screenshot">
+            <img src="../assets/work/finance-budgets-framed.webp?v=20261214i" alt="Real mobile screenshot of Personal Finance Budgets view in iPhone 18 Pro Max" class="iphone-solid-img" width="640" height="1321" loading="lazy" decoding="async">
           </button>
         </div>
       </article>
