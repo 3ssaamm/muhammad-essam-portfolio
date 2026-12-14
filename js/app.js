@@ -4,7 +4,7 @@
   // Optional: paste your Cal.com or Calendly 30-min booking link here to open directly
   var BOOKING_URL = "";
   // Optional: paste your deployed Apps Script Web App URL (apps-script/inquiry-endpoint.gs)
-  var INQUIRY_ENDPOINT = "";
+  var INQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdtQA5PVlMQ0aqtE0y9HMMPAKHqq51xwKVx7A7gEWjhqWJlcNtc7XOJ9DmhHvSe7fz/exec";
   var CONTACT_EMAIL = "muhammad.essam811@gmail.com";
 
   // ---------------------------------------------------------------------------
@@ -413,11 +413,17 @@
             email: clientEmail,
             preferredTime: preferredTime,
             notes: notes,
-            page: window.location.href
+            pageUrl: window.location.href
           })
         })
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              throw new Error((data && data.error) || "Direct send failed");
+            }
             if (kickerEl) kickerEl.textContent = "Inquiry Sent Directly";
             if (directStatus) {
               directStatus.hidden = false;

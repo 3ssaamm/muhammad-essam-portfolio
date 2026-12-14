@@ -10,6 +10,10 @@
 var INQUIRY_NOTIFY_EMAIL = "muhammad.essam811@gmail.com";
 var INQUIRY_SHEET_NAME = "Inquiries";
 
+function doGet() {
+  return jsonResponse({ ok: true, service: "portfolio-inquiry-endpoint" });
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -21,7 +25,7 @@ function doPost(e) {
     var email = String(payload.email || "").trim().slice(0, 160);
     var preferredTime = String(payload.preferredTime || "").trim().slice(0, 120);
     var notes = String(payload.notes || "").trim().slice(0, 1200);
-    var pageUrl = String(payload.pageUrl || "").trim().slice(0, 300);
+    var pageUrl = String(payload.pageUrl || payload.page || "").trim().slice(0, 300);
 
     if (!name || !email) {
       return jsonResponse({ ok: false, error: "Name and email are required." });
