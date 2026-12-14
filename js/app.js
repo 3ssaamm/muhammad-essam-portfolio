@@ -283,7 +283,6 @@
     var form = document.getElementById("booking-form");
     var confirmBox = document.getElementById("booking-confirm");
     var pillsGroup = document.getElementById("booking-scope-pills");
-    var otherScopeInput = document.getElementById("book-other-scope");
     var nameInput = document.getElementById("book-name");
     var emailInput = document.getElementById("book-email");
     var dateInput = document.getElementById("book-date");
@@ -335,11 +334,6 @@
           btn.classList.toggle("is-active", btn.getAttribute("data-scope") === scope);
         });
       }
-      if (otherScopeInput) {
-        var isOther = scope === "Other";
-        otherScopeInput.hidden = !isOther;
-        if (!isOther) otherScopeInput.value = "";
-      }
     }
 
     function openBooking(presetScope) {
@@ -349,10 +343,6 @@
       }
       if (didDirectSend) {
         form.reset();
-        if (otherScopeInput) {
-          otherScopeInput.hidden = true;
-          otherScopeInput.value = "";
-        }
         confirmBox.hidden = true;
         form.hidden = false;
         didDirectSend = false;
@@ -415,15 +405,9 @@
       }
       var preferredTime = formattedDate + " at " + slotVal + " (" + visitorTz + ")";
 
-      var effectiveScope = selectedScope;
-      if (selectedScope === "Other" && otherScopeInput) {
-        var customScope = (otherScopeInput.value || "").trim().slice(0, 60);
-        if (customScope) effectiveScope = "Other: " + customScope;
-      }
-
-      var subject = "Free 30-Min Inquiry: " + effectiveScope + " (" + clientName + ")";
+      var subject = "Free 30-Min Inquiry: " + selectedScope + " (" + clientName + ")";
       lastSummaryText =
-        "Scope: " + effectiveScope + "\n" +
+        "Scope: " + selectedScope + "\n" +
         "Name: " + clientName + "\n" +
         "Email: " + clientEmail + "\n" +
         "Preferred Time: " + preferredTime + "\n" +
@@ -449,7 +433,7 @@
       if (mailtoLink) mailtoLink.href = mailtoHref;
       if (summaryEl) {
         summaryEl.textContent =
-          effectiveScope + " · " + clientName + " (" + preferredTime + ")";
+          selectedScope + " · " + clientName + " (" + preferredTime + ")";
       }
       didDirectSend = false;
       if (copyStatus) copyStatus.textContent = "";
@@ -471,7 +455,7 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            scope: effectiveScope,
+            scope: selectedScope,
             name: clientName,
             email: clientEmail,
             preferredTime: preferredTime,

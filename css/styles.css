@@ -1651,10 +1651,6 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   color: var(--ink-primary);
 }
 
-.booking-field input[hidden] {
-  display: none;
-}
-
 .scope-pills {
   display: flex;
   flex-wrap: wrap;
