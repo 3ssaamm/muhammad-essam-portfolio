@@ -1597,7 +1597,8 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 }
 
 .booking-form[hidden],
-.booking-confirm[hidden] {
+.booking-confirm[hidden],
+.booking-confirm-actions[hidden] {
   display: none;
 }
 

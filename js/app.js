@@ -290,6 +290,9 @@
     var summaryEl = document.getElementById("booking-summary-text");
     var kickerEl = document.getElementById("booking-confirm-kicker");
     var directStatus = document.getElementById("booking-direct-status");
+    var fallbackActions = document.getElementById("booking-fallback-actions");
+    var successActions = document.getElementById("booking-success-actions");
+    var doneBtn = document.getElementById("booking-done-btn");
     var gmailLink = document.getElementById("booking-gmail-link");
     var mailtoLink = document.getElementById("booking-mailto-link");
     var copyBtn = document.getElementById("booking-copy-btn");
@@ -300,6 +303,7 @@
 
     var selectedScope = "Messy Sheet Rescue";
     var lastSummaryText = "";
+    var didDirectSend = false;
     var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
     var trap = createFocusTrap(modal, closeBooking);
 
@@ -317,7 +321,13 @@
         window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
         return;
       }
-      if (presetScope) setScope(presetScope);
+      if (didDirectSend) {
+        form.reset();
+        confirmBox.hidden = true;
+        form.hidden = false;
+        didDirectSend = false;
+      }
+      setScope(presetScope || selectedScope);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       trap.activate();
@@ -388,22 +398,22 @@
         summaryEl.textContent =
           selectedScope + " · " + clientName + " (" + preferredTime + ")";
       }
+      didDirectSend = false;
       if (copyStatus) copyStatus.textContent = "";
-      if (kickerEl) kickerEl.textContent = defaultKicker;
-      if (directStatus) {
-        directStatus.textContent = "";
-        directStatus.hidden = true;
-      }
-
-      form.hidden = true;
-      confirmBox.hidden = false;
-      trap.focusFirst();
 
       if (INQUIRY_ENDPOINT) {
+        if (kickerEl) kickerEl.textContent = "Sending Inquiry...";
+        if (fallbackActions) fallbackActions.hidden = true;
+        if (successActions) successActions.hidden = true;
         if (directStatus) {
           directStatus.hidden = false;
-          directStatus.textContent = "Sending inquiry directly...";
+          directStatus.textContent = "Sending directly to Muhammad...";
         }
+
+        form.hidden = true;
+        confirmBox.hidden = false;
+        trap.focusFirst();
+
         fetch(INQUIRY_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -424,22 +434,46 @@
             if (!data || !data.ok) {
               throw new Error((data && data.error) || "Direct send failed");
             }
-            if (kickerEl) kickerEl.textContent = "Inquiry Sent Directly";
+            didDirectSend = true;
+            if (kickerEl) kickerEl.textContent = "Inquiry Sent";
             if (directStatus) {
               directStatus.hidden = false;
               directStatus.textContent =
-                "Saved and emailed to Muhammad. You can also keep a copy below.";
+                "Saved and emailed to Muhammad — he will reply shortly.";
             }
+            if (fallbackActions) fallbackActions.hidden = true;
+            if (successActions) successActions.hidden = false;
+            trap.focusFirst();
           })
           .catch(function () {
+            if (kickerEl) kickerEl.textContent = defaultKicker;
             if (directStatus) {
               directStatus.hidden = false;
               directStatus.textContent =
                 "Direct send unavailable — use Open in Gmail or Copy Summary below.";
             }
+            if (fallbackActions) fallbackActions.hidden = false;
+            if (successActions) successActions.hidden = true;
+            trap.focusFirst();
           });
+      } else {
+        if (kickerEl) kickerEl.textContent = defaultKicker;
+        if (directStatus) {
+          directStatus.textContent = "";
+          directStatus.hidden = true;
+        }
+        if (fallbackActions) fallbackActions.hidden = false;
+        if (successActions) successActions.hidden = true;
+
+        form.hidden = true;
+        confirmBox.hidden = false;
+        trap.focusFirst();
       }
     });
+
+    if (doneBtn) {
+      doneBtn.addEventListener("click", closeBooking);
+    }
 
     if (editBtn) {
       editBtn.addEventListener("click", function () {

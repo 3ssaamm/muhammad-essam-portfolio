@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="css/styles.css?v=20261213c">
+  <link rel="stylesheet" href="css/styles.css?v=20261214a">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -522,17 +522,20 @@
         <span class="tile-kicker" id="booking-confirm-kicker">Inquiry Ready</span>
         <p class="muted-xs" id="booking-summary-text"></p>
         <span class="muted-xs" id="booking-direct-status"></span>
-        <div class="booking-confirm-actions">
+        <div class="booking-confirm-actions" id="booking-fallback-actions">
           <a href="#" id="booking-gmail-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Open in Gmail &nearr;</a>
           <button type="button" class="btn btn-secondary btn-xs" id="booking-copy-btn">Copy Summary</button>
           <a href="#" id="booking-mailto-link" class="btn-chip-ghost">Default Mail App</a>
           <button type="button" class="btn-chip-ghost" id="booking-edit-btn">Edit</button>
+        </div>
+        <div class="booking-confirm-actions" id="booking-success-actions" hidden>
+          <button type="button" class="btn btn-primary btn-xs" id="booking-done-btn">Done</button>
         </div>
         <span class="muted-xs" id="booking-copy-status"></span>
       </div>
     </div>
   </div>
 
-  <script src="js/app.js?v=20261213d"></script>
+  <script src="js/app.js?v=20261214a"></script>
 </body>
 </html>
