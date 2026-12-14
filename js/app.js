@@ -2,7 +2,7 @@
   "use strict";
 
   // Optional: paste your Cal.com or Calendly 30-min booking link here to open directly
-  var BOOKING_URL = "";
+  var BOOKING_URL = "https://cal.com/muhammad-essam-kounwb/30min";
   // Optional: paste your deployed Apps Script Web App URL (apps-script/inquiry-endpoint.gs)
   var INQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdtQA5PVlMQ0aqtE0y9HMMPAKHqq51xwKVx7A7gEWjhqWJlcNtc7XOJ9DmhHvSe7fz/exec";
   var CONTACT_EMAIL = "muhammad.essam811@gmail.com";
