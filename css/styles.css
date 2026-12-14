@@ -1839,20 +1839,43 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   transition: none;
 }
 
+.clock-hand-hit {
+  stroke: transparent;
+  stroke-width: 16;
+  stroke-linecap: round;
+  cursor: grab;
+}
+
+.clock-dial-wrap.is-dragging .clock-hand-hit {
+  cursor: grabbing;
+}
+
 .clock-hand-hour {
   stroke: var(--ink-primary);
   stroke-width: 3.6;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .clock-hand-min {
   stroke: var(--emerald-bright);
   stroke-width: 2.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.clock-min-tip {
+  fill: var(--emerald-bright);
+  stroke: #04150a;
+  stroke-width: 1;
+  pointer-events: none;
 }
 
 .clock-pivot {
   fill: var(--emerald);
   stroke: #04150a;
   stroke-width: 1.2;
+  pointer-events: none;
 }
 
 .apple-wheel {

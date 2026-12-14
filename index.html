@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="css/styles.css?v=20261214f">
+  <link rel="stylesheet" href="css/styles.css?v=20261214g">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -526,12 +526,19 @@
               <div class="tz-list" id="book-tz-list" role="listbox" aria-label="Select timezone"></div>
             </div>
             <div class="time-stage">
-              <div class="clock-dial-wrap" title="Click or drag around the dial to pick the hour">
+              <div class="clock-dial-wrap" title="Drag either hand or click the dial to set hour &amp; minutes">
                 <svg class="clock-svg" id="book-clock-svg" viewBox="0 0 120 120" role="img" aria-label="Interactive analog clock preview">
                   <circle class="clock-face" cx="60" cy="60" r="56" />
                   <g class="clock-ticks" id="book-clock-ticks"></g>
-                  <line class="clock-hand clock-hand-hour" id="book-clock-hour" x1="60" y1="60" x2="60" y2="30" />
-                  <line class="clock-hand clock-hand-min" id="book-clock-min" x1="60" y1="60" x2="60" y2="18" />
+                  <g class="clock-hand clock-hand-group-hour" id="book-clock-hour" data-hand="hour">
+                    <line class="clock-hand-hit" x1="60" y1="60" x2="60" y2="28" />
+                    <line class="clock-hand-hour" x1="60" y1="60" x2="60" y2="30" />
+                  </g>
+                  <g class="clock-hand clock-hand-group-min" id="book-clock-min" data-hand="min">
+                    <line class="clock-hand-hit" x1="60" y1="60" x2="60" y2="15" />
+                    <line class="clock-hand-min" x1="60" y1="60" x2="60" y2="18" />
+                    <circle class="clock-min-tip" cx="60" cy="18" r="3.2" />
+                  </g>
                   <circle class="clock-pivot" cx="60" cy="60" r="4" />
                 </svg>
               </div>
@@ -575,6 +582,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261214f"></script>
+  <script src="js/app.js?v=20261214g"></script>
 </body>
 </html>

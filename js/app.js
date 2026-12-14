@@ -755,7 +755,7 @@
         selectedHour = v;
       }
     );
-    setupWheelColumn(
+    var minCtrl = setupWheelColumn(
       wheelMinEl,
       MINS,
       function () {
@@ -784,12 +784,25 @@
 
     if (clockSvg && clockWrap) {
       var isClockDragging = false;
-      function setHourFromPointer(e) {
+      var dragHand = null;
+      var dragStartAngle = 0;
+      var dragMoved = false;
+
+      function getPointerAngle(e) {
         var rect = clockSvg.getBoundingClientRect();
         var cx = rect.left + rect.width / 2;
         var cy = rect.top + rect.height / 2;
         var deg = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI + 90;
         if (deg < 0) deg += 360;
+        return deg;
+      }
+
+      function angularDiff(a, b) {
+        var d = Math.abs(a - b) % 360;
+        return d > 180 ? 360 - d : d;
+      }
+
+      function setHourFromAngle(deg) {
         var hNum = Math.round(deg / 30) % 12;
         if (hNum === 0) hNum = 12;
         var nextHour = String(hNum).padStart(2, "0");
@@ -802,6 +815,22 @@
       }
 
       clockWrap.addEventListener("pointerdown", function (e) {
+        var ptrAngle = getPointerAngle(e);
+        var handNode = e.target && typeof e.target.closest === "function"
+          ? e.target.closest("[data-hand]")
+          : null;
+        if (handNode) {
+          dragHand = handNode.getAttribute("data-hand");
+        } else {
+          var curMinAng = Number(selectedMin) * 6;
+          var curHrAng = ((Number(selectedHour) % 12) + Number(selectedMin) / 60) * 30;
+          var dMin = angularDiff(ptrAngle, curMinAng);
+          var dHour = angularDiff(ptrAngle, curHrAng);
+          dragHand = dMin <= 22 && dMin < dHour ? "min" : "hour";
+        }
+
+        dragStartAngle = ptrAngle;
+        dragMoved = false;
         isClockDragging = true;
         clockWrap.classList.add("is-dragging");
         if (clockWrap.setPointerCapture) {
@@ -809,22 +838,54 @@
             clockWrap.setPointerCapture(e.pointerId);
           } catch (_) {}
         }
-        setHourFromPointer(e);
+
+        if (dragHand === "hour") {
+          setHourFromAngle(ptrAngle);
+        }
       });
 
       clockWrap.addEventListener("pointermove", function (e) {
         if (!isClockDragging) return;
-        setHourFromPointer(e);
+        var ptrAngle = getPointerAngle(e);
+        if (angularDiff(ptrAngle, dragStartAngle) > 10) {
+          dragMoved = true;
+        }
+        if (dragHand === "hour") {
+          setHourFromAngle(ptrAngle);
+        } else if (dragHand === "min") {
+          curMinAngle = shortestAngle(curMinAngle, ptrAngle);
+          if (clockMinHand) clockMinHand.style.transform = "rotate(" + curMinAngle + "deg)";
+          var nextMin = ptrAngle >= 90 && ptrAngle < 270 ? "30" : "00";
+          if (nextMin !== selectedMin) {
+            selectedMin = nextMin;
+            if (minCtrl) minCtrl.sync(false);
+            updateScheduleSummary();
+          }
+          var liveHourTarget = ((Number(selectedHour) % 12) + ptrAngle / 360) * 30;
+          curHourAngle = shortestAngle(curHourAngle, liveHourTarget);
+          if (clockHourHand) clockHourHand.style.transform = "rotate(" + curHourAngle + "deg)";
+        }
       });
 
       function endClockDrag(e) {
         if (!isClockDragging) return;
+        var endedHand = dragHand;
+        var didMove = dragMoved;
         isClockDragging = false;
+        dragHand = null;
         clockWrap.classList.remove("is-dragging");
         if (e && clockWrap.releasePointerCapture) {
           try {
             clockWrap.releasePointerCapture(e.pointerId);
           } catch (_) {}
+        }
+        if (endedHand === "min") {
+          if (!didMove) {
+            selectedMin = selectedMin === "00" ? "30" : "00";
+            if (minCtrl) minCtrl.sync(false);
+          }
+          updateClockHands();
+          updateScheduleSummary();
         }
       }
 
