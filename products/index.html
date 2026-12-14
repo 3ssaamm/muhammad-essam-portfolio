@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="../css/styles.css?v=20261214i">
+  <link rel="stylesheet" href="../css/styles.css?v=20261215c">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -93,12 +93,12 @@
             <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-portal-shot="../assets/work/portal-overview.webp?v=20261213b" data-portal-phone="../assets/work/portal-overview-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Fleet Overview">Overview</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-payroll.webp?v=20261213b" data-portal-phone="../assets/work/portal-payroll-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Weekly Payroll &amp; Payslips">Payroll</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-daily.webp?v=20261213b" data-portal-phone="../assets/work/portal-daily-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Daily Driver Balances">Daily Balances</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="../assets/work/portal-ledgers.webp?v=20261213b" data-portal-phone="../assets/work/portal-ledgers-iphone.webp?v=20261213b" data-portal-cap="Balance Portal — Loans &amp; Promo Ledgers">Ledgers</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-portal-shot="sheets-mode" data-portal-sheets="true" data-portal-cap="Under the Hood · Zero-PII Sandbox Google Sheets">Google Sheets</button>
           </div>
         </div>
 
         <div class="website-device-stage">
-          <div class="mini-browser">
+          <div class="mini-browser" id="portal-desktop-frame">
             <div class="mini-browser-bar mono">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="url-pill" id="portal-url-bar">AYOAH Balance Portal — Fleet Overview</span>
@@ -107,6 +107,28 @@
               <img src="../assets/work/portal-overview.webp?v=20261213b" alt="Real screenshot of AYOAH Go Balance Portal" id="portal-preview-img" class="real-shot-img" width="1440" height="900" fetchpriority="high" decoding="async">
               <span class="zoom-hint">Click to zoom</span>
             </button>
+          </div>
+          <div class="sheets-proof-grid portal-sheets-pair" id="portal-sheets-pair" hidden>
+            <div class="mini-browser">
+              <div class="mini-browser-bar mono">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="url-pill">Weekly Payroll &mdash; Dynamic Rate Formula</span>
+              </div>
+              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-1.webp?v=20261215b" data-caption="Sandbox Weekly Payroll — Formula-First Settings Tab" aria-label="Zoom Weekly Payroll Sheet screenshot">
+                <img src="../assets/work/sheets-proof-1.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing weekly payroll formulas" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+            </div>
+            <div class="mini-browser">
+              <div class="mini-browser-bar mono">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="url-pill">Master Database &mdash; Driver Loan Ledger</span>
+              </div>
+              <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-2.webp?v=20261215b" data-caption="Sandbox Master Database — Automated Loan Amortization" aria-label="Zoom Master Database Loans screenshot">
+                <img src="../assets/work/sheets-proof-2.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing automated loan balances" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+            </div>
           </div>
           <button type="button" class="iphone-solid-btn" id="portal-phone-trigger" data-lightbox="../assets/work/portal-overview-iphone.webp?v=20261213b" data-caption="Balance Portal — Fleet Overview (Mobile)" aria-label="Zoom Balance Portal mobile screenshot">
             <img src="../assets/work/portal-overview-iphone.webp?v=20261213b" alt="Real mobile screenshot of AYOAH Go Balance Portal in iPhone 18 Pro Max" id="portal-phone-img" class="iphone-solid-img" width="640" height="1321" fetchpriority="high" decoding="async">
@@ -119,40 +141,6 @@
             <a href="https://3ssaamm.github.io/ayoah-balance-portal/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">
               Open Live Demo &nearr;
             </a>
-          </div>
-        </div>
-      </article>
-
-      <article id="sheets-proof" class="tile project-card sheets-proof-card">
-        <div class="tile-top">
-          <p class="project-cat">Under the Hood &middot; Google Sheets + Apps Script (Zero-PII Sandbox)</p>
-          <span class="muted-xs mono">Formula-First Layer</span>
-          <!-- READY: Swap span above once Cursorful video is uploaded: <a href="PASTE_VIDEO_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs">Watch 45s Walkthrough &nearr;</a> -->
-        </div>
-        <div>
-          <h3>Formula-First Spreadsheet Engine</h3>
-          <p class="project-line">The portal above reads live from clean, auditable Google Sheets tabs&mdash;synthetic sandbox data shown below, zero manual copy-paste.</p>
-        </div>
-        <div class="sheets-proof-grid">
-          <div class="mini-browser">
-            <div class="mini-browser-bar mono">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="url-pill">Weekly Payroll &mdash; Dynamic Rate Formula</span>
-            </div>
-            <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-1.webp?v=20261215b" data-caption="Sandbox Weekly Payroll — Formula-First Settings Tab" aria-label="Zoom Weekly Payroll Sheet screenshot">
-              <img src="../assets/work/sheets-proof-1.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing weekly payroll formulas" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
-              <span class="zoom-hint">Click to zoom</span>
-            </button>
-          </div>
-          <div class="mini-browser">
-            <div class="mini-browser-bar mono">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="url-pill">Master Database &mdash; Driver Loan Ledger</span>
-            </div>
-            <button type="button" class="shot-zoom-btn" data-lightbox="../assets/work/sheets-proof-2.webp?v=20261215b" data-caption="Sandbox Master Database — Automated Loan Amortization" aria-label="Zoom Master Database Loans screenshot">
-              <img src="../assets/work/sheets-proof-2.webp?v=20261215b" alt="Zero-PII sandbox Google Sheet showing automated loan balances" class="real-shot-img" width="1015" height="634" loading="lazy" decoding="async">
-              <span class="zoom-hint">Click to zoom</span>
-            </button>
           </div>
         </div>
       </article>
@@ -462,6 +450,6 @@
     </div>
   </div>
 
-  <script src="../js/app.js?v=20261215a"></script>
+  <script src="../js/app.js?v=20261215c"></script>
 </body>
 </html>

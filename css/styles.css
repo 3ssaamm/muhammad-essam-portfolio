@@ -898,6 +898,18 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   padding-bottom: 14px;
 }
 
+.website-device-stage.is-sheets-mode {
+  max-width: 100%;
+  padding-right: 0;
+  padding-bottom: 0;
+}
+
+.portal-sheets-pair[hidden],
+#portal-desktop-frame[hidden],
+.iphone-solid-btn[hidden] {
+  display: none;
+}
+
 .website-device-stage .iphone-solid-btn {
   position: absolute;
   right: 0;
