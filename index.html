@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/logo-m.svg?v=20261207f">
-  <link rel="stylesheet" href="css/styles.css?v=20261214c">
+  <link rel="stylesheet" href="css/styles.css?v=20261214e">
 </head>
 <body>
   <div class="liquid-bg-stage" aria-hidden="true">
@@ -506,41 +506,29 @@
           </label>
         </div>
 
-        <div class="booking-two-col">
-          <label class="booking-field">
-            <span class="muted-xs">PREFERRED DATE</span>
-            <input type="date" id="book-date" required>
-          </label>
-          <label class="booking-field">
-            <span class="muted-xs">PREFERRED TIME (<span id="book-tz-label">LOCAL</span>)</span>
-            <select id="book-slot" required>
-              <option value="" disabled selected>Select a time</option>
-              <option value="09:00 AM">09:00 AM</option>
-              <option value="09:30 AM">09:30 AM</option>
-              <option value="10:00 AM">10:00 AM</option>
-              <option value="10:30 AM">10:30 AM</option>
-              <option value="11:00 AM">11:00 AM</option>
-              <option value="11:30 AM">11:30 AM</option>
-              <option value="12:00 PM">12:00 PM</option>
-              <option value="12:30 PM">12:30 PM</option>
-              <option value="01:00 PM">01:00 PM</option>
-              <option value="01:30 PM">01:30 PM</option>
-              <option value="02:00 PM">02:00 PM</option>
-              <option value="02:30 PM">02:30 PM</option>
-              <option value="03:00 PM">03:00 PM</option>
-              <option value="03:30 PM">03:30 PM</option>
-              <option value="04:00 PM">04:00 PM</option>
-              <option value="04:30 PM">04:30 PM</option>
-              <option value="05:00 PM">05:00 PM</option>
-              <option value="05:30 PM">05:30 PM</option>
-              <option value="06:00 PM">06:00 PM</option>
-              <option value="06:30 PM">06:30 PM</option>
-              <option value="07:00 PM">07:00 PM</option>
-              <option value="07:30 PM">07:30 PM</option>
-              <option value="08:00 PM">08:00 PM</option>
-              <option value="08:30 PM">08:30 PM</option>
-            </select>
-          </label>
+        <div class="booking-field">
+          <div class="scheduler-head">
+            <span class="muted-xs">SELECT A 30-MIN SLOT &middot; <span id="book-month-label"></span></span>
+            <div class="scheduler-head-right">
+              <span class="scheduler-tz mono" id="book-tz-label">LOCAL</span>
+              <div class="scheduler-nav">
+                <button type="button" class="scheduler-nav-btn" id="book-week-prev" aria-label="Previous 7 days">&lsaquo;</button>
+                <button type="button" class="scheduler-nav-btn" id="book-week-next" aria-label="Next 7 days">&rsaquo;</button>
+              </div>
+            </div>
+          </div>
+          <div class="scheduler-box" id="booking-scheduler">
+            <div class="day-strip" id="book-day-strip" role="group" aria-label="Choose a day"></div>
+            <div class="period-tabs" id="book-period-tabs" role="tablist" aria-label="Time of day">
+              <button type="button" class="period-tab" role="tab" data-period="morning" aria-selected="false">Morning</button>
+              <button type="button" class="period-tab is-active" role="tab" data-period="afternoon" aria-selected="true">Afternoon</button>
+              <button type="button" class="period-tab" role="tab" data-period="evening" aria-selected="false">Evening</button>
+            </div>
+            <div class="slot-grid" id="book-slot-grid" role="group" aria-label="Choose a 30-minute time slot"></div>
+            <div class="scheduler-foot">
+              <span class="muted-xs mono" id="book-schedule-summary">Choose a day &amp; 30-min time slot above</span>
+            </div>
+          </div>
         </div>
 
         <label class="booking-field">
@@ -569,6 +557,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261214c"></script>
+  <script src="js/app.js?v=20261214d"></script>
 </body>
 </html>

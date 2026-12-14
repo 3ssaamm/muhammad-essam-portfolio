@@ -285,9 +285,14 @@
     var pillsGroup = document.getElementById("booking-scope-pills");
     var nameInput = document.getElementById("book-name");
     var emailInput = document.getElementById("book-email");
-    var dateInput = document.getElementById("book-date");
-    var slotInput = document.getElementById("book-slot");
+    var monthLabel = document.getElementById("book-month-label");
     var tzLabel = document.getElementById("book-tz-label");
+    var weekPrevBtn = document.getElementById("book-week-prev");
+    var weekNextBtn = document.getElementById("book-week-next");
+    var dayStrip = document.getElementById("book-day-strip");
+    var periodTabs = document.getElementById("book-period-tabs");
+    var slotGrid = document.getElementById("book-slot-grid");
+    var scheduleSummary = document.getElementById("book-schedule-summary");
     var notesInput = document.getElementById("book-notes");
     var summaryEl = document.getElementById("booking-summary-text");
     var kickerEl = document.getElementById("booking-confirm-kicker");
@@ -309,6 +314,15 @@
     var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
     var trap = createFocusTrap(modal, closeBooking);
 
+    var PERIOD_SLOTS = {
+      morning: ["09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"],
+      afternoon: [
+        "12:00 PM", "12:30 PM", "01:00 PM", "01:30 PM", "02:00 PM",
+        "02:30 PM", "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM"
+      ],
+      evening: ["05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM", "08:00 PM", "08:30 PM"]
+    };
+
     var visitorTz = "Local time";
     try {
       var resolvedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -316,15 +330,210 @@
     } catch (_) {}
     if (tzLabel) tzLabel.textContent = visitorTz;
 
-    function setMinBookingDate() {
-      if (!dateInput) return;
-      var now = new Date();
-      var yyyy = String(now.getFullYear());
-      var mm = String(now.getMonth() + 1).padStart(2, "0");
-      var dd = String(now.getDate()).padStart(2, "0");
-      dateInput.min = yyyy + "-" + mm + "-" + dd;
+    function startOfLocalDay(d) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
-    setMinBookingDate();
+
+    function addDays(d, n) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    }
+
+    function formatDateKey(d) {
+      return (
+        d.getFullYear() +
+        "-" +
+        String(d.getMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(d.getDate()).padStart(2, "0")
+      );
+    }
+
+    function parseDateKey(key) {
+      var parts = (key || "").split("-");
+      if (parts.length !== 3) return null;
+      return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+
+    function getBaseDate() {
+      var now = new Date();
+      var today = startOfLocalDay(now);
+      if (now.getHours() >= 20) return addDays(today, 1);
+      return today;
+    }
+
+    function parseSlotMinutes(label) {
+      var m = /^(\d{2}):(\d{2})\s(AM|PM)$/.exec(label || "");
+      if (!m) return 0;
+      var h = Number(m[1]) % 12;
+      if (m[3] === "PM") h += 12;
+      return h * 60 + Number(m[2]);
+    }
+
+    function isSlotDisabled(dateKey, slotLabel) {
+      var now = new Date();
+      if (dateKey !== formatDateKey(startOfLocalDay(now))) return false;
+      var nowMinutes = now.getHours() * 60 + now.getMinutes() + 30;
+      return parseSlotMinutes(slotLabel) < nowMinutes;
+    }
+
+    function firstAvailablePeriod(dateKey) {
+      var order = ["morning", "afternoon", "evening"];
+      for (var i = 0; i < order.length; i += 1) {
+        var list = PERIOD_SLOTS[order[i]];
+        for (var j = 0; j < list.length; j += 1) {
+          if (!isSlotDisabled(dateKey, list[j])) return order[i];
+        }
+      }
+      return "morning";
+    }
+
+    var baseDate = getBaseDate();
+    var weekOffset = 0;
+    var selectedDateKey = formatDateKey(baseDate);
+    var activePeriod = firstAvailablePeriod(selectedDateKey);
+    var selectedSlot = "";
+
+    function updateScheduleSummary(showError) {
+      if (!scheduleSummary) return;
+      scheduleSummary.classList.remove("scheduler-summary-ok", "scheduler-summary-err");
+      if (selectedDateKey && selectedSlot) {
+        var d = parseDateKey(selectedDateKey);
+        var shortDay = d
+          ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
+          : selectedDateKey;
+        scheduleSummary.textContent = "Selected: " + shortDay + " · " + selectedSlot + " (" + visitorTz + ")";
+        scheduleSummary.classList.add("scheduler-summary-ok");
+      } else if (showError) {
+        scheduleSummary.textContent = "Please pick a 30-min time slot above.";
+        scheduleSummary.classList.add("scheduler-summary-err");
+      } else {
+        scheduleSummary.textContent = "Choose a day & 30-min time slot above";
+      }
+    }
+
+    function renderSlotGrid() {
+      if (periodTabs) {
+        periodTabs.querySelectorAll(".period-tab").forEach(function (tab) {
+          var isAct = tab.getAttribute("data-period") === activePeriod;
+          tab.classList.toggle("is-active", isAct);
+          tab.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+      }
+      if (!slotGrid) return;
+      slotGrid.innerHTML = "";
+      var list = PERIOD_SLOTS[activePeriod] || PERIOD_SLOTS.afternoon;
+      list.forEach(function (label) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-chip";
+        btn.setAttribute("data-slot", label);
+        btn.textContent = label;
+        var disabled = isSlotDisabled(selectedDateKey, label);
+        btn.disabled = disabled;
+        if (!disabled && selectedSlot === label) btn.classList.add("is-active");
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          selectedSlot = label;
+          slotGrid.querySelectorAll(".slot-chip").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          updateScheduleSummary(false);
+        });
+        slotGrid.appendChild(btn);
+      });
+    }
+
+    function renderDayStrip() {
+      if (!dayStrip) return;
+      dayStrip.innerHTML = "";
+      var start = addDays(baseDate, weekOffset * 7);
+      var end = addDays(start, 6);
+      if (monthLabel) {
+        var mStart = start.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        var mEnd = end.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        monthLabel.textContent = mStart === mEnd ? mStart : mStart + " – " + mEnd;
+      }
+      if (weekPrevBtn) weekPrevBtn.disabled = weekOffset <= 0;
+      if (weekNextBtn) weekNextBtn.disabled = weekOffset >= 8;
+
+      for (var i = 0; i < 7; i += 1) {
+        (function (dayDate) {
+          var key = formatDateKey(dayDate);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-chip";
+          btn.setAttribute("data-date", key);
+          if (key === selectedDateKey) btn.classList.add("is-active");
+
+          var dowSpan = document.createElement("span");
+          dowSpan.className = "day-chip-dow";
+          dowSpan.textContent = dayDate.toLocaleDateString("en-US", { weekday: "short" });
+
+          var numSpan = document.createElement("span");
+          numSpan.className = "day-chip-num";
+          numSpan.textContent = String(dayDate.getDate());
+
+          btn.appendChild(dowSpan);
+          btn.appendChild(numSpan);
+
+          btn.addEventListener("click", function () {
+            selectedDateKey = key;
+            if (selectedSlot && isSlotDisabled(selectedDateKey, selectedSlot)) {
+              selectedSlot = "";
+            }
+            var hasEnabledInPeriod = (PERIOD_SLOTS[activePeriod] || []).some(function (s) {
+              return !isSlotDisabled(selectedDateKey, s);
+            });
+            if (!hasEnabledInPeriod) {
+              activePeriod = firstAvailablePeriod(selectedDateKey);
+            }
+            renderDayStrip();
+            renderSlotGrid();
+            updateScheduleSummary(false);
+          });
+
+          dayStrip.appendChild(btn);
+        })(addDays(start, i));
+      }
+    }
+
+    function resetScheduler() {
+      baseDate = getBaseDate();
+      weekOffset = 0;
+      selectedDateKey = formatDateKey(baseDate);
+      activePeriod = firstAvailablePeriod(selectedDateKey);
+      selectedSlot = "";
+      renderDayStrip();
+      renderSlotGrid();
+      updateScheduleSummary(false);
+    }
+
+    if (weekPrevBtn) {
+      weekPrevBtn.addEventListener("click", function () {
+        if (weekOffset <= 0) return;
+        weekOffset -= 1;
+        renderDayStrip();
+      });
+    }
+
+    if (weekNextBtn) {
+      weekNextBtn.addEventListener("click", function () {
+        if (weekOffset >= 8) return;
+        weekOffset += 1;
+        renderDayStrip();
+      });
+    }
+
+    if (periodTabs) {
+      periodTabs.querySelectorAll(".period-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activePeriod = tab.getAttribute("data-period") || "afternoon";
+          renderSlotGrid();
+        });
+      });
+    }
+
+    resetScheduler();
 
     function setScope(scope) {
       if (!scope) return;
@@ -343,11 +552,11 @@
       }
       if (didDirectSend) {
         form.reset();
+        resetScheduler();
         confirmBox.hidden = true;
         form.hidden = false;
         didDirectSend = false;
       }
-      setMinBookingDate();
       setScope(presetScope || selectedScope);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
@@ -384,25 +593,25 @@
       e.preventDefault();
       var clientName = (nameInput.value || "").trim();
       var clientEmail = (emailInput.value || "").trim();
-      var dateVal = dateInput ? (dateInput.value || "").trim() : "";
-      var slotVal = slotInput ? (slotInput.value || "").trim() : "";
+      var dateVal = selectedDateKey;
+      var slotVal = selectedSlot;
       var notes = (notesInput.value || "").trim() || "Walk through current workflow";
 
-      if (!clientName || !clientEmail || !dateVal || !slotVal) return;
+      if (!clientName || !clientEmail || !dateVal) return;
+      if (!slotVal) {
+        updateScheduleSummary(true);
+        return;
+      }
 
-      var parts = dateVal.split("-");
-      var formattedDate = dateVal;
-      if (parts.length === 3) {
-        var localDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        if (!isNaN(localDate.getTime())) {
-          formattedDate = localDate.toLocaleDateString("en-US", {
+      var localDate = parseDateKey(dateVal);
+      var formattedDate = localDate && !isNaN(localDate.getTime())
+        ? localDate.toLocaleDateString("en-US", {
             weekday: "short",
             month: "short",
             day: "numeric",
             year: "numeric"
-          });
-        }
-      }
+          })
+        : dateVal;
       var preferredTime = formattedDate + " at " + slotVal + " (" + visitorTz + ")";
 
       var subject = "Free 30-Min Inquiry: " + selectedScope + " (" + clientName + ")";
