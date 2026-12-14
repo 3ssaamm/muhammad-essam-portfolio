@@ -2031,8 +2031,14 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 
 .scope-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+}
+
+.scope-pills .chip-btn {
+  white-space: nowrap;
+  padding: 6px 10px;
+  font-size: 0.74rem;
 }
 
 .booking-confirm {
@@ -2325,6 +2331,10 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 
   .day-chip {
     padding: 6px 2px;
+  }
+
+  .scope-pills {
+    flex-wrap: wrap;
   }
 
   .preview-visual-slot-phone {

@@ -318,7 +318,7 @@
 
     if (!modal || !form || !confirmBox) return;
 
-    var selectedScope = "Messy Sheet Rescue";
+    var selectedScope = "Messy Sheet";
     var lastSummaryText = "";
     var didDirectSend = false;
     var defaultKicker = kickerEl ? kickerEl.textContent : "Inquiry Ready to Send";
@@ -1049,7 +1049,7 @@
     if (pillsGroup) {
       pillsGroup.querySelectorAll(".chip-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          setScope(btn.getAttribute("data-scope") || "Messy Sheet Rescue");
+          setScope(btn.getAttribute("data-scope") || "Messy Sheet");
         });
       });
     }
