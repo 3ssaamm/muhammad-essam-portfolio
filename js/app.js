@@ -1579,7 +1579,8 @@
       urlLabels: {
         "assets/work/portal-overview.webp": "AYOAH Balance Portal — Fleet Overview",
         "assets/work/portal-payroll.webp": "AYOAH Balance Portal — Weekly Payroll",
-        "assets/work/portal-daily.webp": "AYOAH Balance Portal — Daily Balances"
+        "assets/work/portal-daily.webp": "AYOAH Balance Portal — Daily Balances",
+        "assets/work/portal-dispatch.webp": "AYOAH Balance Portal — Dispatch Payroll & Efficiency"
       }
     });
     initShotSwitcher({

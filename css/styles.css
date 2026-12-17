@@ -1733,15 +1733,19 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 }
 
 .video-modal-card {
-  max-width: 920px;
+  width: fit-content;
+  max-width: min(94vw, 920px);
 }
 
 .walkthrough-video {
-  width: 100%;
-  max-height: calc(88vh - 80px);
+  width: min(calc(100vw - 64px), calc((88vh - 76px) * 0.8));
+  aspect-ratio: 4 / 5;
+  height: auto;
+  max-height: calc(88vh - 76px);
   border-radius: 10px;
   background: #040806;
   display: block;
+  margin: 0 auto;
 }
 
 .modal-head {
@@ -2407,8 +2411,13 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
     border-right: none;
   }
 
-  #portal-view-switch .seg-btn:nth-last-child(-n + 2),
   #upskill-view-switch .seg-btn:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  #portal-view-switch .seg-btn:last-child {
+    grid-column: 1 / -1;
+    border-right: none;
     border-bottom: none;
   }
 }
