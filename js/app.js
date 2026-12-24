@@ -1554,12 +1554,56 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 7. Industry Solutions Dual Opposing Marquee (Magic UI Style)
+  // ---------------------------------------------------------------------------
+  function initIndustryMarquee() {
+    var cloud = document.querySelector(".pill-cloud");
+    if (!cloud || document.getElementById("s1-marquee-wrap")) return;
+
+    var items = Array.prototype.slice
+      .call(cloud.querySelectorAll(".cap-pill"))
+      .map(function (el) {
+        return el.textContent.trim();
+      });
+    if (!items.length) return;
+
+    var mid = Math.ceil(items.length / 2);
+    var rowAItems = items.slice(0, mid);
+    var rowBItems = items.slice(mid);
+
+    var wrap = document.createElement("div");
+    wrap.id = "s1-marquee-wrap";
+    wrap.className = "s1-marquee-wrap";
+    wrap.setAttribute("aria-label", "Solutions across industries");
+
+    function makeRow(list, cls) {
+      var row = document.createElement("div");
+      row.className = "s1-marquee-row " + cls;
+      var repeated = list.concat(list);
+      repeated.forEach(function (label, idx) {
+        var span = document.createElement("span");
+        span.className = "s1-marquee-item";
+        span.textContent = label;
+        if (idx >= list.length) span.setAttribute("aria-hidden", "true");
+        row.appendChild(span);
+      });
+      return row;
+    }
+
+    wrap.appendChild(makeRow(rowAItems, "s1-marquee-row-a"));
+    wrap.appendChild(makeRow(rowBItems, "s1-marquee-row-b"));
+    cloud.parentNode.insertBefore(wrap, cloud.nextSibling);
+    cloud.classList.add("is-marquee-ready");
+  }
+
+  // ---------------------------------------------------------------------------
   // Boot
   // ---------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
     initMotionSystem();
     initMobileNav();
     initLiquidCursor();
+    initIndustryMarquee();
     initShotSwitcher({
       switchId: "portal-view-switch",
       imgId: "portal-preview-img",
