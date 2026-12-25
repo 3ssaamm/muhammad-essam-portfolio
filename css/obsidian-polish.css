@@ -954,6 +954,12 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
   color: #d4d4d8;
 }
 
+#tile-capabilities .s1-marquee-item:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.06);
+  color: #ffffff;
+}
+
 @media (max-width: 980px) {
   #tile-capabilities {
     grid-template-columns: minmax(0, 1fr);
