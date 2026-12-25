@@ -352,20 +352,6 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
   background: #10b981;
 }
 
-.stack-chip {
-  background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.chip-svg {
-  stroke: #d4d4d8;
-  transition: stroke 0.18s ease;
-}
-
-.stack-chip:hover .chip-svg {
-  stroke: #34d399;
-}
-
 .about-avatar {
   background: #18181b;
   border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -803,6 +789,204 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
 }
 
 /* ==========================================================================
+   What You Get: Compact Hairline Split Grid + Approved Industry Marquee
+   Zero box-in-a-box, zero hover layout shift (0.00px delta)
+   ========================================================================== */
+#tile-capabilities {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: center;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 0;
+  margin-top: 44px;
+}
+
+#tile-capabilities:hover {
+  border-top-color: rgba(255, 255, 255, 0.10);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+  box-shadow: none;
+}
+
+#tile-capabilities .cap-zone {
+  min-width: 0;
+  gap: 0;
+}
+
+#tile-capabilities .cap-zone-features {
+  padding-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+}
+
+#tile-capabilities .stack-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+#tile-capabilities .stack-chip {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px 13px 18px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#tile-capabilities .stack-chip:nth-child(odd) {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#tile-capabilities .stack-chip:nth-child(-n+4) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#tile-capabilities .stack-chip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5px;
+  height: 14px;
+  border-radius: 0 2px 2px 0;
+  background: rgba(255, 255, 255, 0.14);
+  transition: height 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+#tile-capabilities .stack-chip:hover::before {
+  height: 22px;
+  background: #10b981;
+}
+
+#tile-capabilities .stack-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(16, 185, 129, 0.09) 0%, transparent 72%);
+  transition: opacity 0.22s ease;
+}
+
+#tile-capabilities .stack-chip:hover::after {
+  opacity: 1;
+}
+
+#tile-capabilities .chip-svg {
+  position: relative;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  stroke: #a1a1aa;
+  stroke-width: 1.65;
+  flex-shrink: 0;
+  transition: stroke 0.2s ease;
+}
+
+#tile-capabilities .stack-chip:hover .chip-svg {
+  stroke: #34d399;
+}
+
+#tile-capabilities .cap-cell-title {
+  position: relative;
+  z-index: 1;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #f4f4f5;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+#tile-capabilities .stack-chip:hover .cap-cell-title {
+  transform: translateX(3px);
+  color: #ffffff;
+}
+
+#tile-capabilities .cap-zone-industries {
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+#tile-capabilities .cap-ind-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+#tile-capabilities .quote-note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #71717a;
+}
+
+#tile-capabilities .cap-ind-track {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#tile-capabilities .s1-marquee-item {
+  background: rgba(18, 19, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  color: #d4d4d8;
+}
+
+@media (max-width: 980px) {
+  #tile-capabilities {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #tile-capabilities .cap-zone-features {
+    padding-right: 0;
+    border-right: none;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  #tile-capabilities .cap-zone-industries {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  #tile-capabilities .stack-icon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #tile-capabilities .stack-chip:nth-child(odd) {
+    border-right: none;
+  }
+
+  #tile-capabilities .stack-chip:nth-child(-n+5) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ==========================================================================
    Reduced Motion & Forced Colors Support
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -823,7 +1007,10 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
   .visual-svg #svg-sync-fill,
   #faq .faq-panel,
   #faq .faq-panel-inner,
-  #faq .faq-item summary::before {
+  #faq .faq-item summary::before,
+  #tile-capabilities .stack-chip::before,
+  #tile-capabilities .stack-chip::after,
+  #tile-capabilities .cap-cell-title {
     transition: none;
   }
 }
