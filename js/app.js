@@ -695,7 +695,7 @@
         : selectedDateKey;
       var past = isSelectedTimeInPast();
       if (past && forcePastWarning) {
-        scheduleSummary.textContent = "That time already passed in " + selectedTz + " — pick an upcoming slot.";
+        scheduleSummary.textContent = "That time already passed in " + selectedTz + ". Pick an upcoming slot.";
         scheduleSummary.classList.add("scheduler-summary-err");
       } else if (past) {
         scheduleSummary.textContent = shortDay + " · " + getFormattedSlot() + " (past in " + selectedTz + ")";
@@ -1225,7 +1225,7 @@
             if (directStatus) {
               directStatus.hidden = false;
               directStatus.textContent =
-                "Saved and emailed to Muhammad — he will reply shortly.";
+                "Saved and emailed to Muhammad. He will reply shortly.";
             }
             if (fallbackActions) fallbackActions.hidden = true;
             if (successActions) successActions.hidden = false;
@@ -1236,7 +1236,7 @@
             if (directStatus) {
               directStatus.hidden = false;
               directStatus.textContent =
-                "Direct send unavailable — use Open in Gmail or Copy Summary below.";
+                "Direct send unavailable. Use Open in Gmail or Copy Summary below.";
             }
             if (fallbackActions) fallbackActions.hidden = false;
             if (successActions) successActions.hidden = true;
@@ -1631,13 +1631,13 @@
       attrPhone: "data-portal-phone",
       attrCap: "data-portal-cap",
       preloadOnIdle: true,
-      defaultUrl: "AYOAH Balance Portal — Fleet Overview",
+      defaultUrl: "AYOAH Balance Portal · Fleet Overview",
       defaultCap: "Balance Portal",
       urlLabels: {
-        "assets/work/portal-overview.webp": "AYOAH Balance Portal — Fleet Overview",
-        "assets/work/portal-payroll.webp": "AYOAH Balance Portal — Weekly Payroll",
-        "assets/work/portal-daily.webp": "AYOAH Balance Portal — Daily Balances",
-        "assets/work/portal-dispatch.webp": "AYOAH Balance Portal — Dispatch Payroll & Efficiency"
+        "assets/work/portal-overview.webp": "AYOAH Balance Portal · Fleet Overview",
+        "assets/work/portal-payroll.webp": "AYOAH Balance Portal · Weekly Payroll",
+        "assets/work/portal-daily.webp": "AYOAH Balance Portal · Daily Balances",
+        "assets/work/portal-dispatch.webp": "AYOAH Balance Portal · Dispatch Payroll & Efficiency"
       }
     });
     initShotSwitcher({
@@ -1651,13 +1651,13 @@
       attrShot: "data-upskill-shot",
       attrPhone: "data-upskill-phone",
       attrCap: "data-upskill-cap",
-      defaultUrl: "UpSkill Academy — Live Website",
+      defaultUrl: "UpSkill Academy · Live Website",
       defaultCap: "UpSkill Academy",
       urlLabels: {
-        "assets/work/upskill-live-desktop.webp": "UpSkill Academy — Live Website",
-        "assets/work/upskill-portal-live.webp": "UpSkill Academy — Portal Login",
-        "assets/work/upskill-trainee.webp": "UpSkill Academy — Trainee Workspace",
-        "assets/work/upskill-instructor.webp": "UpSkill Academy — Instructor Studio"
+        "assets/work/upskill-live-desktop.webp": "UpSkill Academy · Live Website",
+        "assets/work/upskill-portal-live.webp": "UpSkill Academy · Portal Login",
+        "assets/work/upskill-trainee.webp": "UpSkill Academy · Trainee Workspace",
+        "assets/work/upskill-instructor.webp": "UpSkill Academy · Instructor Studio"
       }
     });
     initLightbox();

@@ -340,10 +340,6 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
   color: #a1a1aa;
 }
 
-.portal-outcomes li {
-  color: #d4d4d8;
-}
-
 .about-avatar {
   background: #18181b;
   border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -1225,8 +1221,8 @@ html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
   color: var(--brand-bright);
 }
 
-.project-card .portal-outcomes li::before {
-  background: var(--brand-bright);
+#portal .impact-strip {
+  margin-top: 10px;
 }
 
 .project-card .clean-feature-list li::marker {
