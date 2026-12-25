@@ -1316,8 +1316,11 @@
       ".tile-hero",
       ".tile-hero-figure",
       ".section-header",
+      ".tile-about",
+      ".testimonial-card",
       ".tile-capabilities",
       ".tile-direct",
+      ".products-intro",
       ".project-card"
     ];
     singleSelectors.forEach(function (sel) {
@@ -1334,6 +1337,16 @@
     document.querySelectorAll(".preview-tile").forEach(function (el, idx) {
       el.setAttribute("data-reveal", "");
       el.style.setProperty("--reveal-delay", (idx % 4) * 120 + "ms");
+    });
+
+    document.querySelectorAll(".package-card").forEach(function (el, idx) {
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--reveal-delay", idx * 110 + "ms");
+    });
+
+    document.querySelectorAll("#faq .faq-item").forEach(function (el, idx) {
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--reveal-delay", idx * 80 + "ms");
     });
 
     document.querySelectorAll(".footer-grid > div").forEach(function (el, idx) {

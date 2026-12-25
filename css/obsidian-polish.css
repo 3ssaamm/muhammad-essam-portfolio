@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Obsidian Hybrid (Approved v3) + Locked Liquid Ether Behind Frosted Glass
+   Locked in: H1 Serif+Emerald, open Hero, Liquid Ether, zero card hover glow,
+   smooth spring #faq, organized footer.
+   DIY 3D tilt on Hero SVG removed pending inspiration-first review.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090a0c;
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-glass-hover: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   Ambient Canvas Stage: Zero Blurry Blobs + Top Studio Sheen + Liquid Ether
+   ========================================================================== */
+.blob-1,
+.blob-2,
+.cursor-orb {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.liquid-bg-stage::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 520px;
+  background: radial-gradient(
+    ellipse 75% 420px at 50% -90px,
+    rgba(255, 255, 255, 0.065),
+    rgba(16, 185, 129, 0.03) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cursor-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+html[data-particles="liquid"] #cursor-fx-gl {
+  opacity: 1;
+}
+
+/* Fallback 2D canvas shows for liquid only if WebGL2 is unavailable */
+html[data-particles="liquid"][data-gl-fallback="1"] #cursor-fx-2d {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Header, Scroll Progress & Frosted Obsidian Hybrid Cards
+   ========================================================================== */
+.scroll-progress-bar {
+  height: 2px;
+  background: linear-gradient(90deg, #52525b 0%, #10b981 100%);
+  box-shadow: none;
+}
+
+.bento-header {
+  background: rgba(9, 10, 12, 0.72);
+  backdrop-filter: blur(20px) saturate(1.18);
+  -webkit-backdrop-filter: blur(20px) saturate(1.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bento-header.is-scrolled {
+  background: rgba(9, 10, 12, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.header-nav a.is-nav-active {
+  color: #ffffff;
+}
+
+/* Frosted obsidian glass so Liquid Ether blurs softly behind cards */
+.tile {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 22, 27, 0.68) 0%,
+    rgba(12, 13, 17, 0.74) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+/* Zero container-top hover spotlight glow */
+.tile::before {
+  display: none;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.tile:hover {
+  border-color: rgba(255, 255, 255, 0.21);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+/* Open-canvas Left Hero (no box around Hero copy, per user preference) */
+.tile-hero {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 16px 12px 16px 0;
+}
+
+.tile-hero:hover {
+  border: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Locked-In Hero H1: Serif+Emerald
+   ========================================================================== */
+.tile-hero h1 {
+  font-size: clamp(2.35rem, 3.9vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #f5f5f7;
+  margin-bottom: 18px;
+}
+
+.hero-h1-accent {
+  display: block;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2em;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin-top: 2px;
+  padding-right: 4px;
+  background: linear-gradient(95deg, #34d399 0%, #a7f3d0 48%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   Hero SVG Stage: Pure Floating Layers (Zero Boxes) + Calm Option 1 Tilt
+   ========================================================================== */
+.tile-hero-figure {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tile-hero-figure:hover {
+  border: none;
+  box-shadow: none;
+}
+
+.tile-hero-figure .figure-frame {
+  position: relative;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 14px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.tile-hero-figure .figure-frame::after {
+  display: none;
+  content: none;
+}
+
+/* Calm weighted 3D spring stage applied across the full right hero block */
+.hero-3d-target {
+  transform: perspective(1000px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) scale(var(--tilt-sc, 1));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#svg-connectors,
+#svg-layer-1,
+#svg-layer-2,
+#svg-layer-3,
+#svg-sync-box {
+  transform-box: view-box;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Hero SVG 1+3: Magic UI Animated Beam + React Flow Node-Focus Highlight
+   ========================================================================== */
+@keyframes heroBeamDash {
+  from {
+    stroke-dashoffset: 192;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroBeamSyncDash {
+  from {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.visual-svg .beam-pulse {
+  fill: none;
+  stroke-dasharray: 42 150;
+  animation: heroBeamDash 2.4s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.52));
+  transition: opacity 0.24s ease, stroke-width 0.22s ease;
+}
+
+.visual-svg .beam-pulse-2 {
+  animation-delay: -0.9s;
+}
+
+.visual-svg .beam-pulse-sync {
+  stroke-dasharray: 22 80;
+  animation: heroBeamSyncDash 1.9s linear infinite;
+  animation-delay: -0.45s;
+}
+
+.visual-svg .svg-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.24s ease;
+}
+
+.visual-svg .svg-node .node-bg {
+  transition: stroke 0.22s ease, stroke-width 0.22s ease, fill-opacity 0.22s ease;
+}
+
+.visual-svg .svg-port {
+  transition: opacity 0.24s ease, r 0.2s ease;
+}
+
+.visual-svg.has-focus .svg-node:not(.is-active) {
+  opacity: 0.42;
+}
+
+.visual-svg.has-focus .svg-node.is-active .node-bg {
+  stroke: #34d399;
+  stroke-width: 1.5;
+}
+
+.visual-svg.has-focus .beam-pulse:not(.is-active) {
+  opacity: 0.20;
+}
+
+.visual-svg.has-focus .beam-pulse.is-active {
+  opacity: 1;
+  stroke-width: 2.65;
+  animation-duration: 1.25s;
+}
+
+.visual-svg .svg-node:focus-visible .node-bg {
+  stroke: #6ee7b7;
+  stroke-width: 1.8;
+}
+
+.visual-svg .svg-sync-text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  fill: #a1a1aa;
+}
+
+.visual-svg #svg-sync-fill {
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Obsidian Hybrid Accents (Frosted Glass Parity)
+   ========================================================================== */
+.package-card-featured {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 185, 129, 0.14) 0%,
+    rgba(16, 17, 22, 0.72) 44%
+  );
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-color: rgba(16, 185, 129, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.35),
+    0 16px 38px rgba(0, 0, 0, 0.48);
+}
+
+.btn-primary {
+  background: #047857;
+  color: #ffffff;
+  border-color: rgba(52, 211, 153, 0.50);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: #059669;
+  border-color: rgba(52, 211, 153, 0.68);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.055);
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.hero-kicker,
+.tile-kicker,
+.project-cat,
+.about-role,
+.testimonial-cite {
+  color: #a1a1aa;
+}
+
+.package-card-featured .tile-kicker,
+#portal .project-cat {
+  color: #34d399;
+}
+
+.package-price {
+  color: #fafafa;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.package-list li::before {
+  background: #52525b;
+}
+
+.package-card-featured .package-list li::before {
+  background: #10b981;
+}
+
+.portal-outcomes li {
+  color: #d4d4d8;
+}
+
+.portal-outcomes li::before {
+  background: #10b981;
+}
+
+.stack-chip {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.chip-svg {
+  stroke: #d4d4d8;
+  transition: stroke 0.18s ease;
+}
+
+.stack-chip:hover .chip-svg {
+  stroke: #34d399;
+}
+
+.about-avatar {
+  background: #18181b;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+
+.tile-direct {
+  background: rgba(18, 19, 24, 0.72);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.45),
+    0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+/* ==========================================================================
+   Ultra-Smooth Spring #faq Accordion (Frosted Matte Bars)
+   ========================================================================== */
+#faq .faq-item {
+  background: rgba(20, 21, 24, 0.72);
+  backdrop-filter: blur(18px) saturate(1.16);
+  -webkit-backdrop-filter: blur(18px) saturate(1.16);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 10px;
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#faq .faq-item:hover {
+  background: rgba(26, 27, 31, 0.78);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+#faq .faq-item.is-expanded {
+  background: rgba(24, 25, 30, 0.82);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow: none;
+}
+
+#faq .faq-item::details-content,
+#faq .faq-item:not([open])::details-content {
+  block-size: auto;
+  overflow: visible;
+  transition: none;
+}
+
+#faq .faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+#faq .faq-panel-inner {
+  overflow: hidden;
+  transform: translateY(-6px);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#faq .faq-item.is-expanded .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+#faq .faq-item.is-expanded .faq-panel-inner {
+  transform: translateY(0);
+}
+
+#faq .faq-item[open] > summary::before {
+  rotate: -90deg;
+  background-color: #737373;
+}
+
+#faq .faq-item.is-expanded > summary::before {
+  rotate: 0deg;
+  background-color: #f4f4f5;
+}
+
+#faq .faq-item summary::before {
+  transition:
+    rotate 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+#faq .faq-item p {
+  padding: 0 22px 18px 48px;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #a1a1aa;
+  max-width: 82ch;
+}
+
+/* ==========================================================================
+   Slate Monochrome Footer + Organized "LIVE SITES BUILT" Directory Cards
+   ========================================================================== */
+.studio-footer {
+  background: rgba(7, 8, 10, 0.84);
+  backdrop-filter: blur(20px) saturate(1.16);
+  -webkit-backdrop-filter: blur(20px) saturate(1.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-grid {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand-name,
+.footer-col h4 {
+  color: #fafafa;
+}
+
+.footer-col a,
+.footer-link-btn {
+  color: #a1a1aa;
+}
+
+.footer-col a:hover,
+.footer-link-btn:hover {
+  color: #ffffff;
+}
+
+.footer-live-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.footer-live-label {
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  color: #71717a;
+}
+
+.footer-live-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.footer-live-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #121316;
+  border: 1px solid #24252a;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.footer-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.footer-live-arrow {
+  color: #71717a;
+  font-size: 0.76rem;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.footer-live-item:hover {
+  background: #18191e;
+  border-color: #3a3b42;
+  color: #ffffff;
+}
+
+.footer-live-item:hover .footer-live-arrow {
+  color: #34d399;
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Reduced Motion & Forced Colors Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-fx-canvas {
+    display: none;
+  }
+
+  .hero-3d-target {
+    transform: none !important;
+  }
+
+  .visual-svg .beam-pulse {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.55;
+  }
+
+  .visual-svg #svg-sync-fill,
+  #faq .faq-panel,
+  #faq .faq-panel-inner,
+  #faq .faq-item summary::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-h1-accent {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .tile,
+  .footer-live-item,
+  .btn-primary,
+  .btn-secondary {
+    border: 1px solid CanvasText;
+  }
+}
