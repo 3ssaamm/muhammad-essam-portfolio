@@ -899,12 +899,11 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
 }
 
 .website-device-stage.is-sheets-mode {
-  max-width: 100%;
+  max-width: min(100%, 1060px, max(320px, calc((100vh - 410px) * 1.6)));
   padding-right: 0;
   padding-bottom: 0;
 }
 
-.portal-sheets-pair[hidden],
 #portal-desktop-frame[hidden],
 .iphone-solid-btn[hidden] {
   display: none;
@@ -1339,12 +1338,6 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
   height: 5px;
   border-radius: 999px;
   background: var(--emerald-bright);
-}
-
-.sheets-proof-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
 }
 
 .packages-grid {
@@ -2244,10 +2237,6 @@ html.has-motion .preview-tile[data-reveal].is-revealed:hover {
     align-items: flex-start;
     padding: 20px;
     gap: 14px;
-  }
-
-  .sheets-proof-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .preview-visual-slot-phone {

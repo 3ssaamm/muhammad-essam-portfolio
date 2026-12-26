@@ -88,7 +88,6 @@
     var phoneImg = cfg.phoneImgId ? document.getElementById(cfg.phoneImgId) : null;
     var phoneZoom = cfg.phoneZoomId ? document.getElementById(cfg.phoneZoomId) : null;
     var desktopFrame = cfg.desktopFrameId ? document.getElementById(cfg.desktopFrameId) : null;
-    var sheetsPair = cfg.sheetsPairId ? document.getElementById(cfg.sheetsPairId) : null;
     var urlBar = document.getElementById(cfg.urlBarId);
     var capLabel = document.getElementById(cfg.capId);
 
@@ -107,7 +106,7 @@
         if (btn.classList.contains("is-active")) return;
         var s = btn.getAttribute(cfg.attrShot);
         var p = cfg.attrPhone ? btn.getAttribute(cfg.attrPhone) : null;
-        if (s && s !== "sheets-mode") {
+        if (s) {
           var preS = new Image();
           preS.src = s;
         }
@@ -116,15 +115,6 @@
           preP.src = p;
         }
       });
-      if (sheetsPair) {
-        sheetsPair.querySelectorAll("img").forEach(function (im) {
-          var src = im.getAttribute("src");
-          if (src) {
-            var pre = new Image();
-            pre.src = src;
-          }
-        });
-      }
     }
 
     // Warm non-active tab assets on user intent (hover/focus/touch) instead of blocking initial load
@@ -160,21 +150,10 @@
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
 
-        if (btn.getAttribute("data-portal-sheets") === "true" && sheetsPair && desktopFrame) {
-          if (capLabel) capLabel.textContent = cap;
-          desktopFrame.hidden = true;
-          if (phoneZoom) phoneZoom.hidden = true;
-          sheetsPair.hidden = false;
-          if (stageEl) stageEl.classList.add("is-sheets-mode");
-          return;
-        }
-
-        if (sheetsPair && desktopFrame) {
-          desktopFrame.hidden = false;
-          if (phoneZoom) phoneZoom.hidden = false;
-          sheetsPair.hidden = true;
-          if (stageEl) stageEl.classList.remove("is-sheets-mode");
-        }
+        var isSheetsMode = btn.getAttribute("data-portal-sheets") === "true";
+        if (desktopFrame) desktopFrame.hidden = false;
+        if (phoneZoom) phoneZoom.hidden = isSheetsMode;
+        if (stageEl) stageEl.classList.toggle("is-sheets-mode", isSheetsMode);
 
         zoomBtn.setAttribute("data-lightbox", shot);
         zoomBtn.setAttribute("data-caption", cap);
@@ -705,7 +684,6 @@
       imgId: "portal-preview-img",
       zoomId: "portal-zoom-trigger",
       desktopFrameId: "portal-desktop-frame",
-      sheetsPairId: "portal-sheets-pair",
       phoneImgId: "portal-phone-img",
       phoneZoomId: "portal-phone-trigger",
       urlBarId: "portal-url-bar",
@@ -720,7 +698,8 @@
         "assets/work/portal-overview.webp": "AYOAH Balance Portal · Fleet Overview",
         "assets/work/portal-payroll.webp": "AYOAH Balance Portal · Weekly Payroll",
         "assets/work/portal-daily.webp": "AYOAH Balance Portal · Daily Balances",
-        "assets/work/portal-dispatch.webp": "AYOAH Balance Portal · Dispatch Payroll & Efficiency"
+        "assets/work/portal-dispatch.webp": "AYOAH Balance Portal · Dispatch Payroll & Efficiency",
+        "assets/work/sheets-daily-balance.webp": "AYOAH Drivers Daily Balance · Summary & Charts"
       }
     });
     initShotSwitcher({
